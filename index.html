@@ -167,13 +167,12 @@ footer{background:#050505;border-top:1px solid #222;padding:35px 20px;text-align
 <p class="sub">Эксклюзивные кадры с района и из жизни</p>
 <div class="gal">
 <div class="g-it"><img src="IMG_20261210_154354_797.jpg" alt="Фото 1"><div class="g-cap">На стиле в родной 189-й школе</div></div>
-<div class="g-it"><img id="p2" src="xVEy4vHiRtU.jpg" alt="Фото 2"><div class="g-cap">Архивный кадр с района в Новосибирске</div></div>
+<div class="g-it"><img src="uxZgYUj0KD-pL23YB3aRhuCFCUuV6J5kMtQSWYN0ixyQwTAxK2JtU15eD-GgJr4EK0sftOgWloSrHeWhJ-818Dv-.jpg" alt="Фото 2"><div class="g-cap">Архивный кадр с района в Новосибирске</div></div>
 <div class="g-it"><img src="xVEy4vHiRtU.jpg" alt="Фото 3"><div class="g-cap">После очередных победных каток на фасике</div></div>
 </div>
 </section>
 <footer>© 2026 Официальный сайт Носырева Данила. Новосибирск, <a href="http://nios.ru" target="_blank" style="text-decoration:underline">МБОУ СОШ №189</a>.</footer>
 <script>
-fetch('https://github.com').then(r=>r.json()).then(f=>{if(Array.isArray(f)){const s=f.find(i=>i.name.startsWith('uxZgYUj0KD'));if(s)document.getElementById('p2').src=s.name}}).catch(()=>{});
 let ch=50,tg='8 LVL FACEIT',rot=0,sp=false,hArr=[];
 function sel(b,t){if(sp)return;document.querySelectorAll('#lItems .i-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');tg=t;document.getElementById('tName').innerText=t}
 function setC(v,b){if(sp)return;ch=v;document.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('chTxt').innerText=v+'%';document.getElementById('wZone').style.background=`conic-gradient(#fff 0% ${v}%,#222 ${v}% 100%)`}
