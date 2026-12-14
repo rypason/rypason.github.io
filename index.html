@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Носырев Данил — Официальный сайт</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #141414;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            background-color: #050505;
+            border-bottom: 1px solid #222;
+            padding: 25px 20px 15px;
+            text-align: center;
+        }
+        .signature {
+            font-family: 'Caveat', cursive;
+            font-size: 64px;
+            color: #ffffff;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .nav-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #1a1a1a;
+        }
+        .logo-sub { text-align: left; font-weight: 800; font-size: 16px; line-height: 1.2; }
+        .logo-sub span { display: block; font-size: 10px; font-weight: 400; letter-spacing: 3px; color: #888; }
+        nav ul { list-style: none; display: flex; gap: 25px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .badge-top { background: #222; border: 1px solid #444; padding: 6px 14px; font-size: 11px; font-weight: 700; border-radius: 4px; }
+
+        .hero {
+            background: linear-gradient(135deg, #9a9da1 0%, #c8cbcf 50%, #8e9196 100%);
+            color: #111111;
+            padding: 60px 20px 0;
+        }
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; min-width: 280px; padding-bottom: 60px; }
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        .hero-text p { font-size: 17px; font-weight: 600; color: #1a1a1a; max-width: 480px; margin-bottom: 30px; }
+        .btn-black {
+            display: inline-block;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            padding: 15px 32px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+        .hero-image { flex: 1; min-width: 280px; display: flex; justify-content: center; align-items: flex-end; }
+        .hero-image img {
+            width: 100%;
+            max-width: 380px;
+            height: 440px;
+            object-fit: cover;
+            object-position: top;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.25);
+            display: block;
+        }
+
+        .section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 30px; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .section-subtitle { color: #888; font-size: 15px; margin-bottom: 35px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background-color: #1c1c1c; border: 1px solid #2c2c2c; padding: 30px; border-radius: 6px; }
+        .card-tag { display: inline-block; background: #fff; color: #000; font-size: 11px; font-weight: 800; padding: 4px 10px; text-transform: uppercase; margin-bottom: 15px; }
+        .card h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+        .card p { color: #bbbbbb; font-size: 14px; }
+
+        .bio-block { background-color: #1a1a1a; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; }
+        .bio-text { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; color: #cccccc; font-size: 15px; }
+        .bio-text p { margin-bottom: 15px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { background: #1c1c1c; border: 1px solid #2c2c2c; border-radius: 6px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 360px; object-fit: cover; display: block; }
+        .gallery-caption { padding: 15px; font-size: 13px; color: #aaaaaa; font-weight: 600; }
+
+        footer { background-color: #050505; border-top: 1px solid #222; padding: 35px 20px; text-align: center; color: #666; font-size: 13px; }
+
+        @media (max-width: 768px) {
+            .signature { font-size: 48px; }
+            .hero-text h1 { font-size: 38px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="signature">Носырев Данил</div>
+        <div class="nav-bar">
+            <div class="logo-sub">DANIL NOSYREV<span>PRODUCTION • NSK</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#stats">Дисциплины</a></li>
+                    <li><a href="#about">Биография</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                </ul>
+            </nav>
+            <div class="badge-top">ШКОЛА №189 • НСК</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>ЛЕГЕНДА<br>НСК И КС</h1>
+                <p>В Counter-Strike разношу на 7 уровне FACEIT, в Dota 2 тащу катки, а в перерывах покоряю 189-ю школу Новосибирска.</p>
+                <a href="#about" class="btn-black">ЧИТАТЬ ДОСЬЕ →</a>
+            </div>
+            <div class="hero-image">
+                <img src="IMG_20261210_154354_797.jpg" alt="Носырев Данил">
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="section">
+        <h2 class="section-title">Главные достижения</h2>
+        <p class="section-subtitle">Три кита, на которых держится авторитет Данила</p>
+        <div class="grid-3">
+            <div class="card">
+                <span class="card-tag">Counter-Strike 2</span>
+                <h3>7 LVL FACEIT</h3>
+                <p>Жесткий аим, идеальное понимание таймингов и холодная голова в клатчах 1 в 4. Противники начинают нервничать еще на стадии пика карт, когда видят этот ник в лобби.</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">Dota 2</span>
+                <h3>Опытный Dota-плеер</h3>
+                <p>Чувствует карту лучше любого варда. Умеет затащить даже самую безнадежную игру на 60-й минуте, грамотно нажимает кнопки и держит макро-игру под полным контролем.</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">Новосибирск</span>
+                <h3>Школа №189</h3>
+                <p>Главный авторитет родной 189-й школы города Новосибирска. Успешно совмещает учебные будни с жестким гриндом рейтинга и ночными катками с пацанами.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bio-block">
+        <div class="section">
+            <h2 class="section-title">Подробно о легенде</h2>
+            <p class="section-subtitle">Почему Носырев Данил — по-настоящему крутой игрок и кент</p>
+            <div class="bio-text">
+                <div>
+                    <p><b>Путь в киберспорте и 7-й уровень FACEIT.</b> Для многих седьмой лвл фасика остается недостижимой мечтой, но для Данила это просто рабочая база. За плечами сотни часов тренировок, знание всех раскидок и умение перевернуть игру в любой момент. Когда Данил заходит на сервер, тиммейты знают: за спину можно не переживать.</p>
+                    <p><b>Универсальность в Dota 2.</b> Помимо шутеров, Данил уверенно чувствует себя в Доте. Отличная реакция, полученная в КС, помогает идеально доджить скиллы и выдавать прокасты без единой ошибки.</p>
+                </div>
+                <div>
+                    <p><b>Будни в Новосибирске.</b> Вне компьютера Данил — свой парень из Новосибирска, который учится в школе №189. В коридорах школы его знают все: всегда на позитиве, готов поддержать любой движ, выручить в трудной ситуации и раздать стиля.</p>
+                    <p><b>Надежный тиммейт и друг.</b> Главная фишка Данила — он никогда не тильтует по пустякам и не бросает своих ни в виртуальных боях, ни в реальной жизни. Настоящий сибирский характер.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2 class="section-title">Фотоархив</h2>
+        <p class="section-subtitle">Эксклюзивные кадры с района и из жизни</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="IMG_20261210_154354_797.jpg" alt="Фото 1">
+                <div class="gallery-caption">На стиле в родной 189-й школе</div>
+            </div>
+            <div class="gallery-item">
+                <img src="uL2S0QJApHSLF_8P250IVWLdGv9JlsdRzqjQ0Z1eSWmWGDF38TZMDs5xaXAZXiddEfVAGbIoLJaM2_u3OGXlSn0Q.jpg" alt="Фото 2">
+                <div class="gallery-caption">Архивный кадр с района в Новосибирске</div>
+            </div>
+            <div class="gallery-item">
