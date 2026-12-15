@@ -1,0 +1,20 @@
+{
+  "name": "Носырев Данил (dwfyre)",
+  "short_name": "dwfyre",
+  "description": "Официальный сайт легенды Новосибирска и CS2",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0a0a0a",
+  "background_color": "#0c0c0c",
+  "display": "standalone"
+}
