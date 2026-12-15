@@ -1,21 +1,20 @@
 {
   "dwfyre": {
-    "elo": 1600,
+    "elo": 1382,
     "level": 7,
+    "highest": 1470,
+    "lowest": 1065,
     "updated": "2026-12-15",
-    "matches": [
-      { "result": "W", "map": "mirage", "score": "13:9", "elo_change": 25, "when": "14.12 22:10" },
-      { "result": "L", "map": "inferno", "score": "11:13", "elo_change": -22, "when": "14.12 21:30" },
-      { "result": "W", "map": "dust2", "score": "13:7", "elo_change": 27, "when": "13.12 19:05" }
-    ]
+    "source": "faceitanalyser.com/stats/dwfyre",
+    "matches": []
   },
   "Ne0nriders": {
-    "elo": 1400,
-    "level": 5,
+    "elo": 1687,
+    "level": 8,
+    "highest": 1742,
+    "lowest": 1253,
     "updated": "2026-12-15",
-    "matches": [
-      { "result": "W", "map": "nuke", "score": "13:10", "elo_change": 24, "when": "14.12 20:40" },
-      { "result": "L", "map": "ancient", "score": "8:13", "elo_change": -20, "when": "14.12 20:00" }
-    ]
+    "source": "faceitanalyser.com/stats/NE0NRIDeRS",
+    "matches": []
   }
 }
