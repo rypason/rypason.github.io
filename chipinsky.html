@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Чипинский — Ne0nriders</title>
+<title>Чипинский — Максим Черепинский</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -21,7 +21,6 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
 
-  /* ===== VOLYA-STYLE TOP ===== */
   .topbar {
     background: #000;
     text-align: center;
@@ -76,7 +75,7 @@
   }
   .menu {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     list-style: none;
     font-size: 12px;
     font-weight: 700;
@@ -85,6 +84,7 @@
   }
   .menu a { color: #aaa; transition: color .2s; }
   .menu a:hover { color: #fff; }
+  .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .nav-cta {
     background: #1a6bff;
     color: #fff;
@@ -92,13 +92,16 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    padding: 11px 18px;
+    padding: 11px 16px;
     border-radius: 4px;
     transition: background .2s, transform .2s;
   }
   .nav-cta:hover { background: #2a7aff; transform: translateY(-1px); }
+  .nav-cta.orange {
+    background: #ff5500;
+  }
+  .nav-cta.orange:hover { background: #ff6b35; }
 
-  /* ===== HERO — pure Volya gray ===== */
   .hero {
     background: #c8c8c8;
     min-height: 520px;
@@ -118,37 +121,41 @@
     justify-content: center;
   }
   .hero h1 {
-    font-size: clamp(56px, 9vw, 100px);
+    font-size: clamp(48px, 8vw, 88px);
     font-weight: 900;
-    line-height: 0.9;
+    line-height: 0.92;
     text-transform: uppercase;
     color: #fff;
-    letter-spacing: -3px;
+    letter-spacing: -2.5px;
     text-shadow: 0 2px 18px rgba(0,0,0,.15);
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
   .hero p {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 500;
     color: #1a1a1a;
-    max-width: 380px;
-    margin-bottom: 32px;
+    max-width: 400px;
+    margin-bottom: 28px;
     line-height: 1.5;
   }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .hero-btn {
     display: inline-block;
     background: #111;
     color: #fff;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    padding: 16px 28px;
+    padding: 14px 22px;
     border-radius: 2px;
-    width: fit-content;
     transition: transform .2s, background .2s;
   }
   .hero-btn:hover { background: #000; transform: translateY(-2px); }
+  .hero-btn.light {
+    background: #fff;
+    color: #000;
+  }
   .hero-right {
     display: flex;
     align-items: flex-end;
@@ -157,13 +164,12 @@
   }
   .hero-right img {
     width: 100%;
-    max-width: 420px;
+    max-width: 400px;
     height: auto;
-    max-height: 460px;
+    max-height: 440px;
     object-fit: contain;
   }
 
-  /* sections */
   .sec {
     max-width: 1100px;
     margin: 0 auto;
@@ -178,24 +184,6 @@
   }
   .sub { color: #888; font-size: 15px; margin-bottom: 36px; }
 
-  .grid2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .card {
-    background: #141414;
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
-    padding: 28px;
-  }
-  .card h3 {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  .card p { color: #aaa; font-size: 14px; }
-
   .about {
     background: #101010;
     border-top: 1px solid #1e1e1e;
@@ -206,18 +194,77 @@
     font-size: 16px;
     max-width: 720px;
   }
-  .about-text p { margin-bottom: 16px; }
+  .about-text p { margin-bottom: 14px; }
   .about-text b { color: #fff; }
 
-  footer {
-    text-align: center;
-    padding: 36px 20px;
-    color: #555;
-    font-size: 13px;
-    background: #000;
+  /* CONFIG BLOCKS — cybershoke style */
+  .cfg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
-  footer a { color: #888; text-decoration: underline; }
+  .cfg-card {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cfg-card.full { grid-column: 1 / -1; }
+  .cfg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #252525;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cfg-copy {
+    background: #222;
+    border: 1px solid #333;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cfg-copy:hover { color: #fff; border-color: #555; }
+  .cfg-body {
+    padding: 16px 18px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #c8c8c8;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .cfg-body .k { color: #7dd3fc; }
+  .cfg-body .v { color: #fde68a; }
+  .cfg-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222;
+    font-size: 13px;
+  }
+  .cfg-row:last-child { border-bottom: none; }
+  .cfg-row span:first-child { color: #888; }
+  .cfg-row span:last-child { font-weight: 700; color: #fff; }
 
+  .share-code {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #fbbf24;
+    word-break: break-all;
+    margin-top: 10px;
+  }
 
   .gal {
     display: grid;
@@ -232,10 +279,10 @@
   }
   .g-it img {
     width: 100%;
-    height: 260px;
+    height: 240px;
     object-fit: contain;
     background: #1a1a1a;
-    padding: 16px;
+    padding: 14px;
   }
   .g-cap {
     padding: 12px 14px;
@@ -243,19 +290,26 @@
     color: #999;
     font-weight: 600;
   }
-  @media (max-width: 900px) {
-    .gal { grid-template-columns: 1fr 1fr; }
+
+  footer {
+    text-align: center;
+    padding: 36px 20px;
+    color: #555;
+    font-size: 13px;
+    background: #000;
   }
-  @media (max-width: 520px) {
-    .gal { grid-template-columns: 1fr; }
-  }
+  footer a { color: #888; text-decoration: underline; }
 
   @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 48px 20px 24px; order: 1; }
     .hero-right { order: 2; padding-bottom: 20px; }
-    .grid2 { grid-template-columns: 1fr; }
+    .cfg-grid { grid-template-columns: 1fr; }
+    .gal { grid-template-columns: 1fr 1fr; }
     .menu { display: none; }
+  }
+  @media (max-width: 520px) {
+    .gal { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -270,32 +324,38 @@
     <div class="brand">
       <img class="brand-logo" src="chicken.png" alt="Чипинский">
       <div class="brand-text">
-        Chipinsky Production
-        <span>Ne0nriders · NSK</span>
+        Максим Черепинский
+        <span>Chipinsky · CS2</span>
       </div>
     </div>
     <ul class="menu">
       <li><a href="#about">О себе</a></li>
-      <li><a href="#facts">Факты</a></li>
+      <li><a href="#cfg">Конфиг</a></li>
       <li><a href="#gal">Галерея</a></li>
       <li><a href="index.html">dwfyre</a></li>
     </ul>
-    <a href="index.html" class="nav-cta">На сайт dwfyre →</a>
+    <div class="nav-actions">
+      <a href="https://www.faceit.com/en/players/Ne0nriders" target="_blank" rel="noopener" class="nav-cta orange">FACEIT ↗</a>
+      <a href="#cfg" class="nav-cta">Конфиг CS2</a>
+    </div>
   </div>
 </div>
 
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <h1>Ne0n<br>Riders</h1>
+      <h1>Максим<br>Черепинский</h1>
       <p>
-        Это не dwfyre. Это Чипинский.
-        Другой человек, другой вайб, другая легенда района.
+        Чипинский. Отдельная легенда.
+        Не dwfyre — другой человек, другой прицел, другой конфиг.
       </p>
-      <a href="#about" class="hero-btn">Подробнее →</a>
+      <div class="hero-btns">
+        <a href="https://www.faceit.com/en/players/Ne0nriders" target="_blank" rel="noopener" class="hero-btn light">FACEIT Ne0nriders →</a>
+        <a href="#cfg" class="hero-btn">Смотреть конфиг</a>
+      </div>
     </div>
     <div class="hero-right">
-      <img src="chicken.png" alt="Чипинский — главный кадр">
+      <img src="chicken.png" alt="Чипинский">
     </div>
   </div>
 </section>
@@ -303,38 +363,137 @@
 <section id="about" class="about">
   <div class="sec">
     <h2 class="title">Кто такой Чипинский</h2>
-    <p class="sub">Коротко и по делу</p>
+    <p class="sub">Максим Черепинский</p>
     <div class="about-text">
-      <p><b>Чипинский</b> — отдельная единица. Не путать с Носыревым.</p>
-      <p>Ник в игре: <b>Ne0nriders</b>. Свой стиль, свой подход, свой характер.</p>
-      <p>Здесь нет чужих заслуг и чужих скринов. Только его история — в том виде, в каком она есть.</p>
+      <p><b>Полное имя:</b> Максим Черепинский.</p>
+      <p><b>В игре:</b> ник на FACEIT — <b>Ne0nriders</b>.</p>
+      <p>Свой прицел, своя сенса, свой вайб. Конфиг с Cybershoke — ниже, без воды.</p>
+      <p>Сайт dwfyre — соседний. Сюда заходят за Чипинским.</p>
     </div>
   </div>
 </section>
 
-<section id="facts" class="sec">
-  <h2 class="title">Факты</h2>
-  <p class="sub">То, что важно знать</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>Отдельный профиль</h3>
-      <p>Это персональная страница Чипинского. Сайт dwfyre — соседний, но не тот же самый.</p>
+<section id="cfg" class="sec">
+  <h2 class="title">Конфиг CS2</h2>
+  <p class="sub">С Cybershoke · прицел, мышь, viewmodel, HUD, радар, misc</p>
+
+  <div class="cfg-grid">
+    <div class="cfg-card full">
+      <div class="cfg-head">
+        <span>Код прицела (share code)</span>
+        <button class="cfg-copy" type="button" onclick="copyText('CS3vGk4kpWDbQ93krHYcEeSVBx2dUO6whfDnxPiQv5id', this)">Копировать</button>
+      </div>
+      <div class="cfg-body">
+        <div class="share-code" id="shareCode">CS3vGk4kpWDbQ93krHYcEeSVBx2dUO6whfDnxPiQv5id</div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Ne0nriders</h3>
-      <p>Игровой ник. Если ищешь его в лобби или в статистике — ориентируйся на него.</p>
+
+    <div class="cfg-card">
+      <div class="cfg-head">
+        <span>Прицел</span>
+        <button class="cfg-copy" type="button" onclick="copyBlock('crosshair', this)">Копировать</button>
+      </div>
+      <div class="cfg-body" id="crosshair">cl_crosshair_drawoutline "0"
+cl_crosshair_dynamic_maxdist_splitratio "1"
+cl_crosshair_dynamic_splitalpha_innermod "0.1"
+cl_crosshair_dynamic_splitalpha_outermod "1"
+cl_crosshair_dynamic_splitdist "3"
+cl_crosshair_gap "0"
+cl_crosshair_length "3"
+cl_crosshair_t "0"
+cl_crosshair_thickness "1"
+cl_crosshairalpha "255"
+cl_crosshaircolor "5"
+cl_crosshaircolor_b "0"
+cl_crosshaircolor_g "0"
+cl_crosshaircolor_r "255"
+cl_crosshairdot "0"
+cl_crosshairgap "0"
+cl_crosshairsize "0.5"
+cl_crosshairstyle "4"
+cl_crosshairthickness "0.7"
+cl_crosshair_recoil "0"</div>
     </div>
-    <div class="card">
-      <h3>Стиль</h3>
-      <p>Минимум шума, максимум характера. Как и должен выглядеть нормальный личный сайт.</p>
+
+    <div class="cfg-card">
+      <div class="cfg-head"><span>Настройки мыши</span></div>
+      <div class="cfg-body" style="font-family:Montserrat,sans-serif;">
+        <div class="cfg-row"><span>Sensitivity</span><span>1.22</span></div>
+        <div class="cfg-row"><span>Zoom Sensitivity</span><span>1.130801</span></div>
+        <div class="cfg-row"><span>m_yaw</span><span>0.022</span></div>
+        <div class="cfg-row"><span>m_pitch</span><span>0.022</span></div>
+        <div class="cfg-row"><span>Raw Input</span><span>Вкл.</span></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Связь с dwfyre</h3>
-      <p>Можно перейти на сайт Носырева Данила одной кнопкой — но это уже другая история.</p>
+
+    <div class="cfg-card">
+      <div class="cfg-head">
+        <span>Расположение рук</span>
+        <button class="cfg-copy" type="button" onclick="copyBlock('viewmodel', this)">Копировать</button>
+      </div>
+      <div class="cfg-body" id="viewmodel">viewmodel_fov "60"
+viewmodel_offset_x "1"
+viewmodel_offset_y "1"
+viewmodel_offset_z "-1"
+viewmodel_presetpos "1"</div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-head">
+        <span>HUD</span>
+        <button class="cfg-copy" type="button" onclick="copyBlock('hud', this)">Копировать</button>
+      </div>
+      <div class="cfg-body" id="hud">cl_allow_animated_avatars "1"
+cl_drawhud "1"
+cl_hud_color "0"
+cl_show_clan_in_death_notice "1"
+cl_showfps "0"
+cl_showloadout "0"
+cl_teamcounter_playercount_instead_of_avatars "0"
+hud_scaling "1"
+hud_showtargetid "1"
+safezonex "1"
+safezoney "1"</div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-head">
+        <span>Радар</span>
+        <button class="cfg-copy" type="button" onclick="copyBlock('radar', this)">Копировать</button>
+      </div>
+      <div class="cfg-body" id="radar">cl_drawhud_force_radar "0"
+cl_hud_radar_scale "1"
+cl_radar_always_centered "1"
+cl_radar_icon_scale_min "0.6"
+cl_radar_rotate "1"
+cl_radar_scale "0.7"
+cl_radar_square_with_scoreboard "1"
+cl_teammate_colors_show "1"</div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-head">
+        <span>misc</span>
+        <button class="cfg-copy" type="button" onclick="copyBlock('misc', this)">Копировать</button>
+      </div>
+      <div class="cfg-body" id="misc">cl_silencer_mode "1"
+option_duck_method "0"
+option_speed_method "0"
+r_fullscreen_gamma "2.2"</div>
+    </div>
+
+    <div class="cfg-card full">
+      <div class="cfg-head">
+        <span>Ссылки</span>
+      </div>
+      <div class="cfg-body" style="font-family:Montserrat,sans-serif;display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="nav-cta orange" href="https://www.faceit.com/en/players/Ne0nriders" target="_blank" rel="noopener">FACEIT Ne0nriders ↗</a>
+        <a class="nav-cta" href="https://cybershoke.net/" target="_blank" rel="noopener">Cybershoke ↗</a>
+        <a class="nav-cta" href="index.html">Сайт dwfyre →</a>
+      </div>
     </div>
   </div>
 </section>
-
 
 <section id="gal" class="sec">
   <h2 class="title">Фотоархив</h2>
@@ -345,12 +504,12 @@
       <div class="g-cap">Чипинский. Основной кадр</div>
     </div>
     <div class="g-it">
-      <img src="chicken.png" alt="Чипинский на районе">
+      <img src="chicken.png" alt="На районе">
       <div class="g-cap">Чипинский на районе</div>
     </div>
     <div class="g-it">
       <img src="chicken.png" alt="После каток">
-      <div class="g-cap">После очередных каток</div>
+      <div class="g-cap">После каток</div>
     </div>
     <div class="g-it">
       <img src="chicken.png" alt="Легенда">
@@ -360,9 +519,23 @@
 </section>
 
 <footer>
-  © 2026 Чипинский (Ne0nriders) ·
+  © 2026 Максим Черепинский (Чипинский) ·
   <a href="index.html">Сайт dwfyre</a>
 </footer>
 
+<script>
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(function () {
+    var old = btn.textContent;
+    btn.textContent = 'Скопировано';
+    setTimeout(function () { btn.textContent = old; }, 1500);
+  });
+}
+function copyBlock(id, btn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  copyText(el.innerText, btn);
+}
+</script>
 </body>
 </html>
