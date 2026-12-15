@@ -3,283 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Носырев Данил (dwfyre) — Официальный сайт</title>
-<meta name="description" content="Официальный сайт легенды Новосибирска и CS2 — Носырев Данил (dwfyre). 7 LVL FACEIT, биография и фотоархив.">
-<meta name="theme-color" content="#0a0a0a">
-
-<!-- Favicon (красные глаза) -->
+<title>Носырев Данил (dwfyre)</title>
+<meta name="description" content="Носырев Данил — dwfyre, 7 LVL FACEIT. Новосибирск, школа №189.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-  :root {
-    --bg: #0c0c0c;
-    --bg-elevated: #141414;
-    --bg-card: #1a1a1a;
-    --border: #2a2a2a;
-    --border-hover: #3d3d3d;
-    --text: #f5f5f5;
-    --muted: #8a8a8a;
-    --accent: #ff5a1f;
-    --accent-glow: rgba(255, 90, 31, 0.35);
-    --success: #4ade80;
-    --fail: #f87171;
-    --radius: 12px;
-    --radius-sm: 8px;
-    --shadow: 0 8px 30px rgba(0,0,0,.4);
-    --transition: .25s cubic-bezier(.2,.8,.2,1);
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: 'Montserrat', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
+    background: #0a0a0a;
+    color: #fff;
+    line-height: 1.55;
   }
-  a { text-decoration: none; color: inherit; }
-  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
 
-  /* ========== HEADER ========== */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(8,8,8,.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 20px 12px;
+  .topbar {
+    background: #000;
+    text-align: center;
+    padding: 28px 20px 8px;
   }
   .sig {
     font-family: 'Caveat', cursive;
-    font-size: clamp(36px, 6vw, 56px);
+    font-size: clamp(48px, 9vw, 78px);
     font-weight: 700;
-    text-align: center;
+    color: #fff;
     line-height: 1;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
+    letter-spacing: -1px;
   }
-  .nav {
-    max-width: 1100px;
+
+  .navrow {
+    background: #000;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 0 20px 16px;
+  }
+  .nav-inner {
+    max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
     gap: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #1a1a1a;
   }
-  .logo {
-    font-weight: 800;
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ff3b1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
     font-size: 14px;
-    line-height: 1.25;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
   }
-  .logo span {
+  .brand-text {
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .brand-text span {
     display: block;
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 2.5px;
-    color: var(--muted);
+    letter-spacing: 2px;
+    color: #777;
     margin-top: 2px;
   }
-  nav ul {
-    list-style: none;
+  .menu {
     display: flex;
-    gap: 20px;
-    font-size: 11px;
+    gap: 28px;
+    list-style: none;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
   }
-  nav a {
-    color: var(--muted);
-    transition: color var(--transition);
-    position: relative;
-  }
-  nav a:hover, nav a.active { color: #fff; }
-  nav a.active::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-  .h-act { display: flex; gap: 8px; align-items: center; }
-  .b-sch {
-    background: #1c1c1c;
-    border: 1px solid var(--border);
-    padding: 7px 12px;
+  .menu a { color: #aaa; transition: color .2s; }
+  .menu a:hover { color: #fff; }
+  .nav-cta {
+    background: #1a6bff;
+    color: #fff;
     font-size: 11px;
-    font-weight: 700;
-    border-radius: 6px;
-    transition: border-color var(--transition), background var(--transition);
-  }
-  .b-sch:hover { border-color: #555; background: #222; }
-  .b-cool {
-    background: #fff;
-    color: #000;
-    padding: 7px 14px;
-    font-size: 11px;
-    font-weight: 900;
-    border-radius: 6px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    transition: transform var(--transition), box-shadow var(--transition);
+    padding: 10px 16px;
+    border-radius: 4px;
+    transition: background .2s, transform .2s;
   }
-  .b-cool:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(255,255,255,.15);
-  }
+  .nav-cta:hover { background: #2a7aff; transform: translateY(-1px); }
 
-  /* ========== HERO ========== */
   .hero {
-    background: linear-gradient(145deg, #8b8e93 0%, #c2c5c9 45%, #7a7d82 100%);
-    color: #111;
-    padding: 50px 20px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,255,255,.12), transparent 60%);
-    pointer-events: none;
-  }
-  .h-box {
-    max-width: 1100px;
-    margin: 0 auto;
+    background: #c5c5c5;
+    min-height: 480px;
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
-    position: relative;
+    align-items: stretch;
   }
-  .h-txt {
-    flex: 1;
-    min-width: 280px;
-    padding-bottom: 55px;
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    min-height: 480px;
   }
-  .h-txt h1 {
-    font-size: clamp(36px, 6vw, 52px);
+  .hero-left {
+    padding: 60px 40px 70px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-kicker {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(52px, 8vw, 92px);
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 0.92;
     text-transform: uppercase;
     color: #fff;
-    text-shadow: 0 3px 20px rgba(0,0,0,.2);
-    margin-bottom: 18px;
-    letter-spacing: -1px;
+    letter-spacing: -3px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.12);
+    margin-bottom: 22px;
   }
-  .h-txt p {
-    font-size: 16px;
-    font-weight: 600;
+  .hero p {
+    font-size: 17px;
+    font-weight: 500;
     color: #1a1a1a;
-    max-width: 460px;
-    margin-bottom: 28px;
+    max-width: 380px;
+    margin-bottom: 32px;
+    line-height: 1.5;
   }
-  .h-txt p a {
+  .hero p a {
     text-decoration: underline;
     text-underline-offset: 3px;
+    font-weight: 700;
   }
-  .h-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn-w, .btn-b {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 14px 26px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border-radius: 6px;
-    transition: transform var(--transition), box-shadow var(--transition);
-  }
-  .btn-w {
-    background: #fff;
-    color: #000;
-    box-shadow: 0 4px 18px rgba(0,0,0,.12);
-  }
-  .btn-b {
-    background: #0a0a0a;
+  .hero-btn {
+    display: inline-block;
+    background: #111;
     color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 28px;
+    border-radius: 2px;
+    width: fit-content;
+    transition: transform .2s, background .2s;
   }
-  .btn-w:hover, .btn-b:hover {
-    transform: translateY(-2px);
-  }
-  .btn-w:hover { box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-  .h-img {
-    flex: 1;
-    min-width: 260px;
+  .hero-btn:hover { background: #000; transform: translateY(-2px); }
+  .hero-right {
     display: flex;
-    justify-content: center;
     align-items: flex-end;
+    justify-content: center;
   }
-  .h-img img {
+  .hero-right img {
     width: 100%;
-    max-width: 360px;
-    height: 430px;
+    max-width: 440px;
+    height: 500px;
     object-fit: cover;
-    object-position: top;
-    border-radius: 14px 14px 0 0;
-    box-shadow: 0 -8px 40px rgba(0,0,0,.3);
+    object-position: top center;
   }
 
-  /* ========== SECTIONS ========== */
   .sec {
-    max-width: 1100px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 70px 20px;
+    padding: 72px 20px;
   }
   .title {
-    font-size: clamp(24px, 4vw, 32px);
+    font-size: clamp(26px, 4vw, 34px);
     font-weight: 900;
     text-transform: uppercase;
-    margin-bottom: 8px;
     letter-spacing: -0.5px;
+    margin-bottom: 8px;
   }
-  .sub {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 36px;
-  }
+  .sub { color: #888; font-size: 15px; margin-bottom: 36px; }
 
-  /* FACEIT bar */
   .faceit-bar {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-bottom: 40px;
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid #ff5500;
+    border-radius: 10px;
+    padding: 26px 28px;
+    margin-bottom: 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    gap: 18px;
   }
-  .faceit-bar:hover {
-    border-color: #3a3a3a;
-    box-shadow: 0 0 0 1px rgba(255,90,31,.15);
-  }
-  .f-info h3 {
+  .faceit-bar h3 {
     font-size: 22px;
     font-weight: 900;
     display: flex;
@@ -287,660 +223,354 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .lvl-7 {
-    background: var(--accent);
+  .lvl {
+    background: #ff5500;
     color: #fff;
     font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 5px;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 16px var(--accent-glow);
+    padding: 4px 10px;
+    border-radius: 4px;
   }
-  .f-info p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 6px;
-  }
+  .faceit-bar p { color: #999; font-size: 13px; margin-top: 6px; }
   .f-links { display: flex; gap: 8px; flex-wrap: wrap; }
   .f-btn {
     background: #222;
-    border: 1px solid #383838;
+    border: 1px solid #3a3a3a;
     padding: 10px 16px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    transition: background .2s, border-color .2s;
   }
-  .f-btn:hover {
-    background: #2c2c2c;
-    border-color: #555;
-    transform: translateY(-1px);
-  }
-  .f-btn.main {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .f-btn.main:hover {
-    background: #ff6b35;
-    box-shadow: 0 4px 18px var(--accent-glow);
-  }
+  .f-btn:hover { background: #2e2e2e; border-color: #555; }
+  .f-btn.main { background: #ff5500; border-color: #ff5500; }
+  .f-btn.main:hover { background: #ff6b35; }
 
-  /* Cards */
   .grid3 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
   }
   .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: #141414;
+    border: 1px solid #262626;
+    border-radius: 10px;
     padding: 28px;
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    transition: transform .25s, border-color .25s;
   }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-hover);
-    box-shadow: var(--shadow);
-  }
+  .card:hover { transform: translateY(-4px); border-color: #3a3a3a; }
   .tag {
     display: inline-block;
     background: #fff;
     color: #000;
     font-size: 10px;
     font-weight: 800;
-    padding: 4px 10px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 3px;
     margin-bottom: 14px;
-    width: fit-content;
-    border-radius: 4px;
   }
-  .card h3 {
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    letter-spacing: -0.3px;
-  }
-  .card p {
-    color: #b0b0b0;
-    font-size: 14px;
-    flex-grow: 1;
-  }
-  .s-link {
+  .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+  .card p { color: #aaa; font-size: 14px; }
+  .card .more {
     display: inline-block;
     margin-top: 16px;
     font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
-    color: #fff;
     border-bottom: 1.5px solid #fff;
     padding-bottom: 2px;
-    width: fit-content;
-    transition: color var(--transition), border-color var(--transition);
   }
-  .s-link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
+  .card .more:hover { color: #ff5500; border-color: #ff5500; }
 
-  /* Skills */
-  .sk-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+  .skills {
+    background: #141414;
+    border: 1px solid #262626;
+    border-radius: 10px;
     padding: 28px;
-    border-radius: var(--radius);
     margin-top: 28px;
   }
-  .sk-row { margin-bottom: 20px; }
+  .sk-row { margin-bottom: 18px; }
   .sk-row:last-child { margin-bottom: 0; }
-  .sk-inf {
+  .sk-top {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
     font-weight: 700;
-    margin-bottom: 8px;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    margin-bottom: 8px;
   }
-  .sk-bar {
-    width: 100%;
-    height: 8px;
-    background: #0d0d0d;
-    border-radius: 4px;
-    overflow: hidden;
-  }
+  .sk-bar { height: 8px; background: #0a0a0a; border-radius: 4px; overflow: hidden; }
   .sk-fill {
     height: 100%;
-    background: linear-gradient(90deg, #fff 0%, #e0e0e0 100%);
+    background: #fff;
     border-radius: 4px;
     width: 0;
-    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    transition: width 1.1s cubic-bezier(.2,.8,.2,1);
   }
-  .sk-fill.done { width: var(--w); }
+  .sk-fill.on { width: var(--w); }
 
-  /* ========== UPGRADER ========== */
-  .upg-sec {
-    background: #080808;
+  .bio {
+    background: #0f0f0f;
     border-top: 1px solid #1e1e1e;
     border-bottom: 1px solid #1e1e1e;
   }
-  .upg-box {
-    background: var(--bg-elevated);
-    border: 1px solid #252525;
-    border-radius: 16px;
-    padding: 36px 28px;
+  .bio-grid {
     display: grid;
-    grid-template-columns: 1fr 280px 1fr;
-    gap: 28px;
-    align-items: center;
-  }
-  .side {
-    background: #111;
-    border: 1px solid #222;
-    padding: 20px;
-    border-radius: var(--radius);
-  }
-  .side h4 {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    letter-spacing: 1.2px;
-    font-weight: 700;
-  }
-  .i-sel { display: flex; flex-direction: column; gap: 8px; }
-  .i-btn {
-    background: #1a1a1a;
-    border: 1px solid #2e2e2e;
-    color: #fff;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    transition: border-color var(--transition), background var(--transition), transform .15s;
-  }
-  .i-btn:hover { border-color: #444; background: #222; }
-  .i-btn.active {
-    border-color: #fff;
-    background: #262626;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08);
-  }
-  .i-btn span {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 400;
-    margin-top: 2px;
-  }
-
-  .w-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .wheel {
-    position: relative;
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    background: #0f0f0f;
-    border: 5px solid #2a2a2a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 40px rgba(0,0,0,.6), 0 0 30px rgba(0,0,0,.3);
-  }
-  .w-zone {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(#fff 0% 50%, #1a1a1a 50% 100%);
-    transition: background .3s;
-  }
-  .w-in {
-    position: relative;
-    z-index: 2;
-    width: 165px;
-    height: 165px;
-    border-radius: 50%;
-    background: #121212;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    box-shadow: 0 0 20px rgba(0,0,0,.5);
-  }
-  .w-in #chTxt {
-    font-size: 42px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .w-in small {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 4px;
-  }
-  .orbit {
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    z-index: 5;
-    transition: transform 3.4s cubic-bezier(.12,.85,.2,1);
-    pointer-events: none;
-  }
-  .arrow {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 9px solid transparent;
-    border-right: 9px solid transparent;
-    border-top: 16px solid #fff;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,.5));
-  }
-  .c-btns {
-    display: flex;
-    gap: 8px;
-    margin-top: 18px;
-  }
-  .c-btn {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    color: #fff;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background var(--transition), color var(--transition), border-color var(--transition);
-  }
-  .c-btn:hover { border-color: #555; }
-  .c-btn.active {
-    background: #fff;
-    color: #000;
-    border-color: #fff;
-  }
-  .s-btn {
-    margin-top: 16px;
-    width: 100%;
-    max-width: 230px;
-    background: #fff;
-    color: #000;
-    border: none;
-    padding: 15px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), opacity .2s;
-  }
-  .s-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255,255,255,.2);
-  }
-  .s-btn:disabled { opacity: .45; cursor: not-allowed; }
-  .res {
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 800;
-    text-align: center;
-    min-height: 22px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .hist {
-    margin-top: 14px;
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .h-b {
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-weight: 700;
-    background: #1a1a1a;
-    border: 1px solid #333;
-  }
-
-  /* Confetti canvas */
-  #confetti {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-  }
-
-  /* ========== BIO ========== */
-  .bio {
-    background: #101010;
-    border-bottom: 1px solid #222;
-  }
-  .b-txt {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
     color: #c8c8c8;
     font-size: 15px;
   }
-  .b-txt p { margin-bottom: 14px; }
-  .b-txt b { color: #fff; font-weight: 700; }
-  .b-txt a {
+  .bio-grid b { color: #fff; }
+  .bio-grid a {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 3px;
     font-weight: 600;
   }
+  .bio-grid p { margin-bottom: 14px; }
 
-  /* ========== GALLERY ========== */
   .gal {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
   }
   .g-it {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: #141414;
+    border: 1px solid #262626;
+    border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    transition: transform .25s, border-color .25s;
   }
-  .g-it:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-hover);
-    box-shadow: var(--shadow);
-  }
+  .g-it:hover { transform: translateY(-4px); border-color: #3a3a3a; }
   .g-it img {
     width: 100%;
-    height: 340px;
+    height: 280px;
     object-fit: cover;
-    background: #0f0f0f;
-    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    transition: transform .45s;
   }
   .g-it:hover img { transform: scale(1.04); }
   .g-cap {
-    padding: 14px 16px;
-    font-size: 13px;
-    color: var(--muted);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #999;
     font-weight: 600;
   }
 
-  /* Lightbox */
-  .lightbox {
+  footer {
+    text-align: center;
+    padding: 36px 20px;
+    color: #555;
+    font-size: 13px;
+    background: #000;
+  }
+  footer a { color: #888; text-decoration: underline; }
+
+  .lb {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.92);
+    background: rgba(0,0,0,.93);
     z-index: 200;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     visibility: hidden;
-    transition: opacity .3s, visibility .3s;
+    transition: .3s;
     padding: 20px;
   }
-  .lightbox.open {
-    opacity: 1;
-    visibility: visible;
-  }
-  .lightbox img {
+  .lb.open { opacity: 1; visibility: visible; }
+  .lb img {
     max-width: min(90vw, 900px);
     max-height: 85vh;
-    border-radius: 10px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    border-radius: 8px;
   }
-  .lb-close {
+  .lb-x {
     position: absolute;
-    top: 20px;
-    right: 24px;
-    background: #222;
-    border: 1px solid #444;
-    color: #fff;
+    top: 18px;
+    right: 22px;
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    font-size: 20px;
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    font-size: 22px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background .2s;
   }
-  .lb-close:hover { background: #333; }
 
-  /* Footer */
-  footer {
-    background: #050505;
-    border-top: 1px solid #1e1e1e;
-    padding: 32px 20px;
-    text-align: center;
-    color: #555;
-    font-size: 13px;
-  }
-  footer a {
-    color: #888;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  footer a:hover { color: #ccc; }
-
-  /* Reveal animation */
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+    transform: translateY(20px);
+    transition: opacity .65s, transform .65s;
   }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.on { opacity: 1; transform: none; }
 
-  /* Responsive */
   @media (max-width: 900px) {
-    .upg-box { grid-template-columns: 1fr; }
-    .w-wrap { order: -1; }
+    .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 48px 20px 30px; order: 1; }
+    .hero-right { order: 2; }
+    .hero-right img { max-width: 100%; height: 380px; margin: 0 auto; }
+    .grid3 { grid-template-columns: 1fr; }
+    .gal { grid-template-columns: 1fr 1fr; }
+    .bio-grid { grid-template-columns: 1fr; }
+    .menu { display: none; }
   }
-  @media (max-width: 768px) {
-    nav ul { display: none; }
-    .h-txt h1 { font-size: 34px; }
-    .h-img img { height: 360px; max-width: 300px; }
-    .sec { padding: 50px 16px; }
-  }
-  @media (max-width: 480px) {
-    .h-btns { flex-direction: column; }
-    .btn-w, .btn-b { width: 100%; justify-content: center; }
-    .faceit-bar { padding: 20px; }
+  @media (max-width: 520px) {
+    .gal { grid-template-columns: 1fr; }
+    .brand-text { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<div class="topbar">
   <div class="sig">Носырев Данил</div>
-  <div class="nav">
-    <div class="logo">
-      DANIL "DWFYRE" NOSYREV
-      <span>PRODUCTION · NSK</span>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="#faceit">FACEIT</a></li>
-        <li><a href="#bio">Биография</a></li>
-        <li><a href="#gal">Галерея</a></li>
-        <li><a href="upgrader.html">Апгрейдер</a></li>
-      </ul>
-    </nav>
-    <div class="h-act">
-      <a href="http://school-189.nios.ru" target="_blank" rel="noopener" class="b-sch">Школа №189 · НСК ↗</a>
-      <a href="upgrader.html" class="b-cool">🔥 Я крутой</a>
-    </div>
-  </div>
-</header>
+</div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="h-box">
-    <div class="h-txt">
-      <h1>Легенда<br>НСК и КС</h1>
-      <p>
-        Ник на FACEIT: <b>dwfyre</b> (7 LVL). Разношу в CS2, тащу катки в Dota 2,
-        а в перерывах покоряю <a href="http://school-189.nios.ru" target="_blank" rel="noopener">189-ю школу Новосибирска</a>.
-      </p>
-      <div class="h-btns">
-        <a href="upgrader.html" class="btn-w">🔥 Я крутой (апгрейдер)</a>
-        <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="btn-b">Профиль dwfyre ↗</a>
+<div class="navrow">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div class="brand-text">
+        Danil "dwfyre" Nosyrev
+        <span>Production · NSK</span>
       </div>
     </div>
-    <div class="h-img">
-      <img src="IMG_20261210_154354_797.jpg" alt="Носырев Данил (dwfyre)" width="360" height="430">
+    <ul class="menu">
+      <li><a href="#faceit">FACEIT</a></li>
+      <li><a href="#bio">Биография</a></li>
+      <li><a href="#gal">Галерея</a></li>
+      <li><a href="upgrader.html">Апгрейдер</a></li>
+    </ul>
+    <a href="http://school-189.nios.ru/" target="_blank" rel="noopener" class="nav-cta">Школа №189 ↗</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-kicker">CS2 · FACEIT · NSK</div>
+      <h1>Легенда<br>НСК и КС</h1>
+      <p>
+        Ник <b>dwfyre</b>, 7 LVL FACEIT.
+        Разношу в CS2, тащу Dota 2,
+        покоряю <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">189-ю школу</a> Новосибирска.
+      </p>
+      <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="hero-btn">Профиль FACEIT →</a>
+    </div>
+    <div class="hero-right">
+      <img src="IMG_20261210_154354_797.jpg" alt="Носырев Данил dwfyre">
     </div>
   </div>
 </section>
 
-<!-- FACEIT + ACHIEVEMENTS -->
 <section id="faceit" class="sec">
   <div class="faceit-bar reveal">
-    <div class="f-info">
-      <h3>FACEIT: dwfyre <span class="lvl-7">7 LVL</span></h3>
-      <p>Рейтинговый дивизион CS2 (1351–1530 ELO) · Активный игрок · Локация: Новосибирск</p>
+    <div>
+      <h3>FACEIT: dwfyre <span class="lvl">7 LVL</span></h3>
+      <p>Рейтинг CS2 · 1351–1530 ELO · Новосибирск</p>
     </div>
     <div class="f-links">
-      <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="f-btn main">Открыть FACEIT ↗</a>
-      <a href="https://faceitanalyser.com/players/dwfyre" target="_blank" rel="noopener" class="f-btn">FACEIT Analyser</a>
-      <a href="https://www.faceit.com/en/players/dwfyre/stats/cs2" target="_blank" rel="noopener" class="f-btn">FACEIT Stats</a>
+      <a class="f-btn main" href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener">Открыть FACEIT ↗</a>
+      <a class="f-btn" href="https://faceitanalyser.com/players/dwfyre" target="_blank" rel="noopener">Analyser</a>
+      <a class="f-btn" href="https://www.faceit.com/en/players/dwfyre/stats/cs2" target="_blank" rel="noopener">Stats</a>
     </div>
   </div>
 
   <h2 class="title reveal">Главные достижения</h2>
-  <p class="sub reveal">Три кита, на которых держится авторитет dwfyre</p>
+  <p class="sub reveal">Три кита авторитета dwfyre</p>
 
   <div class="grid3">
     <div class="card reveal">
-      <div>
-        <span class="tag">Counter-Strike 2</span>
-        <h3>dwfyre · 7 LVL FACEIT</h3>
-        <p>Жёсткий аим, идеальное понимание таймингов и холодная голова в клатчах 1 в 4. Противники начинают нервничать ещё на стадии пика карт, когда видят ник <b>dwfyre</b> в лобби.</p>
-      </div>
+      <span class="tag">Counter-Strike 2</span>
+      <h3>7 LVL FACEIT</h3>
+      <p>Жёсткий аим, тайминги и холодная голова в клатчах 1 в 4. Ник dwfyre в лобби — уже давление.</p>
     </div>
     <div class="card reveal">
-      <div>
-        <span class="tag">Dota 2</span>
-        <h3>Опытный Dota-плеер</h3>
-        <p>Чувствует карту лучше любого варда. Умеет затащить даже самую безнадёжную игру на 60-й минуте, грамотно нажимает кнопки и держит макро-игру под полным контролем.</p>
-      </div>
+      <span class="tag">Dota 2</span>
+      <h3>Опытный плеер</h3>
+      <p>Чувствует карту лучше варда. Затаскивает безнадёжные игры и держит макро под контролем.</p>
     </div>
     <div class="card reveal">
-      <div>
-        <span class="tag">Новосибирск</span>
-        <h3>Школа №189</h3>
-        <p>Главный авторитет родной 189-й школы города Новосибирска. Успешно совмещает учебные будни с жёстким гриндом рейтинга и ночными катками с пацанами.</p>
-      </div>
-      <a href="http://school-189.nios.ru" target="_blank" rel="noopener" class="s-link">Перейти на сайт школы №189 →</a>
+      <span class="tag">Новосибирск</span>
+      <h3>Школа №189</h3>
+      <p>Главный авторитет родной 189-й. Гриндит рейтинг и не забывает про школу.</p>
+      <a class="more" href="http://school-189.nios.ru/" target="_blank" rel="noopener">Сайт школы →</a>
     </div>
   </div>
 
-  <div class="sk-box reveal">
+  <div class="skills reveal">
     <div class="sk-row">
-      <div class="sk-inf">
-        <span>Аим и реакция dwfyre (7 LVL FACEIT)</span>
-        <span>94%</span>
-      </div>
+      <div class="sk-top"><span>Аим и реакция</span><span>94%</span></div>
       <div class="sk-bar"><div class="sk-fill" style="--w:94%"></div></div>
     </div>
     <div class="sk-row">
-      <div class="sk-inf">
-        <span>Макро-игра и микроконтроль (Dota 2)</span>
-        <span>91%</span>
-      </div>
+      <div class="sk-top"><span>Макро и микро (Dota 2)</span><span>91%</span></div>
       <div class="sk-bar"><div class="sk-fill" style="--w:91%"></div></div>
     </div>
     <div class="sk-row">
-      <div class="sk-inf">
-        <span>Авторитет в Школе №189 (Новосибирск)</span>
-        <span>100%</span>
-      </div>
+      <div class="sk-top"><span>Авторитет в 189-й</span><span>100%</span></div>
       <div class="sk-bar"><div class="sk-fill" style="--w:100%"></div></div>
     </div>
   </div>
 </section>
 
-<!-- BIO -->
 <section id="bio" class="bio">
   <div class="sec">
     <h2 class="title reveal">Подробно о легенде</h2>
-    <p class="sub reveal">Почему Носырев Данил (dwfyre) — по-настоящему крутой игрок и кент</p>
-    <div class="b-txt reveal">
+    <p class="sub reveal">Почему dwfyre — крутой игрок и кент</p>
+    <div class="bio-grid reveal">
       <div>
-        <p><b>Путь dwfyre и 7-й уровень FACEIT.</b> Для многих седьмой лвл фасика остаётся недостижимой мечтой, но для Данила под ником <b>dwfyre</b> это просто рабочая база. За плечами сотни часов тренировок, знание всех раскидок и умение перевернуть игру в любой момент.</p>
-        <p><b>Универсальность в Dota 2.</b> Помимо шутеров, Данил уверенно чувствует себя в Доте. Отличная реакция, полученная в КС, помогает идеально доджить скиллы и выдавать прокасты без единой ошибки.</p>
+        <p><b>Путь на 7 LVL FACEIT.</b> Для многих седьмой уровень — мечта. Для Данила под ником dwfyre — рабочая база. Сотни часов, раскидки, умение перевернуть раунд.</p>
+        <p><b>Dota 2.</b> Реакция из КС помогает доджить скиллы и выдавать чистые прокасты.</p>
       </div>
       <div>
-        <p><b>Будни в Новосибирске.</b> Вне компьютера Данил — свой парень из Новосибирска, который учится в <a href="http://school-189.nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>. В коридорах школы его знают все: всегда на позитиве, готов поддержать любой движ, выручить в трудной ситуации и раздать стиля.</p>
-        <p><b>Надёжный тиммейт и друг.</b> Главная фишка Данила — он никогда не тильтует по пустякам и не бросает своих ни в виртуальных боях, ни в реальной жизни. Настоящий сибирский характер.</p>
+        <p><b>Новосибирск.</b> Учится в <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">МБОУ СОШ №189</a>. В школе его знают: на позитиве, всегда в движе, свой парень.</p>
+        <p><b>Тиммейт.</b> Не тильтует по пустякам и не бросает своих — ни в игре, ни в жизни.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GALLERY -->
 <section id="gal" class="sec">
   <h2 class="title reveal">Фотоархив</h2>
-  <p class="sub reveal">Эксклюзивные кадры с района и из жизни</p>
+  <p class="sub reveal">Кадры с района и из жизни</p>
   <div class="gal">
     <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
       <img src="krasavchik.jpg" alt="Вот такой я красавчик" loading="lazy">
       <div class="g-cap">Вот такой я красавчик</div>
     </div>
     <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="IMG_20261210_154354_797.jpg" alt="На стиле в родной 189-й школе" loading="lazy">
+      <img src="IMG_20261210_154354_797.jpg" alt="На стиле в 189-й" loading="lazy">
       <div class="g-cap">На стиле в родной 189-й школе</div>
     </div>
     <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="uxZgYUj0KD-pL23YB3aRhuCFCUuV6J5kMtQSWYN0ixyQwTAxK2JtU15eD-GgJr4EK0sftOgWloSrHeWhJ-818Dv-.jpg" alt="Архивный кадр с района в Новосибирске" loading="lazy">
-      <div class="g-cap">Архивный кадр с района в Новосибирске</div>
+      <img src="uxZgYUj0KD-pL23YB3aRhuCFCUuV6J5kMtQSWYN0ixyQwTAxK2JtU15eD-GgJr4EK0sftOgWloSrHeWhJ-818Dv-.jpg" alt="С района" loading="lazy">
+      <div class="g-cap">Архивный кадр с района</div>
     </div>
     <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="xVEy4vHiRtU.jpg" alt="После очередных победных каток за dwfyre" loading="lazy">
-      <div class="g-cap">После очередных победных каток за dwfyre</div>
+      <img src="xVEy4vHiRtU.jpg" alt="После каток" loading="lazy">
+      <div class="g-cap">После победных каток</div>
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Официальный сайт Носырева Данила (dwfyre). Новосибирск,
-  <a href="http://school-189.nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>.
+  © 2026 Носырев Данил (dwfyre) · Новосибирск ·
+  <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">МБОУ СОШ №189</a>
 </footer>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lb" onclick="closeLb()">
-  <button class="lb-close" onclick="closeLb()" aria-label="Закрыть">×</button>
-  <img id="lbImg" src="" alt="Фото">
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-x" onclick="closeLb()" aria-label="Закрыть">×</button>
+  <img id="lbImg" src="" alt="">
 </div>
 
 <script>
-/* ===== Lightbox ===== */
 function openLb(src) {
   document.getElementById('lbImg').src = src;
   document.getElementById('lb').classList.add('open');
@@ -950,44 +580,20 @@ function closeLb() {
   document.getElementById('lb').classList.remove('open');
   document.body.style.overflow = '';
 }
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLb();
-});
-
-/* ===== Scroll reveal + skill bars + active nav ===== */
-const reveals = document.querySelectorAll('.reveal');
-const fills = document.querySelectorAll('.sk-fill');
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('nav a');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      if (e.target.classList.contains('sk-box') || e.target.querySelector?.('.sk-fill')) {
-        fills.forEach(f => f.classList.add('done'));
-      }
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.sk-fill').forEach(f => f.classList.add('on'));
     }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-reveals.forEach(el => io.observe(el));
-document.querySelector('.sk-box') && io.observe(document.querySelector('.sk-box'));
-
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 window.addEventListener('load', () => {
-  setTimeout(() => fills.forEach(f => f.classList.add('done')), 400);
+  setTimeout(() => document.querySelectorAll('.sk-fill').forEach(f => f.classList.add('on')), 300);
 });
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 120) current = s.id;
-  });
-  navLinks.forEach(a => {
-    const href = a.getAttribute('href') || '';
-    a.classList.toggle('active', href === '#' + current);
-  });
-}, { passive: true });
 </script>
 </body>
 </html>
