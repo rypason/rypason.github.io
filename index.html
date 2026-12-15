@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Носырев Данил (dwfyre) — Официальный сайт и Апгрейдер</title>
-<meta name="description" content="Официальный сайт легенды Новосибирска и CS2 — Носырев Данил (dwfyre). 7 LVL FACEIT. Апгрейдер, биография и фотоархив.">
+<title>Носырев Данил (dwfyre) — Официальный сайт</title>
+<meta name="description" content="Официальный сайт легенды Новосибирска и CS2 — Носырев Данил (dwfyre). 7 LVL FACEIT, биография и фотоархив.">
 <meta name="theme-color" content="#0a0a0a">
 
 <!-- Favicon (красные глаза) -->
@@ -777,8 +777,6 @@
 </head>
 <body>
 
-<canvas id="confetti"></canvas>
-
 <header>
   <div class="sig">Носырев Данил</div>
   <div class="nav">
@@ -789,14 +787,14 @@
     <nav>
       <ul>
         <li><a href="#faceit">FACEIT</a></li>
-        <li><a href="#upg">Апгрейдер</a></li>
         <li><a href="#bio">Биография</a></li>
         <li><a href="#gal">Галерея</a></li>
+        <li><a href="upgrader.html">Апгрейдер</a></li>
       </ul>
     </nav>
     <div class="h-act">
-      <a href="http://nios.ru" target="_blank" rel="noopener" class="b-sch">Школа №189 · НСК ↗</a>
-      <a href="#upg" class="b-cool">🔥 Я крутой</a>
+      <a href="http://school-189.nios.ru" target="_blank" rel="noopener" class="b-sch">Школа №189 · НСК ↗</a>
+      <a href="upgrader.html" class="b-cool">🔥 Я крутой</a>
     </div>
   </div>
 </header>
@@ -808,10 +806,10 @@
       <h1>Легенда<br>НСК и КС</h1>
       <p>
         Ник на FACEIT: <b>dwfyre</b> (7 LVL). Разношу в CS2, тащу катки в Dota 2,
-        а в перерывах покоряю <a href="http://nios.ru" target="_blank" rel="noopener">189-ю школу Новосибирска</a>.
+        а в перерывах покоряю <a href="http://school-189.nios.ru" target="_blank" rel="noopener">189-ю школу Новосибирска</a>.
       </p>
       <div class="h-btns">
-        <a href="#upg" class="btn-w">🔥 Я крутой (апгрейдер)</a>
+        <a href="upgrader.html" class="btn-w">🔥 Я крутой (апгрейдер)</a>
         <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="btn-b">Профиль dwfyre ↗</a>
       </div>
     </div>
@@ -859,7 +857,7 @@
         <h3>Школа №189</h3>
         <p>Главный авторитет родной 189-й школы города Новосибирска. Успешно совмещает учебные будни с жёстким гриндом рейтинга и ночными катками с пацанами.</p>
       </div>
-      <a href="http://nios.ru" target="_blank" rel="noopener" class="s-link">Перейти на сайт школы №189 →</a>
+      <a href="http://school-189.nios.ru" target="_blank" rel="noopener" class="s-link">Перейти на сайт школы №189 →</a>
     </div>
   </div>
 
@@ -888,69 +886,6 @@
   </div>
 </section>
 
-<!-- UPGRADER -->
-<section id="upg" class="upg-sec">
-  <div class="sec">
-    <h2 class="title reveal">Личный апгрейдер dwfyre</h2>
-    <p class="sub reveal">Испытай удачу и прокачай свой статус на районе и на фасике</p>
-
-    <div class="upg-box reveal">
-      <!-- Left: what we stake -->
-      <div class="side">
-        <h4>1. Что ставим на кон</h4>
-        <div class="i-sel" id="lItems">
-          <button class="i-btn active" onclick="sel(this,'8 LVL FACEIT (1600+ ELO)')">
-            7 LVL FACEIT (dwfyre)
-            <span>Текущий ранг</span>
-          </button>
-          <button class="i-btn" onclick="sel(this,'AWP Asiimov')">
-            Дефолтный калаш
-            <span>Обычный скин</span>
-          </button>
-          <button class="i-btn" onclick="sel(this,'Легенда 189-й')">
-            Обычный ученик
-            <span>Статус в НСК</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Center: wheel -->
-      <div class="w-wrap">
-        <div class="wheel">
-          <div class="w-zone" id="wZone"></div>
-          <div class="w-in">
-            <div id="chTxt">50%</div>
-            <small>шанс успеха</small>
-          </div>
-          <div class="orbit" id="orb">
-            <div class="arrow"></div>
-          </div>
-        </div>
-        <div class="c-btns">
-          <button class="c-btn" onclick="setC(20,this)">20%</button>
-          <button class="c-btn active" onclick="setC(50,this)">50%</button>
-          <button class="c-btn" onclick="setC(75,this)">75%</button>
-        </div>
-        <button class="s-btn" id="sBtn" onclick="spin()">Крутить апгрейд</button>
-        <div class="res" id="res"></div>
-        <div class="hist" id="hist"></div>
-      </div>
-
-      <!-- Right: target -->
-      <div class="side">
-        <h4>2. Цель апгрейда</h4>
-        <div style="background:#1a1a1a;border:1px solid #2e2e2e;padding:16px;border-radius:8px;margin-bottom:16px;">
-          <div id="tName" style="font-weight:800;font-size:15px;">8 LVL FACEIT (1600+ ELO)</div>
-          <div style="font-size:12px;color:#888;margin-top:4px;">Награда за успешный крафт</div>
-        </div>
-        <div style="font-size:12px;color:#666;line-height:1.5;">
-          Выбери, что ставишь, шанс и крути. История последних попыток отображается ниже.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- BIO -->
 <section id="bio" class="bio">
   <div class="sec">
@@ -962,7 +897,7 @@
         <p><b>Универсальность в Dota 2.</b> Помимо шутеров, Данил уверенно чувствует себя в Доте. Отличная реакция, полученная в КС, помогает идеально доджить скиллы и выдавать прокасты без единой ошибки.</p>
       </div>
       <div>
-        <p><b>Будни в Новосибирске.</b> Вне компьютера Данил — свой парень из Новосибирска, который учится в <a href="http://nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>. В коридорах школы его знают все: всегда на позитиве, готов поддержать любой движ, выручить в трудной ситуации и раздать стиля.</p>
+        <p><b>Будни в Новосибирске.</b> Вне компьютера Данил — свой парень из Новосибирска, который учится в <a href="http://school-189.nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>. В коридорах школы его знают все: всегда на позитиве, готов поддержать любой движ, выручить в трудной ситуации и раздать стиля.</p>
         <p><b>Надёжный тиммейт и друг.</b> Главная фишка Данила — он никогда не тильтует по пустякам и не бросает своих ни в виртуальных боях, ни в реальной жизни. Настоящий сибирский характер.</p>
       </div>
     </div>
@@ -974,6 +909,10 @@
   <h2 class="title reveal">Фотоархив</h2>
   <p class="sub reveal">Эксклюзивные кадры с района и из жизни</p>
   <div class="gal">
+    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
+      <img src="krasavchik.jpg" alt="Вот такой я красавчик" loading="lazy">
+      <div class="g-cap">Вот такой я красавчик</div>
+    </div>
     <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
       <img src="IMG_20261210_154354_797.jpg" alt="На стиле в родной 189-й школе" loading="lazy">
       <div class="g-cap">На стиле в родной 189-й школе</div>
@@ -991,7 +930,7 @@
 
 <footer>
   © 2026 Официальный сайт Носырева Данила (dwfyre). Новосибирск,
-  <a href="http://nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>.
+  <a href="http://school-189.nios.ru" target="_blank" rel="noopener">МБОУ СОШ №189</a>.
 </footer>
 
 <!-- Lightbox -->
@@ -1001,106 +940,6 @@
 </div>
 
 <script>
-/* ===== Upgrader ===== */
-let ch = 50, tg = '8 LVL FACEIT (1600+ ELO)', rot = 0, sp = false, hArr = [];
-
-function sel(b, t) {
-  if (sp) return;
-  document.querySelectorAll('#lItems .i-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  tg = t;
-  document.getElementById('tName').innerText = t;
-}
-
-function setC(v, b) {
-  if (sp) return;
-  ch = v;
-  document.querySelectorAll('.c-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  document.getElementById('chTxt').innerText = v + '%';
-  document.getElementById('wZone').style.background =
-    `conic-gradient(#fff 0% ${v}%, #1a1a1a ${v}% 100%)`;
-}
-
-function spin() {
-  if (sp) return;
-  sp = true;
-  const btn = document.getElementById('sBtn');
-  const res = document.getElementById('res');
-  btn.disabled = true;
-  res.innerText = 'Крутим...';
-  res.style.color = '#fff';
-
-  // Extra spins + random landing
-  const extra = 5 + Math.floor(Math.random() * 3); // 5–7 full turns
-  const land = Math.random() * 360;
-  rot = rot + extra * 360 + (360 - (rot % 360)) + land;
-  document.getElementById('orb').style.transform = `rotate(${rot}deg)`;
-
-  setTimeout(() => {
-    const angle = rot % 360;
-    const win = angle <= (ch / 100) * 360;
-    res.innerText = win ? 'Успех! Получено: ' + tg : 'Не повезло! Попробуй ещё раз';
-    res.style.color = win ? '#4ade80' : '#f87171';
-
-    hArr.unshift({ n: tg, w: win });
-    if (hArr.length > 6) hArr.pop();
-    document.getElementById('hist').innerHTML = hArr.map(i =>
-      `<span class="h-b" style="color:${i.w ? '#4ade80' : '#f87171'};border-color:${i.w ? '#22543d' : '#742a2a'}">${i.w ? '✔' : '✖'} ${i.n}</span>`
-    ).join('');
-
-    if (win) launchConfetti();
-
-    sp = false;
-    btn.disabled = false;
-  }, 3500);
-}
-
-/* ===== Confetti ===== */
-function launchConfetti() {
-  const canvas = document.getElementById('confetti');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const pieces = [];
-  const colors = ['#ff5a1f', '#fff', '#4ade80', '#fbbf24', '#60a5fa'];
-  for (let i = 0; i < 120; i++) {
-    pieces.push({
-      x: Math.random() * canvas.width,
-      y: -20 - Math.random() * 100,
-      w: 6 + Math.random() * 8,
-      h: 4 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vx: (Math.random() - 0.5) * 6,
-      vy: 2 + Math.random() * 4,
-      rot: Math.random() * 360,
-      vr: (Math.random() - 0.5) * 10
-    });
-  }
-
-  let frame = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.08;
-      p.rot += p.vr;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot * Math.PI / 180);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    });
-    frame++;
-    if (frame < 180) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  draw();
-}
-
 /* ===== Lightbox ===== */
 function openLb(src) {
   document.getElementById('lbImg').src = src;
@@ -1125,7 +964,6 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('visible');
-      // Animate skill bars when skills box enters
       if (e.target.classList.contains('sk-box') || e.target.querySelector?.('.sk-fill')) {
         fills.forEach(f => f.classList.add('done'));
       }
@@ -1136,19 +974,18 @@ const io = new IntersectionObserver((entries) => {
 reveals.forEach(el => io.observe(el));
 document.querySelector('.sk-box') && io.observe(document.querySelector('.sk-box'));
 
-// Also trigger bars if already in view on load
 window.addEventListener('load', () => {
   setTimeout(() => fills.forEach(f => f.classList.add('done')), 400);
 });
 
-// Active nav on scroll
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(s => {
     if (window.scrollY >= s.offsetTop - 120) current = s.id;
   });
   navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    const href = a.getAttribute('href') || '';
+    a.classList.toggle('active', href === '#' + current);
   });
 }, { passive: true });
 </script>
