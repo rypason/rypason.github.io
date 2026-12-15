@@ -6,38 +6,31 @@
 <title>Апгрейдер dwfyre — Носырев Данил</title>
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0c0c0c;
-    --bg-elevated: #141414;
-    --bg-card: #1a1a1a;
-    --border: #2a2a2a;
-    --text: #f5f5f5;
     --muted: #8a8a8a;
-    --accent: #ff5a1f;
+    --win: #f5b800;
+    --win2: #ff6a00;
     --success: #4ade80;
     --fail: #f87171;
-    --radius: 12px;
-    --transition: .25s cubic-bezier(.2,.8,.2,1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Montserrat', system-ui, sans-serif;
     background: var(--bg);
-    color: var(--text);
+    color: #f5f5f5;
     min-height: 100vh;
     line-height: 1.5;
   }
   a { text-decoration: none; color: inherit; }
 
   header {
-    background: rgba(8,8,8,.9);
-    border-bottom: 1px solid var(--border);
+    background: #080808;
+    border-bottom: 1px solid #2a2a2a;
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -45,228 +38,196 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .sig {
-    font-family: 'Caveat', cursive;
-    font-size: 32px;
-    font-weight: 700;
-  }
+  .sig { font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; }
   .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #1c1c1c;
-    border: 1px solid var(--border);
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: border-color var(--transition), background var(--transition);
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1c1c1c; border: 1px solid #2a2a2a;
+    padding: 10px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 700;
   }
   .back:hover { border-color: #555; background: #252525; }
 
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 40px 20px 60px;
-  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
   h1 {
     font-size: clamp(26px, 5vw, 36px);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
+    font-weight: 900; text-transform: uppercase;
+    letter-spacing: -0.5px; margin-bottom: 8px;
   }
-  .sub {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 36px;
-  }
+  .sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
 
   .upg-box {
-    background: var(--bg-elevated);
+    background: #141414;
     border: 1px solid #252525;
     border-radius: 16px;
-    padding: 36px 28px;
+    padding: 32px 24px;
     display: grid;
-    grid-template-columns: 1fr 280px 1fr;
-    gap: 28px;
+    grid-template-columns: 1fr 300px 1fr;
+    gap: 24px;
     align-items: center;
   }
   .side {
     background: #111;
     border: 1px solid #222;
     padding: 20px;
-    border-radius: var(--radius);
+    border-radius: 12px;
   }
   .side h4 {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    letter-spacing: 1.2px;
-    font-weight: 700;
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 14px;
+    letter-spacing: 1.2px; font-weight: 700;
   }
   .i-sel { display: flex; flex-direction: column; gap: 8px; }
   .i-btn {
-    background: #1a1a1a;
-    border: 1px solid #2e2e2e;
-    color: #fff;
-    padding: 12px 14px;
-    border-radius: 8px;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    transition: border-color var(--transition), background var(--transition);
+    background: #1a1a1a; border: 1px solid #2e2e2e; color: #fff;
+    padding: 12px 14px; border-radius: 8px; text-align: left;
+    cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600;
   }
   .i-btn:hover { border-color: #444; background: #222; }
-  .i-btn.active {
-    border-color: #fff;
-    background: #262626;
-  }
+  .i-btn.active { border-color: #fff; background: #262626; }
   .i-btn span {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 400;
-    margin-top: 2px;
+    display: block; font-size: 11px; color: var(--muted);
+    font-weight: 400; margin-top: 2px;
   }
 
-  .w-wrap { display: flex; flex-direction: column; align-items: center; }
-  .wheel {
-    position: relative;
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    background: #0f0f0f;
-    border: 5px solid #2a2a2a;
+  /* ===== GAUGE like reference ===== */
+  .w-wrap {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 40px rgba(0,0,0,.6);
+    gap: 16px;
   }
-  .w-zone {
+
+  .gauge {
+    position: relative;
+    width: 260px;
+    height: 260px;
+  }
+
+  /* dark track ring */
+  .gauge-track {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(#fff 0% 50%, #1a1a1a 50% 100%);
+    background: conic-gradient(#2a2a2a 0 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
   }
-  .w-in {
-    position: relative;
-    z-index: 2;
-    width: 165px;
-    height: 165px;
+
+  /* win arc — bottom portion, yellow→orange */
+  .gauge-win {
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
-    background: #121212;
+    /* from 180deg (bottom), clockwise for ch% */
+    background: conic-gradient(
+      from 180deg,
+      #ff6a00 0%,
+      #f5b800 40%,
+      #ffe566 var(--pct, 50%),
+      transparent var(--pct, 50%)
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
+    filter: drop-shadow(0 0 10px rgba(255, 150, 0, .35));
+    transition: background .3s;
+  }
+
+  /* inner disk */
+  .gauge-core {
+    position: absolute;
+    inset: 36px;
+    border-radius: 50%;
+    background: #0e0e0e;
+    border: 1px solid #2a2a2a;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
+    z-index: 2;
   }
-  .w-in #chTxt {
-    font-size: 42px;
+  .gauge-core .chevs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 6px;
+    line-height: 0.55;
+    font-size: 28px;
+    font-weight: 900;
+    color: #f5b800;
+    text-shadow: 0 0 12px rgba(245, 184, 0, .4);
+  }
+  .gauge-core #chTxt {
+    font-size: 36px;
     font-weight: 900;
     line-height: 1;
   }
-  .w-in small {
-    font-size: 11px;
+  .gauge-core small {
+    font-size: 10px;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-top: 4px;
   }
-  .orbit {
+
+  /* marker that spins — sits on the ring */
+  .marker-orbit {
     position: absolute;
-    inset: -12px;
+    inset: 0;
     border-radius: 50%;
-    z-index: 5;
-    transition: transform 3.4s cubic-bezier(.12,.85,.2,1);
-    pointer-events: none;
+    z-index: 6;
+    transition: transform 3.5s cubic-bezier(.12,.85,.2,1);
   }
-  .arrow {
+  .marker {
     position: absolute;
-    top: 0;
     left: 50%;
+    bottom: -2px;
     transform: translateX(-50%);
-    width: 0; height: 0;
+    width: 0;
+    height: 0;
     border-left: 9px solid transparent;
     border-right: 9px solid transparent;
-    border-top: 16px solid #fff;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,.5));
+    border-bottom: 16px solid #f5b800;
+    filter: drop-shadow(0 0 6px rgba(245, 184, 0, .8));
   }
-  .c-btns { display: flex; gap: 8px; margin-top: 18px; }
+
+  .c-btns { display: flex; gap: 8px; }
   .c-btn {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    color: #fff;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
+    background: #1e1e1e; border: 1px solid #333; color: #fff;
+    padding: 7px 14px; font-size: 12px; font-weight: 700;
+    border-radius: 5px; cursor: pointer; font-family: inherit;
   }
   .c-btn.active { background: #fff; color: #000; border-color: #fff; }
+
   .s-btn {
-    margin-top: 16px;
-    width: 100%;
-    max-width: 230px;
-    background: #fff;
-    color: #000;
-    border: none;
-    padding: 15px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition);
+    width: 100%; max-width: 260px;
+    background: #fff; color: #000; border: none;
+    padding: 15px; font-family: inherit; font-size: 13px;
+    font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
+    border-radius: 7px; cursor: pointer;
   }
   .s-btn:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255,255,255,.2);
   }
   .s-btn:disabled { opacity: .45; cursor: not-allowed; }
+
   .res {
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 800;
-    text-align: center;
-    min-height: 22px;
-    text-transform: uppercase;
+    font-size: 13px; font-weight: 800; text-align: center;
+    min-height: 22px; text-transform: uppercase; letter-spacing: 0.5px;
   }
   .hist {
-    margin-top: 14px;
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
   }
   .h-b {
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-weight: 700;
-    background: #1a1a1a;
-    border: 1px solid #333;
+    font-size: 11px; padding: 4px 10px; border-radius: 5px;
+    font-weight: 700; background: #1a1a1a; border: 1px solid #333;
   }
 
-  #confetti {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-  }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
   footer {
-    text-align: center;
-    padding: 24px;
-    color: #555;
-    font-size: 13px;
+    text-align: center; padding: 24px; color: #555; font-size: 13px;
     border-top: 1px solid #1e1e1e;
   }
   footer a { color: #888; text-decoration: underline; }
@@ -282,7 +243,10 @@
 
 <header>
   <div class="sig">Носырев Данил</div>
-  <a href="index.html" class="back">← На главную</a>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="chipinsky.html" class="back" style="background:#7c3aed;border-color:#7c3aed;color:#fff;">Чипинский!</a>
+    <a href="index.html" class="back">← На главную</a>
+  </div>
 </header>
 
 <div class="wrap">
@@ -309,21 +273,25 @@
     </div>
 
     <div class="w-wrap">
-      <div class="wheel">
-        <div class="w-zone" id="wZone"></div>
-        <div class="w-in">
+      <div class="gauge">
+        <div class="gauge-track"></div>
+        <div class="gauge-win" id="gaugeWin" style="--pct:50%"></div>
+        <div class="gauge-core">
+          <div class="chevs">▲<br>▲</div>
           <div id="chTxt">50%</div>
           <small>шанс успеха</small>
         </div>
-        <div class="orbit" id="orb">
-          <div class="arrow"></div>
+        <div class="marker-orbit" id="orb">
+          <div class="marker"></div>
         </div>
       </div>
+
       <div class="c-btns">
         <button class="c-btn" onclick="setC(20,this)">20%</button>
         <button class="c-btn active" onclick="setC(50,this)">50%</button>
         <button class="c-btn" onclick="setC(75,this)">75%</button>
       </div>
+
       <button class="s-btn" id="sBtn" onclick="spin()">Крутить апгрейд</button>
       <div class="res" id="res"></div>
       <div class="hist" id="hist"></div>
@@ -331,24 +299,31 @@
 
     <div class="side">
       <h4>2. Цель апгрейда</h4>
-      <div style="background:#1a1a1a;border:1px solid #2e2e2e;padding:16px;border-radius:8px;margin-bottom:16px;">
+      <div style="background:#1a1a1a;border:1px solid #2e2e2e;padding:16px;border-radius:8px;margin-bottom:12px;">
         <div id="tName" style="font-weight:800;font-size:15px;">8 LVL FACEIT (1600+ ELO)</div>
         <div style="font-size:12px;color:#888;margin-top:4px;">Награда за успешный крафт</div>
       </div>
       <div style="font-size:12px;color:#666;line-height:1.5;">
-        Выбери, что ставишь, шанс и крути. История последних попыток отображается ниже.
+        Жёлтая дуга <b style="color:#f5b800">снизу</b> — зона успеха (20/50/75%).
+        Стрелка крутится по кольцу. Остановилась на жёлтом — забрал.
       </div>
     </div>
   </div>
 </div>
 
 <footer>
-  © 2026 dwfyre · <a href="index.html">На главную</a> ·
-  <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">Школа №189</a>
+  © 2026 dwfyre · <a href="index.html">На главную</a>
 </footer>
 
 <script>
 let ch = 50, tg = '8 LVL FACEIT (1600+ ELO)', rot = 0, sp = false, hArr = [];
+
+function paint(pct) {
+  // Win arc from bottom (180deg), clockwise for pct% of full circle
+  const el = document.getElementById('gaugeWin');
+  el.style.background =
+    'conic-gradient(from 180deg, #ff6a00 0%, #f5b800 ' + (pct * 0.45) + '%, #ffe566 ' + pct + '%, transparent ' + pct + '%)';
+}
 
 function sel(b, t) {
   if (sp) return;
@@ -364,8 +339,7 @@ function setC(v, b) {
   document.querySelectorAll('.c-btn').forEach(x => x.classList.remove('active'));
   b.classList.add('active');
   document.getElementById('chTxt').innerText = v + '%';
-  document.getElementById('wZone').style.background =
-    `conic-gradient(#fff 0% ${v}%, #1a1a1a ${v}% 100%)`;
+  paint(v);
 }
 
 function spin() {
@@ -377,27 +351,35 @@ function spin() {
   res.innerText = 'Крутим...';
   res.style.color = '#fff';
 
-  const extra = 5 + Math.floor(Math.random() * 3);
+  // Marker starts at bottom (0 in our orbit = bottom).
+  // Rotate clockwise. Final angle A = rot % 360, where 0 = bottom.
+  const extra = 6 + Math.floor(Math.random() * 3);
   const land = Math.random() * 360;
   rot = rot + extra * 360 + (360 - (rot % 360)) + land;
-  document.getElementById('orb').style.transform = `rotate(${rot}deg)`;
+  document.getElementById('orb').style.transform = 'rotate(' + rot + 'deg)';
 
-  setTimeout(() => {
-    const angle = rot % 360;
-    const win = angle <= (ch / 100) * 360;
+  setTimeout(function () {
+    // A=0 at bottom, increases clockwise
+    const A = ((rot % 360) + 360) % 360;
+    const winDeg = (ch / 100) * 360;
+    // win sector: 0 .. winDeg (from bottom clockwise)
+    const win = A <= winDeg || winDeg >= 360;
+
     res.innerText = win ? 'Успех! Получено: ' + tg : 'Не повезло! Попробуй ещё раз';
     res.style.color = win ? '#4ade80' : '#f87171';
 
     hArr.unshift({ n: tg, w: win });
     if (hArr.length > 6) hArr.pop();
-    document.getElementById('hist').innerHTML = hArr.map(i =>
-      `<span class="h-b" style="color:${i.w ? '#4ade80' : '#f87171'};border-color:${i.w ? '#22543d' : '#742a2a'}">${i.w ? '✔' : '✖'} ${i.n}</span>`
-    ).join('');
+    document.getElementById('hist').innerHTML = hArr.map(function (i) {
+      return '<span class="h-b" style="color:' + (i.w ? '#4ade80' : '#f87171') +
+        ';border-color:' + (i.w ? '#22543d' : '#742a2a') + '">' +
+        (i.w ? '✔' : '✖') + ' ' + i.n + '</span>';
+    }).join('');
 
     if (win) launchConfetti();
     sp = false;
     btn.disabled = false;
-  }, 3500);
+  }, 3600);
 }
 
 function launchConfetti() {
@@ -406,7 +388,7 @@ function launchConfetti() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   const pieces = [];
-  const colors = ['#ff5a1f', '#fff', '#4ade80', '#fbbf24', '#60a5fa'];
+  const colors = ['#ff6a00', '#f5b800', '#fff', '#4ade80', '#60a5fa'];
   for (let i = 0; i < 120; i++) {
     pieces.push({
       x: Math.random() * canvas.width,
@@ -421,9 +403,9 @@ function launchConfetti() {
     });
   }
   let frame = 0;
-  function draw() {
+  (function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
+    pieces.forEach(function (p) {
       p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr;
       ctx.save();
       ctx.translate(p.x, p.y);
@@ -435,9 +417,10 @@ function launchConfetti() {
     frame++;
     if (frame < 180) requestAnimationFrame(draw);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  draw();
+  })();
 }
+
+paint(50);
 </script>
 </body>
 </html>
