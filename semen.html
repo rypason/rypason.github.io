@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Семён Ляпко — Школа №189</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', system-ui, sans-serif; background: #0a0a0a; color: #fff; line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .topbar { background: #000; text-align: center; padding: 32px 20px 10px; }
+  .sig {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(52px, 10vw, 84px);
+    font-weight: 700; color: #fff; line-height: 1; letter-spacing: -1px;
+  }
+  .navrow { background: #000; border-bottom: 1px solid #1a1a1a; padding: 0 20px 16px; }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(145deg, #22c55e, #16a34a);
+    display: grid; place-items: center; font-weight: 900; font-size: 14px;
+  }
+  .brand-text { font-weight: 800; font-size: 13px; line-height: 1.2; text-transform: uppercase; }
+  .brand-text span { display: block; font-size: 10px; font-weight: 500; letter-spacing: 2px; color: #777; margin-top: 2px; }
+  .menu { display: flex; gap: 24px; list-style: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+  .menu a { color: #aaa; }
+  .menu a:hover { color: #fff; }
+  .nav-cta {
+    background: #1a6bff; color: #fff; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px; padding: 11px 16px; border-radius: 4px;
+  }
+  .nav-cta:hover { background: #2a7aff; }
+
+  .hero { background: #c8c8c8; min-height: 520px; }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 520px;
+  }
+  .hero-left { padding: 70px 40px 80px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 88px); font-weight: 900; line-height: 0.92;
+    text-transform: uppercase; color: #fff; letter-spacing: -2.5px;
+    text-shadow: 0 2px 18px rgba(0,0,0,.15); margin-bottom: 18px;
+  }
+  .hero p { font-size: 16px; font-weight: 500; color: #1a1a1a; max-width: 400px; margin-bottom: 28px; }
+  .hero-btn {
+    display: inline-block; background: #111; color: #fff; font-size: 12px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; padding: 14px 22px; border-radius: 2px; width: fit-content;
+  }
+  .hero-btn:hover { background: #000; }
+  .hero-right { display: flex; align-items: flex-end; justify-content: center; padding: 30px 20px 0; }
+  .hero-right img {
+    width: 100%; max-width: 420px; height: 480px; object-fit: cover; object-position: top center;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .sec { max-width: 1100px; margin: 0 auto; padding: 72px 20px; }
+  .title { font-size: clamp(26px, 4vw, 34px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .sub { color: #888; font-size: 15px; margin-bottom: 36px; }
+  .about { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
+  .about-text { color: #c8c8c8; font-size: 16px; max-width: 720px; }
+  .about-text p { margin-bottom: 14px; }
+  .about-text b { color: #fff; }
+
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .g-it {
+    background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden;
+    cursor: pointer; transition: transform .25s, border-color .25s;
+  }
+  .g-it:hover { transform: translateY(-4px); border-color: #3a3a3a; }
+  .g-it img { width: 100%; height: 360px; object-fit: cover; }
+  .g-cap { padding: 12px 14px; font-size: 12px; color: #999; font-weight: 600; }
+
+  .lb {
+    position: fixed; inset: 0; background: rgba(0,0,0,.94); z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: .3s; padding: 20px;
+  }
+  .lb.open { opacity: 1; visibility: visible; }
+  .lb img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 8px; }
+  .lb-x {
+    position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+    background: #222; border: 1px solid #444; color: #fff; font-size: 22px; cursor: pointer;
+  }
+
+  footer { text-align: center; padding: 36px 20px; color: #555; font-size: 13px; background: #000; }
+  footer a { color: #888; text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 48px 20px 24px; order: 1; }
+    .hero-right { order: 2; }
+    .hero-right img { max-width: 100%; height: 400px; margin: 0 auto; }
+    .gal { grid-template-columns: 1fr; }
+    .menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="sig">Семён Ляпко</div>
+</div>
+
+<div class="navrow">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">СЛ</div>
+      <div class="brand-text">
+        Семён Ляпко
+        <span>Школа №189 · 7А</span>
+      </div>
+    </div>
+    <ul class="menu">
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#gal">Галерея</a></li>
+      <li><a href="index.html">dwfyre</a></li>
+      <li><a href="chipinsky.html">Чипинский</a></li>
+    </ul>
+    <a href="http://school-189.nios.ru/" target="_blank" rel="noopener" class="nav-cta">Школа №189 ↗</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Семён<br>Ляпко</h1>
+      <p>
+        189-я школа, 7А. В CS играет как donk —
+        ещё до того, как donk стал donk.
+      </p>
+      <a href="#gal" class="hero-btn">Фотоархив →</a>
+    </div>
+    <div class="hero-right">
+      <img src="semen_photo1.jpg" alt="Семён Ляпко">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="sec">
+    <h2 class="title">Кто такой Семён</h2>
+    <p class="sub">Ляпко · Школа №189</p>
+    <div class="about-text">
+      <p><b>Семён Ляпко</b> — из 189-й школы Новосибирска, класс 7А.</p>
+      <p><b>В CS играет как donk</b> — ещё тогда, когда самого donk не было. Аим, движение, агрессия: стиль, который потом только начали называть «донковским».</p>
+      <p>Отдельная страница, отдельный человек. Не путать с dwfyre и Чипинским. Здесь его кадры и его вайб.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gal" class="sec">
+  <h2 class="title">Фотоархив</h2>
+  <p class="sub">Кадры Семёна Ляпко</p>
+  <div class="gal">
+    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+      <img src="semen_photo1.jpg" alt="Семён Ляпко">
+      <div class="g-cap">Семён Ляпко</div>
+    </div>
+    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+      <img src="semen_photo2.jpg" alt="День рождения">
+      <div class="g-cap">У Семёна Ляпко день рождения</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Семён Ляпко · Школа №189 ·
+  <a href="index.html">dwfyre</a> ·
+  <a href="chipinsky.html">Чипинский</a>
+</footer>
+
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-x" type="button" onclick="closeLb()">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+<script>
+function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
