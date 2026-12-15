@@ -684,6 +684,56 @@
     .hero-btns { flex-direction: column; }
     .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
   }
+
+  .elo-box {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 0 0 28px;
+  }
+  .elo-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .elo-lvl {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 3px solid #fe4700;
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 18px; color: #fe4700;
+  }
+  .elo-num {
+    font-size: 36px; font-weight: 900; line-height: 1;
+    letter-spacing: -1px;
+  }
+  .elo-meta { color: #888; font-size: 13px; margin-top: 4px; }
+  .elo-status { margin-left: auto; font-size: 11px; color: #666; }
+  .elo-hist { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .elo-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 60px 90px;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    background: #1a1a1a;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .elo-row.w .elo-res { color: #4ade80; font-weight: 900; }
+  .elo-row.l .elo-res { color: #f87171; font-weight: 900; }
+  .elo-map { color: #ccc; font-weight: 600; text-transform: uppercase; }
+  .elo-score { color: #888; text-align: center; }
+  .elo-when { color: #555; text-align: right; font-size: 11px; }
+
+
+  .elo-row {
+    grid-template-columns: 28px 1fr 54px 48px 90px !important;
+  }
+  .elo-ch { text-align: center; font-size: 12px; }
+
 </style>
 </head>
 <body>
@@ -761,6 +811,20 @@
     </div>
   </div>
 </section>
+<section class="sec" style="padding-top:40px;padding-bottom:0;">
+  <div class="elo-box" id="eloBox">
+    <div class="elo-top">
+      <div class="elo-lvl" id="eloLvl">7</div>
+      <div>
+        <div class="elo-num" id="eloVal">—</div>
+        <div class="elo-meta" id="eloMeta">FACEIT ELO · dwfyre</div>
+      </div>
+      <div class="elo-status" id="eloStatus">…</div>
+    </div>
+    <div class="elo-hist" id="eloHist"></div>
+  </div>
+</section>
+
 
 <!-- FACEIT + ACHIEVEMENTS -->
 <section id="faceit" class="sec">
@@ -930,5 +994,134 @@ window.addEventListener('load', function () {
   }, 350);
 });
 </script>
+window.__FACEIT_NICK__ = "dwfyre";
+
+
+
+<script>window.__FACEIT_NICK__="dwfyre";</script>
+
+<script>
+/* FACEIT ELO widget
+   1) Пробует open.faceit.com (нужен ключ в localStorage faceit_api_key)
+   2) Если CORS/ключ — читает elo.json из репозитория
+   Ключ: https://developers.faceit.com/ → Create app
+   localStorage.setItem('faceit_api_key', 'KEY')
+*/
+(function () {
+  const NICK = window.__FACEIT_NICK__;
+  if (!NICK) return;
+  const KEY = localStorage.getItem('faceit_api_key') || '';
+  const elElo = document.getElementById('eloVal');
+  const elLvl = document.getElementById('eloLvl');
+  const elMeta = document.getElementById('eloMeta');
+  const elHist = document.getElementById('eloHist');
+  const elStatus = document.getElementById('eloStatus');
+  if (!elElo) return;
+
+  function lvlColor(l) {
+    const c = {1:'#eee',2:'#eee',3:'#1ce401',4:'#1ce401',5:'#ffc800',6:'#ffc800',7:'#ffc800',8:'#ffc800',9:'#fe4700',10:'#fe4700'};
+    return c[l] || '#fff';
+  }
+  function paintLvl(l) {
+    elLvl.textContent = l;
+    elLvl.style.borderColor = lvlColor(+l);
+    elLvl.style.color = lvlColor(+l);
+  }
+  function renderMatches(list, fromApi) {
+    if (!list || !list.length) {
+      elHist.innerHTML = '<div style="color:#666;font-size:12px;">Нет каток</div>';
+      return;
+    }
+    elHist.innerHTML = list.map(function (m) {
+      const won = (m.result === 'W') || m.won;
+      const change = m.elo_change;
+      const chHtml = (typeof change === 'number')
+        ? '<span class="elo-ch" style="color:' + (change >= 0 ? '#4ade80' : '#f87171') + ';font-weight:800;">' +
+          (change >= 0 ? '+' : '') + change + '</span>'
+        : '';
+      return '<div class="elo-row ' + (won ? 'w' : 'l') + '">' +
+        '<span class="elo-res">' + (won ? 'W' : 'L') + '</span>' +
+        '<span class="elo-map">' + String(m.map || '').replace('de_', '') + '</span>' +
+        '<span class="elo-score">' + (m.score || '') + '</span>' +
+        chHtml +
+        '<span class="elo-when">' + (m.when || '') + '</span></div>';
+    }).join('');
+  }
+
+  async function fromJson() {
+    const r = await fetch('elo.json?t=' + Date.now());
+    if (!r.ok) throw new Error('elo.json');
+    const data = await r.json();
+    const p = data[NICK] || data[NICK.toLowerCase()];
+    if (!p) throw new Error('nick');
+    elElo.textContent = p.elo;
+    paintLvl(p.level);
+    elMeta.textContent = NICK + ' · CS2 · обновлено ' + (p.updated || '');
+    renderMatches(p.matches, false);
+    elStatus.innerHTML = 'из elo.json · <button type="button" id="eloKeyBtn" style="padding:3px 8px;border-radius:5px;border:1px solid #444;background:#222;color:#aaa;cursor:pointer;font-size:10px;">API ключ</button>';
+    document.getElementById('eloKeyBtn')?.addEventListener('click', askKey);
+  }
+
+  function askKey() {
+    const k = prompt('FACEIT API key (developers.faceit.com):');
+    if (k && k.trim()) {
+      localStorage.setItem('faceit_api_key', k.trim());
+      location.reload();
+    }
+  }
+
+  async function fromApi() {
+    const headers = { Authorization: 'Bearer ' + KEY };
+    const player = await fetch('https://open.faceit.com/data/v4/players?nickname=' + encodeURIComponent(NICK), { headers })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const cs2 = (player.games && (player.games.cs2 || player.games.csgo)) || {};
+    elElo.textContent = cs2.faceit_elo || '—';
+    paintLvl(cs2.skill_level || '?');
+    elMeta.textContent = player.nickname + ' · CS2 · live';
+
+    const hist = await fetch('https://open.faceit.com/data/v4/players/' + player.player_id + '/history?game=cs2&offset=0&limit=8', { headers })
+      .then(function (r) { return r.ok ? r.json() : { items: [] }; });
+    const items = (hist.items || []).map(function (m) {
+      const teams = m.teams || {};
+      let faction = null;
+      Object.keys(teams).forEach(function (k) {
+        const ids = (teams[k].players || []).map(function (p) { return p.player_id; });
+        if (ids.indexOf(player.player_id) >= 0) faction = k;
+      });
+      const won = m.results && m.results.winner === faction;
+      const map = (m.voting && m.voting.map && m.voting.map.pick && m.voting.map.pick[0]) || 'map';
+      const score = m.results && m.results.score ? Object.values(m.results.score).join(':') : '';
+      const when = m.finished_at
+        ? new Date(m.finished_at * 1000).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+        : '';
+      return { result: won ? 'W' : 'L', map: map, score: score, when: when };
+    });
+    renderMatches(items, true);
+    elStatus.textContent = 'live FACEIT API';
+  }
+
+  async function load() {
+    elStatus.textContent = 'Загрузка…';
+    try {
+      if (KEY) {
+        try {
+          await fromApi();
+          return;
+        } catch (e) {
+          console.warn('API fail, fallback json', e);
+        }
+      }
+      await fromJson();
+    } catch (e) {
+      elStatus.textContent = 'Нет данных';
+      elElo.textContent = '—';
+      elHist.innerHTML = '<div style="color:#666;font-size:12px;">Положи elo.json в корень репо или вставь API ключ</div>';
+    }
+  }
+  load();
+  setInterval(load, 3 * 60 * 1000);
+})();
+</script>
+
 </body>
 </html>
