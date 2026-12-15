@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чипинский — Ne0nriders</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ===== VOLYA-STYLE TOP ===== */
+  .topbar {
+    background: #000;
+    text-align: center;
+    padding: 32px 20px 10px;
+  }
+  .sig {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(52px, 10vw, 84px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .navrow {
+    background: #000;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 0 20px 16px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .brand-text {
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .brand-text span {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #777;
+    margin-top: 2px;
+  }
+  .menu {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .menu a { color: #aaa; transition: color .2s; }
+  .menu a:hover { color: #fff; }
+  .nav-cta {
+    background: #1a6bff;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 11px 18px;
+    border-radius: 4px;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: #2a7aff; transform: translateY(-1px); }
+
+  /* ===== HERO — pure Volya gray ===== */
+  .hero {
+    background: #c8c8c8;
+    min-height: 520px;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    min-height: 520px;
+  }
+  .hero-left {
+    padding: 70px 40px 80px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: clamp(56px, 9vw, 100px);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: -3px;
+    text-shadow: 0 2px 18px rgba(0,0,0,.15);
+    margin-bottom: 22px;
+  }
+  .hero p {
+    font-size: 17px;
+    font-weight: 500;
+    color: #1a1a1a;
+    max-width: 380px;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .hero-btn {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 28px;
+    border-radius: 2px;
+    width: fit-content;
+    transition: transform .2s, background .2s;
+  }
+  .hero-btn:hover { background: #000; transform: translateY(-2px); }
+  .hero-right {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 40px 20px 0;
+  }
+  .hero-right img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+  }
+
+  /* sections */
+  .sec {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 20px;
+  }
+  .title {
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .sub { color: #888; font-size: 15px; margin-bottom: 36px; }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 28px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .card p { color: #aaa; font-size: 14px; }
+
+  .about {
+    background: #101010;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .about-text {
+    color: #c8c8c8;
+    font-size: 16px;
+    max-width: 720px;
+  }
+  .about-text p { margin-bottom: 16px; }
+  .about-text b { color: #fff; }
+
+  footer {
+    text-align: center;
+    padding: 36px 20px;
+    color: #555;
+    font-size: 13px;
+    background: #000;
+  }
+  footer a { color: #888; text-decoration: underline; }
+
+
+  .gal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .g-it {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .g-it img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #1a1a1a;
+    padding: 16px;
+  }
+  .g-cap {
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #999;
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .gal { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .gal { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 48px 20px 24px; order: 1; }
+    .hero-right { order: 2; padding-bottom: 20px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="sig">Чипинский</div>
+</div>
+
+<div class="navrow">
+  <div class="nav-inner">
+    <div class="brand">
+      <img class="brand-logo" src="chicken.png" alt="Чипинский">
+      <div class="brand-text">
+        Chipinsky Production
+        <span>Ne0nriders · NSK</span>
+      </div>
+    </div>
+    <ul class="menu">
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#facts">Факты</a></li>
+      <li><a href="#gal">Галерея</a></li>
+      <li><a href="index.html">dwfyre</a></li>
+    </ul>
+    <a href="index.html" class="nav-cta">На сайт dwfyre →</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Ne0n<br>Riders</h1>
+      <p>
+        Это не dwfyre. Это Чипинский.
+        Другой человек, другой вайб, другая легенда района.
+      </p>
+      <a href="#about" class="hero-btn">Подробнее →</a>
+    </div>
+    <div class="hero-right">
+      <img src="chicken.png" alt="Чипинский — главный кадр">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="sec">
+    <h2 class="title">Кто такой Чипинский</h2>
+    <p class="sub">Коротко и по делу</p>
+    <div class="about-text">
+      <p><b>Чипинский</b> — отдельная единица. Не путать с Носыревым.</p>
+      <p>Ник в игре: <b>Ne0nriders</b>. Свой стиль, свой подход, свой характер.</p>
+      <p>Здесь нет чужих заслуг и чужих скринов. Только его история — в том виде, в каком она есть.</p>
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="sec">
+  <h2 class="title">Факты</h2>
+  <p class="sub">То, что важно знать</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Отдельный профиль</h3>
+      <p>Это персональная страница Чипинского. Сайт dwfyre — соседний, но не тот же самый.</p>
+    </div>
+    <div class="card">
+      <h3>Ne0nriders</h3>
+      <p>Игровой ник. Если ищешь его в лобби или в статистике — ориентируйся на него.</p>
+    </div>
+    <div class="card">
+      <h3>Стиль</h3>
+      <p>Минимум шума, максимум характера. Как и должен выглядеть нормальный личный сайт.</p>
+    </div>
+    <div class="card">
+      <h3>Связь с dwfyre</h3>
+      <p>Можно перейти на сайт Носырева Данила одной кнопкой — но это уже другая история.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="gal" class="sec">
+  <h2 class="title">Фотоархив</h2>
+  <p class="sub">Официальные кадры Чипинского</p>
+  <div class="gal">
+    <div class="g-it">
+      <img src="chicken.png" alt="Чипинский">
+      <div class="g-cap">Чипинский. Основной кадр</div>
+    </div>
+    <div class="g-it">
+      <img src="chicken.png" alt="Чипинский на районе">
+      <div class="g-cap">Чипинский на районе</div>
+    </div>
+    <div class="g-it">
+      <img src="chicken.png" alt="После каток">
+      <div class="g-cap">После очередных каток</div>
+    </div>
+    <div class="g-it">
+      <img src="chicken.png" alt="Легенда">
+      <div class="g-cap">Просто легенда</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Чипинский (Ne0nriders) ·
+  <a href="index.html">Сайт dwfyre</a>
+</footer>
+
+</body>
+</html>
