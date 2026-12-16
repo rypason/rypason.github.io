@@ -17,6 +17,13 @@ video#bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-f
 .topbar .logo { font-weight: 800; font-size: 16px; margin-right: auto; }
 .topbar a { color: #ccc; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 4px; }
 .topbar a:hover { background: #222; color: #fff; }
+.sound-btn {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: #9146ff; color: #fff; border: none; border-radius: 50%;
+  width: 52px; height: 52px; font-size: 22px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+.sound-btn:hover { background: #7c3aed; }
 .hero { min-height: 75vh; display: flex; align-items: flex-end; }
 .hero-content { background: linear-gradient(transparent, #0a0a0a); width: 100%; padding: 60px 24px 48px; }
 .hero h1 { font-size: clamp(52px, 8vw, 100px); font-weight: 900; text-transform: uppercase; letter-spacing: -2px; text-shadow: 0 4px 24px #000; }
@@ -47,6 +54,8 @@ footer { text-align: center; padding: 32px; color: #555; font-size: 13px; }
 <body>
 <video id="bg" autoplay loop muted playsinline src="zxcursed.mp4"></video>
 <div class="overlay"></div>
+
+<button class="sound-btn" id="soundBtn" title="Включить звук">🔇</button>
 
 <div class="topbar">
   <div class="logo">zxcursed</div>
@@ -110,5 +119,18 @@ footer { text-align: center; padding: 32px; color: #555; font-size: 13px; }
 </section>
 
 <footer>© 2026 · <a href="index.html">Главная</a> · <a href="https://www.twitch.tv/zxcursed" target="_blank">Twitch</a></footer>
+
+<script>
+const video = document.getElementById('bg');
+const btn = document.getElementById('soundBtn');
+let soundOn = false;
+
+btn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  video.muted = !soundOn;
+  btn.textContent = soundOn ? '🔊' : '🔇';
+  if (soundOn && video.paused) video.play();
+});
+</script>
 </body>
 </html>
