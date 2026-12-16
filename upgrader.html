@@ -19,101 +19,131 @@
     position: fixed; inset: 0; z-index: 0;
     background: url('cs_bg.jpg') center/cover no-repeat;
   }
-  .scene::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, transparent 30%, rgba(0,0,0,.3) 100%);
-  }
 
   .sidebar {
-    position: fixed; left: 0; top: 0; bottom: 0; width: 52px;
-    background: linear-gradient(180deg, rgba(40,40,40,.7), rgba(25,25,25,.85));
-    backdrop-filter: blur(10px);
+    position: fixed; left: 0; top: 0; bottom: 0; width: 56px;
+    background: linear-gradient(180deg, rgba(45,45,45,.6), rgba(30,30,30,.75));
+    backdrop-filter: blur(8px);
     display: flex; flex-direction: column; align-items: center;
-    padding: 8px 0; z-index: 50;
+    padding: 10px 0; z-index: 50;
   }
-  .cs-logo {
-    font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0.5px;
-    margin-bottom: 12px;
-  }
-  .cs-logo span { font-size: 8px; opacity: 0.6; }
+  .cs-logo { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .cs-logo span { font-size: 8px; opacity: 0.5; }
   .sb-btn {
-    width: 32px; height: 32px; background: transparent; border: none;
-    color: #aaa; cursor: pointer; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; margin: 4px 0;
+    width: 36px; height: 36px; background: transparent; border: none;
+    color: #999; cursor: pointer; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 5px 0;
   }
-  .sb-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
-  .sb-btn.play {
-    width: 38px; height: 38px; background: #fff; color: #111; margin: 6px 0 10px;
-  }
+  .sb-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .sb-btn.play { width: 42px; height: 42px; background: #fff; color: #111; margin: 8px 0 14px; }
   .sb-spacer { flex: 1; }
-  .sb-power {
-    width: 28px; height: 28px; color: #777;
-    display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
-  }
+  .sb-power { width: 30px; height: 30px; color: #666; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
 
   .rightbar {
-    position: fixed; right: 0; top: 0; bottom: 0; width: 38px;
-    background: rgba(25,25,25,.6); backdrop-filter: blur(6px);
+    position: fixed; right: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(30,30,30,.5); backdrop-filter: blur(6px);
     display: flex; flex-direction: column; align-items: center;
-    padding: 10px 0; z-index: 40; gap: 8px;
+    padding: 12px 0; z-index: 40; gap: 10px;
   }
-  .rb-btn { width: 26px; height: 26px; color: #888; display: flex; align-items: center; justify-content: center; }
+  .rb-btn { width: 28px; height: 28px; color: #888; display: flex; align-items: center; justify-content: center; }
 
   .char-area {
-    position: fixed; right: 50px; bottom: 0;
-    width: 340px; height: 85vh;
-    z-index: 10;
-    display: flex; align-items: flex-end; justify-content: center;
+    position: fixed; right: 60px; bottom: 0;
+    width: 380px; height: 90vh;
+    z-index: 5;
+    display: flex; align-items: flex-end; justify-content: flex-end;
   }
   .char-img {
-    height: 100%; max-height: 720px;
-    object-fit: contain; object-position: bottom;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+    height: 95%; max-height: 800px;
+    object-fit: contain; object-position: bottom right;
+    filter: drop-shadow(0 30px 50px rgba(0,0,0,.4));
   }
 
-  .blur-panel {
-    position: fixed; left: 64px; top: 12px;
-    width: 400px; height: 270px;
-    background: rgba(180,170,150,.2);
-    backdrop-filter: blur(16px);
+  /* Blurred panel like news */
+  .news-blur {
+    position: fixed; left: 70px; top: 16px;
+    width: 460px; height: 300px;
+    background: rgba(200,190,170,.18);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 2px;
+    z-index: 15;
+  }
+  .news-blur::before {
+    content: 'Новости';
+    position: absolute; top: 10px; left: 14px;
+    font-size: 12px; color: #ddd;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Bottom inventory panel */
+  .inv-panel {
+    position: fixed; left: 70px; bottom: 16px;
+    width: 420px;
+    background: rgba(30,30,30,.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 3px;
+    padding: 14px 16px;
+    z-index: 20;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .inv-text { font-size: 12px; color: #aaa; line-height: 1.45; flex: 1; }
+  .inv-text b { color: #ddd; display: block; margin-bottom: 4px; }
+  .crate-wrap { text-align: center; }
+  .crate {
+    width: 56px; height: 56px; background: #1a1a1a; border: 1px solid #333;
+    border-radius: 2px; position: relative;
+  }
+  .crate::before {
+    content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 28px; height: 32px; background: #2a2a2a; border: 1px solid #444;
+  }
+  .crate::after {
+    content: ''; position: absolute; width: 8px; height: 8px; background: #ff6a00; top: 14px; right: 12px;
+  }
+  .crate-lbl { font-size: 9px; color: #666; margin-top: 4px; }
+
+  /* Upgrade controls - separate clean panel */
+  .upg-panel {
+    position: fixed; left: 70px; top: 340px;
+    width: 420px;
+    background: rgba(25,25,25,.9);
+    backdrop-filter: blur(10px);
     border: 1px solid rgba(255,255,255,.1);
     border-radius: 3px;
-    z-index: 20; overflow: hidden;
+    padding: 16px;
+    z-index: 25;
   }
-  .bp-header {
-    padding: 8px 12px; display: flex; align-items: center; gap: 6px;
-    font-size: 12px; color: #eee; background: rgba(0,0,0,.2);
-  }
-  .bp-body { padding: 12px; height: calc(100% - 32px); display: flex; flex-direction: column; }
-  .items { display: flex; gap: 6px; margin-bottom: 8px; }
+  .upg-title { font-size: 13px; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .row { display: flex; gap: 8px; margin-bottom: 10px; }
   .i-btn {
-    flex: 1; background: rgba(20,20,20,.75); border: 1px solid rgba(255,255,255,.1);
-    color: #ddd; padding: 8px 10px; border-radius: 2px; text-align: left;
-    cursor: pointer; font-family: inherit; font-size: 12px;
+    flex: 1; background: rgba(40,40,40,.8); border: 1px solid rgba(255,255,255,.1);
+    color: #ddd; padding: 10px 12px; border-radius: 2px; text-align: left;
+    cursor: pointer; font-family: inherit; font-size: 13px;
   }
-  .i-btn:hover { background: rgba(30,30,30,.85); }
-  .i-btn.active { background: rgba(45,45,45,.9); border-color: rgba(255,255,255,.3); }
-  .i-btn span { display: block; font-size: 9px; color: #888; margin-top: 1px; }
+  .i-btn:hover { background: rgba(50,50,50,.9); }
+  .i-btn.active { background: rgba(60,60,60,.95); border-color: rgba(255,255,255,.3); }
+  .i-btn span { display: block; font-size: 10px; color: #777; margin-top: 2px; }
 
-  .gauge-area { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; }
-  .gauge { position: relative; width: 100px; height: 100px; }
+  .spin-row { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 16px; }
+  .gauge { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
   .g-track {
     position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#333 0 100%);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   }
   .g-win {
     position: absolute; inset: 0; border-radius: 50%;
-    background: conic-gradient(from 180deg, #666 0%, #ccc var(--pct, 50%), transparent var(--pct, 50%));
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+    background: conic-gradient(from 180deg, #555 0%, #999 var(--pct, 50%), transparent var(--pct, 50%));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   }
   .g-core {
-    position: absolute; inset: 14px; border-radius: 50%; background: rgba(15,15,15,.9);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: absolute; inset: 10px; border-radius: 50%; background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600;
   }
-  .g-core #chTxt { font-size: 16px; font-weight: 600; }
-  .g-core small { font-size: 7px; color: #777; }
   .m-orbit {
     position: absolute; inset: 0; border-radius: 50%; z-index: 6;
     transition: transform 3.5s cubic-bezier(.12,.85,.2,1);
@@ -121,51 +151,31 @@
   .marker {
     position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
     width: 0; height: 0;
-    border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 6px solid #aaa;
+    border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 5px solid #888;
   }
-  .ctrl { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-  .c-btns { display: flex; gap: 3px; }
+  .spin-ctrl { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .c-btns { display: flex; gap: 4px; }
   .c-btn {
-    background: rgba(30,30,30,.8); border: 1px solid rgba(255,255,255,.1); color: #aaa;
-    padding: 3px 8px; font-size: 10px; font-weight: 600; border-radius: 2px;
+    background: #2a2a2a; border: 1px solid #3a3a3a; color: #999;
+    padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 2px;
     cursor: pointer; font-family: inherit;
   }
   .c-btn.active { background: #444; color: #fff; }
   .s-btn {
-    background: #2a2a2a; color: #ddd; border: 1px solid #555;
-    padding: 8px 20px; font-family: inherit; font-size: 12px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.5px; border-radius: 2px; cursor: pointer;
+    background: #333; color: #ddd; border: 1px solid #555;
+    padding: 10px 20px; font-family: inherit; font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; border-radius: 2px; cursor: pointer; width: 100%;
   }
   .s-btn:disabled { opacity: .5; }
-  .res { font-size: 11px; color: #aaa; text-align: center; }
-
-  .bot-panel {
-    position: fixed; left: 64px; bottom: 12px; width: 370px;
-    background: rgba(25,25,25,.88); backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,.08); border-radius: 3px;
-    padding: 12px; z-index: 25; display: flex; gap: 12px; align-items: center;
-  }
-  .bot-text { font-size: 11px; color: #aaa; line-height: 1.4; flex: 1; }
-  .bot-text b { color: #ddd; }
-  .crate {
-    width: 52px; height: 52px; background: #1a1a1a; border: 1px solid #333;
-    border-radius: 2px; position: relative;
-  }
-  .crate::before {
-    content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-    width: 26px; height: 30px; background: #2a2a2a; border: 1px solid #444;
-  }
-  .crate::after {
-    content: ''; position: absolute; width: 7px; height: 7px; background: #ff6a00; top: 14px; right: 11px;
-  }
-  .crate-lbl { font-size: 8px; color: #555; text-align: center; margin-top: 3px; }
+  .res { font-size: 11px; color: #aaa; min-height: 16px; }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .char-area { display: none; }
-    .blur-panel { left: 60px; width: calc(100% - 110px); height: auto; }
-    .bot-panel { left: 60px; width: calc(100% - 110px); }
+    .news-blur { width: calc(100% - 130px); }
+    .upg-panel { top: auto; bottom: 100px; width: calc(100% - 130px); }
+    .inv-panel { width: calc(100% - 130px); }
   }
 </style>
 </head>
@@ -175,82 +185,75 @@
 
 <div class="sidebar">
   <div class="cs-logo">CS<span>GO</span></div>
-  <a href="index.html" class="sb-btn play">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  <a href="index.html" class="sb-btn play" title="Главная">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
   </a>
-  <div class="sb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
-  </div>
-  <div class="sb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="1"/><path d="M8 7V5h8v2"/></svg>
-  </div>
-  <div class="sb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="11" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
-  </div>
-  <div class="sb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-  </div>
+  <a href="chipinsky.html" class="sb-btn" title="Чипинский">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+  </a>
+  <a href="semen.html" class="sb-btn" title="Семён">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="1"/><path d="M8 7V5h8v2"/></svg>
+  </a>
+  <a href="vagin.html" class="sb-btn" title="Вагинин">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="11" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
+  </a>
+  <a href="upgrader.html" class="sb-btn" title="Апгрейдер">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+  </a>
   <div class="sb-spacer"></div>
-  <div class="sb-power">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-  </div>
+  <a href="index.html" class="sb-power" title="Выход">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+  </a>
 </div>
 
 <div class="rightbar">
-  <div class="rb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-  </div>
-  <div class="rb-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-  </div>
+  <a href="chipinsky.html" class="rb-btn" title="Чипинский">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  </a>
+  <a href="vagin.html" class="rb-btn" title="Вагинин">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  </a>
 </div>
 
 <div class="char-area">
   <img src="cs_char.jpg" class="char-img" alt="">
 </div>
 
-<div class="blur-panel">
-  <div class="bp-header">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Апгрейдер
-  </div>
-  <div class="bp-body">
-    <div class="items" id="lItems"></div>
-    <div class="items" id="rItems"></div>
-    <div class="gauge-area">
-      <div class="gauge">
-        <div class="g-track"></div>
-        <div class="g-win" id="gWin"></div>
-        <div class="g-core">
-          <div id="chTxt">50%</div>
-          <small>ШАНС</small>
-        </div>
-        <div class="m-orbit" id="orbit"><div class="marker"></div></div>
-      </div>
-      <div class="ctrl">
-        <div class="c-btns" id="cBtns"></div>
-        <button class="s-btn" id="spinBtn" onclick="spin()">АПГРЕЙД</button>
-        <div class="res" id="res"></div>
-      </div>
+<div class="news-blur"></div>
+
+<div class="upg-panel">
+  <div class="upg-title">Апгрейдер</div>
+  <div class="row" id="lItems"></div>
+  <div class="row" id="rItems"></div>
+  <div class="spin-row">
+    <div class="gauge">
+      <div class="g-track"></div>
+      <div class="g-win" id="gWin"></div>
+      <div class="g-core" id="chTxt">50%</div>
+      <div class="m-orbit" id="orbit"><div class="marker"></div></div>
+    </div>
+    <div class="spin-ctrl">
+      <div class="c-btns" id="cBtns"></div>
+      <button class="s-btn" id="spinBtn" onclick="spin()">АПГРЕЙД</button>
+      <div class="res" id="res"></div>
     </div>
   </div>
 </div>
 
-<div class="bot-panel">
-  <div class="bot-text"><b>Инвентарь</b><br>Выбери предмет и цель. Крути колесо.</div>
-  <div>
+<div class="inv-panel">
+  <div class="inv-text">
+    <b>Инвентарь</b>
+    Выбери предмет сверху и цель снизу. Крути колесо.
+  </div>
+  <div class="crate-wrap">
     <div class="crate"></div>
     <div class="crate-lbl">Хранилище</div>
   </div>
 </div>
 
 <script>
-const L = [
-  {n:"AK-47",s:"Default"},{n:"7 LVL",s:"dwfyre"},{n:"Курица",s:"Chicken"},{n:"Домашка",s:"Не сделана"}
-];
-const R = [
-  {n:"Redline",s:"FT"},{n:"10 LVL",s:"Мечта"},{n:"Dragon Lore",s:"FN"},{n:"Хуйня",s:"Ничего"}
-];
+const L = [{n:"AK-47",s:"Default"},{n:"7 LVL",s:"dwfyre"},{n:"Курица",s:"Chicken"},{n:"Домашка",s:"Не сделана"}];
+const R = [{n:"Redline",s:"FT"},{n:"10 LVL",s:"Мечта"},{n:"Dragon Lore",s:"FN"},{n:"Хуйня",s:"Ничего"}];
 const CH = [20,35,50,75,90];
 let ch = 50, ls = L[0], rs = R[0], spinning = false;
 
@@ -268,12 +271,12 @@ function selR(b,i){document.querySelectorAll('#rItems .i-btn').forEach(x=>x.clas
 function setC(b,c){document.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');ch=c;upd();}
 function upd(){document.getElementById('chTxt').textContent=ch+'%';document.getElementById('gWin').style.setProperty('--pct',ch+'%');}
 
-const OUT = ["Успех.","Провал.","Курица.","Хуйня.","Dragon Lore. Проснулся."];
+const OUT = ["Успех.","Провал.","Курица.","Хуйня.","Проснулся."];
 
 function spin() {
   if(spinning) return; spinning=true;
   document.getElementById('spinBtn').disabled=true;
-  document.getElementById('res').textContent='...';
+  document.getElementById('res').textContent = ls.n+' → '+rs.n;
   const o=document.getElementById('orbit');
   const w=Math.random()*100<ch;
   const ex=360*(3+Math.floor(Math.random()*3));
@@ -281,7 +284,7 @@ function spin() {
   o.style.transform=`rotate(${ex+t}deg)`;
   setTimeout(()=>{
     const m=OUT[Math.floor(Math.random()*OUT.length)];
-    document.getElementById('res').innerHTML=`<b style="color:${w?'#6c6':'#c66'}">${w?'ПОБЕДА':'ПРОИГРЫШ'}</b> ${m}`;
+    document.getElementById('res').innerHTML=`<b style="color:${w?'#6c6':'#c66'}">${w?'УСПЕХ':'ПРОВАЛ'}</b> — ${m}`;
     if(w) conf();
     spinning=false; document.getElementById('spinBtn').disabled=false;
   },3600);
@@ -290,9 +293,9 @@ function spin() {
 function conf(){
   const c=document.getElementById('confetti'),ctx=c.getContext('2d');
   c.width=innerWidth;c.height=innerHeight;
-  const p=Array.from({length:50},()=>({x:Math.random()*c.width,y:-20,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,c:'#888',s:3+Math.random()*3}));
+  const p=Array.from({length:40},()=>({x:Math.random()*c.width,y:-20,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,c:'#888',s:3+Math.random()*3}));
   let t=0;
-  (function f(){ctx.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.vy;q.x+=q.vx;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.s,q.s);});if(++t<60)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height);})();
+  (function f(){ctx.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.vy;q.x+=q.vx;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.s,q.s);});if(++t<50)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height);})();
 }
 render();
 </script>
