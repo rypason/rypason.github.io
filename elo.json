@@ -25,5 +25,14 @@
     "updated": "2026-12-16",
     "source": "faceitanalyser.com/stats/eattin",
     "matches": []
+  },
+  "donk": {
+    "elo": 2622,
+    "level": 10,
+    "highest": 5434,
+    "lowest": 2607,
+    "updated": "2026-12-16",
+    "source": "faceitanalyser.com/stats/donk",
+    "matches": []
   }
 }
