@@ -3,424 +3,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Апгрейдер dwfyre — Носырев Данил</title>
-<meta name="theme-color" content="#0a0a0a">
+<title>Апгрейдер — CS:GO</title>
+<meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0c0c0c;
-    --muted: #8a8a8a;
-    --win: #f5b800;
-    --win2: #ff6a00;
-    --success: #4ade80;
-    --fail: #f87171;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Montserrat', system-ui, sans-serif;
-    background: var(--bg);
-    color: #f5f5f5;
-    min-height: 100vh;
-    line-height: 1.5;
-  }
-  a { text-decoration: none; color: inherit; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'Oswald', sans-serif; background: #111; color: #e0e0e0; }
+  a { color: inherit; text-decoration: none; }
 
-  header {
-    background: #080808;
-    border-bottom: 1px solid #2a2a2a;
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+  /* Scene background matching screenshot */
+  .scene {
+    position: fixed; inset: 0; z-index: 0;
+    background: linear-gradient(180deg,
+      #6ba3c7 0%,
+      #8ec4dc 12%,
+      #c9b896 28%,
+      #b5a07a 42%,
+      #8a7055 58%,
+      #5a4a3a 72%,
+      #3a3028 88%,
+      #2a241c 100%);
   }
-  .sig { font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; }
-  .back {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #1c1c1c; border: 1px solid #2a2a2a;
-    padding: 10px 16px; border-radius: 8px;
-    font-size: 13px; font-weight: 700;
+  .ruins {
+    position: absolute; left: 36%; top: 16%;
+    width: 280px; height: 320px; opacity: 0.35;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160"><rect x="10" y="30" width="120" height="130" fill="%23c4b090"/><rect x="20" y="40" width="22" height="40" fill="%23a89070"/><rect x="55" y="40" width="22" height="40" fill="%23a89070"/><rect x="90" y="40" width="22" height="40" fill="%23a89070"/><polygon points="15,30 70,5 125,30" fill="%23d4c4a0"/><rect x="45" y="90" width="50" height="70" fill="%23b8a080"/></svg>') center/contain no-repeat;
   }
-  .back:hover { border-color: #555; background: #252525; }
+  .palm-big {
+    position: absolute; right: 22%; top: 4%;
+    width: 180px; height: 260px; opacity: 0.45;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 130"><path d="M45 130 L45 55" stroke="%23504030" stroke-width="6" fill="none"/><path d="M45 55 Q18 38 8 18 M45 55 Q72 38 82 18 M45 55 Q28 28 22 8 M45 55 Q62 28 68 8 M45 52 Q45 18 45 2" stroke="%233a6a35" stroke-width="2.5" fill="none"/></svg>') center/contain no-repeat;
+  }
+  .palm-small {
+    position: absolute; right: 8%; top: 10%;
+    width: 110px; height: 170px; opacity: 0.3;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 130"><path d="M45 130 L45 55" stroke="%23504030" stroke-width="4" fill="none"/><path d="M45 55 Q22 40 14 22 M45 55 Q68 40 76 22 M45 52 Q45 20 45 8" stroke="%232a5a28" stroke-width="2" fill="none"/></svg>') center/contain no-repeat;
+  }
+  .ground {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 100px;
+    background: linear-gradient(180deg, transparent, #3a3028 40%, #2a241c);
+  }
+  .rope {
+    position: absolute; bottom: 55px; left: 32%; right: 8%;
+    height: 2px; background: #6a5a48; opacity: 0.5;
+  }
 
-  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
-  h1 {
-    font-size: clamp(26px, 5vw, 36px);
-    font-weight: 900; text-transform: uppercase;
-    letter-spacing: -0.5px; margin-bottom: 8px;
+  /* Left sidebar */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 50px;
+    background: linear-gradient(180deg, rgba(50,50,50,.65), rgba(35,35,35,.8));
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px 0; z-index: 50;
   }
-  .sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+  .cs-logo {
+    font-size: 9px; font-weight: 700; color: #fff; letter-spacing: 0.3px;
+    margin-bottom: 10px; display: flex; align-items: center;
+  }
+  .cs-logo .go { font-size: 7px; opacity: 0.6; margin-left: 1px; }
+  .sb-btn {
+    width: 30px; height: 30px; background: transparent; border: none;
+    color: #999; cursor: pointer; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 3px 0;
+  }
+  .sb-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .sb-btn.play {
+    width: 36px; height: 36px; background: #fff; color: #111; margin: 4px 0 8px;
+  }
+  .sb-spacer { flex: 1; }
+  .sb-power {
+    width: 26px; height: 26px; color: #777;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
+  }
 
-  .upg-box {
-    background: #141414;
-    border: 1px solid #252525;
-    border-radius: 16px;
-    padding: 32px 24px;
-    display: grid;
-    grid-template-columns: 1fr 300px 1fr;
-    gap: 24px;
-    align-items: center;
+  /* Right bar */
+  .rightbar {
+    position: fixed; right: 0; top: 0; bottom: 0; width: 36px;
+    background: rgba(30,30,30,.55); backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 0; z-index: 40; gap: 6px;
   }
-  .side {
-    background: #111;
-    border: 1px solid #222;
-    padding: 20px;
-    border-radius: 12px;
+  .rb-btn { width: 24px; height: 24px; color: #777; display: flex; align-items: center; justify-content: center; }
+
+  /* Character */
+  .char-area {
+    position: fixed; right: 42px; bottom: 0; width: 280px; height: 75vh;
+    z-index: 8; display: flex; align-items: flex-end; justify-content: center;
   }
-  .side h4 {
-    font-size: 11px; color: var(--muted);
-    text-transform: uppercase; margin-bottom: 14px;
-    letter-spacing: 1.2px; font-weight: 700;
+  .char {
+    width: 170px; height: 380px;
+    background: linear-gradient(180deg, rgba(50,60,45,.25) 0%, rgba(30,40,30,.55) 50%, rgba(20,28,20,.75) 100%);
+    border-radius: 3px 3px 0 0; position: relative;
   }
-  .i-sel { display: flex; flex-direction: column; gap: 8px; }
+  .char::before {
+    content: ''; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 42px; height: 52px; background: #3a3a3a; border-radius: 50% 50% 35% 35%;
+  }
+  .char::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 10px; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent);
+  }
+
+  /* Blurred panel */
+  .blur-panel {
+    position: fixed; left: 62px; top: 10px; width: 400px; height: 260px;
+    background: rgba(190,180,160,.22); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 2px;
+    z-index: 20; overflow: hidden;
+  }
+  .bp-header {
+    padding: 7px 10px; display: flex; align-items: center; gap: 5px;
+    font-size: 11px; color: #ddd; background: rgba(0,0,0,.12);
+  }
+  .bp-body { padding: 12px; height: calc(100% - 28px); display: flex; flex-direction: column; }
+  .items { display: flex; gap: 6px; margin-bottom: 8px; }
   .i-btn {
-    background: #1a1a1a; border: 1px solid #2e2e2e; color: #fff;
-    padding: 12px 14px; border-radius: 8px; text-align: left;
-    cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600;
+    flex: 1; background: rgba(25,25,25,.75); border: 1px solid rgba(255,255,255,.08);
+    color: #ddd; padding: 7px 8px; border-radius: 2px; text-align: left;
+    cursor: pointer; font-family: inherit; font-size: 11px;
   }
-  .i-btn:hover { border-color: #444; background: #222; }
-  .i-btn.active { border-color: #fff; background: #262626; }
-  .i-btn span {
-    display: block; font-size: 11px; color: var(--muted);
-    font-weight: 400; margin-top: 2px;
+  .i-btn:hover { background: rgba(35,35,35,.85); }
+  .i-btn.active { background: rgba(45,45,45,.9); border-color: rgba(255,255,255,.25); }
+  .i-btn span { display: block; font-size: 8px; color: #888; margin-top: 1px; }
+  .gauge-area { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: auto; }
+  .gauge { position: relative; width: 90px; height: 90px; }
+  .g-track {
+    position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#3a3a3a 0 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
   }
-
-  /* ===== GAUGE like reference ===== */
-  .w-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+  .g-win {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 180deg, #666 0%, #aaa var(--pct, 50%), transparent var(--pct, 50%));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
   }
-
-  .gauge {
-    position: relative;
-    width: 260px;
-    height: 260px;
+  .g-core {
+    position: absolute; inset: 12px; border-radius: 50%; background: rgba(18,18,18,.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-
-  /* dark track ring */
-  .gauge-track {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(#2a2a2a 0 100%);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
-  }
-
-  /* win arc — bottom portion, yellow→orange */
-  .gauge-win {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    /* from 180deg (bottom), clockwise for ch% */
-    background: conic-gradient(
-      from 180deg,
-      #ff6a00 0%,
-      #f5b800 40%,
-      #ffe566 var(--pct, 50%),
-      transparent var(--pct, 50%)
-    );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px));
-    filter: drop-shadow(0 0 10px rgba(255, 150, 0, .35));
-    transition: background .3s;
-  }
-
-  /* inner disk */
-  .gauge-core {
-    position: absolute;
-    inset: 36px;
-    border-radius: 50%;
-    background: #0e0e0e;
-    border: 1px solid #2a2a2a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-  }
-  .gauge-core .chevs {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    margin-bottom: 6px;
-    line-height: 0.55;
-    font-size: 28px;
-    font-weight: 900;
-    color: #f5b800;
-    text-shadow: 0 0 12px rgba(245, 184, 0, .4);
-  }
-  .gauge-core #chTxt {
-    font-size: 36px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .gauge-core small {
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 4px;
-  }
-
-  /* marker that spins — sits on the ring */
-  .marker-orbit {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    z-index: 6;
+  .g-core #chTxt { font-size: 14px; font-weight: 600; }
+  .g-core small { font-size: 6px; color: #777; }
+  .m-orbit {
+    position: absolute; inset: 0; border-radius: 50%; z-index: 6;
     transition: transform 3.5s cubic-bezier(.12,.85,.2,1);
   }
   .marker {
-    position: absolute;
-    left: 50%;
-    bottom: -2px;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 9px solid transparent;
-    border-right: 9px solid transparent;
-    border-bottom: 16px solid #f5b800;
-    filter: drop-shadow(0 0 6px rgba(245, 184, 0, .8));
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 5px solid #999;
   }
-
-  .c-btns { display: flex; gap: 8px; }
+  .ctrl { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .c-btns { display: flex; gap: 2px; }
   .c-btn {
-    background: #1e1e1e; border: 1px solid #333; color: #fff;
-    padding: 7px 14px; font-size: 12px; font-weight: 700;
-    border-radius: 5px; cursor: pointer; font-family: inherit;
+    background: rgba(35,35,35,.8); border: 1px solid rgba(255,255,255,.08); color: #999;
+    padding: 2px 7px; font-size: 9px; font-weight: 600; border-radius: 2px;
+    cursor: pointer; font-family: inherit;
   }
-  .c-btn.active { background: #fff; color: #000; border-color: #fff; }
-
+  .c-btn.active { background: #3a3a3a; color: #fff; }
   .s-btn {
-    width: 100%; max-width: 260px;
-    background: #fff; color: #000; border: none;
-    padding: 15px; font-family: inherit; font-size: 13px;
-    font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
-    border-radius: 7px; cursor: pointer;
+    background: #2a2a2a; color: #ddd; border: 1px solid #4a4a4a;
+    padding: 7px 16px; font-family: inherit; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; border-radius: 2px; cursor: pointer;
   }
-  .s-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255,255,255,.2);
-  }
-  .s-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .s-btn:disabled { opacity: .5; }
+  .res { font-size: 10px; color: #999; text-align: center; }
 
-  .res {
-    font-size: 13px; font-weight: 800; text-align: center;
-    min-height: 22px; text-transform: uppercase; letter-spacing: 0.5px;
+  /* Bottom panel */
+  .bot-panel {
+    position: fixed; left: 62px; bottom: 10px; width: 360px;
+    background: rgba(28,28,28,.88); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.06); border-radius: 3px;
+    padding: 10px; z-index: 25; display: flex; gap: 10px; align-items: center;
   }
-  .hist {
-    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  .bot-text { font-size: 10px; color: #999; line-height: 1.4; flex: 1; }
+  .bot-text b { color: #ddd; }
+  .crate {
+    width: 50px; height: 50px; background: #181818; border: 1px solid #333;
+    border-radius: 2px; position: relative; display: flex; align-items: center; justify-content: center;
   }
-  .h-b {
-    font-size: 11px; padding: 4px 10px; border-radius: 5px;
-    font-weight: 700; background: #1a1a1a; border: 1px solid #333;
+  .crate::before {
+    content: ''; width: 24px; height: 28px; background: #252525; border: 1px solid #3a3a3a;
   }
+  .crate::after {
+    content: ''; position: absolute; width: 6px; height: 6px; background: #ff6a00; top: 12px; right: 10px;
+  }
+  .crate-lbl { font-size: 8px; color: #555; text-align: center; margin-top: 3px; }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
-  footer {
-    text-align: center; padding: 24px; color: #555; font-size: 13px;
-    border-top: 1px solid #1e1e1e;
-  }
-  footer a { color: #888; text-decoration: underline; }
-
-  @media (max-width: 900px) {
-    .upg-box { grid-template-columns: 1fr; }
-    .w-wrap { order: -1; }
+  @media (max-width: 850px) {
+    .char-area, .ruins, .palm-big, .palm-small { display: none; }
+    .blur-panel { left: 58px; width: calc(100% - 100px); height: auto; }
+    .bot-panel { left: 58px; width: calc(100% - 100px); }
   }
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
+<div class="scene">
+  <div class="ruins"></div>
+  <div class="palm-big"></div>
+  <div class="palm-small"></div>
+  <div class="ground"></div>
+  <div class="rope"></div>
+</div>
 
-<header>
-  <div class="sig">Носырев Данил</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <a href="chipinsky.html" class="back" style="background:#7c3aed;border-color:#7c3aed;color:#fff;">Чипинский!</a>
-    <a href="index.html" class="back">← На главную</a>
+<div class="sidebar">
+  <div class="cs-logo">CS<span class="go">GO</span></div>
+  <a href="index.html" class="sb-btn play">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  </a>
+  <div class="sb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
   </div>
-</header>
+  <div class="sb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="7" width="14" height="11" rx="1"/><path d="M9 7V5h6v2"/></svg>
+  </div>
+  <div class="sb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="10" rx="1"/><path d="M8 19h8M12 16v3"/></svg>
+  </div>
+  <div class="sb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </div>
+  <div class="sb-spacer"></div>
+  <div class="sb-power">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+  </div>
+</div>
 
-<div class="wrap">
-  <h1>Личный апгрейдер dwfyre</h1>
-  <p class="sub">Испытай удачу и прокачай свой статус на районе и на фасике</p>
+<div class="rightbar">
+  <div class="rb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.5.8c0 1.7-2.5 2.5-2.5 2.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  </div>
+  <div class="rb-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.5"/></svg>
+  </div>
+</div>
 
-  <div class="upg-box">
-    <div class="side">
-      <h4>1. Что ставим на кон</h4>
-      <div class="i-sel" id="lItems">
-        <button class="i-btn active" onclick="sel(this,'8 LVL FACEIT (1600+ ELO)')">
-          7 LVL FACEIT (dwfyre)
-          <span>Текущий ранг</span>
-        </button>
-        <button class="i-btn" onclick="sel(this,'AWP Asiimov')">
-          Дефолтный калаш
-          <span>Обычный скин</span>
-        </button>
-        <button class="i-btn" onclick="sel(this,'Легенда 189-й')">
-          Обычный ученик
-          <span>Статус в НСК</span>
-        </button>
-      </div>
-    </div>
+<div class="char-area"><div class="char"></div></div>
 
-    <div class="w-wrap">
+<div class="blur-panel">
+  <div class="bp-header">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Апгрейдер
+  </div>
+  <div class="bp-body">
+    <div class="items" id="lItems"></div>
+    <div class="items" id="rItems"></div>
+    <div class="gauge-area">
       <div class="gauge">
-        <div class="gauge-track"></div>
-        <div class="gauge-win" id="gaugeWin" style="--pct:50%"></div>
-        <div class="gauge-core">
-          <div class="chevs">▲<br>▲</div>
+        <div class="g-track"></div>
+        <div class="g-win" id="gWin"></div>
+        <div class="g-core">
           <div id="chTxt">50%</div>
-          <small>шанс успеха</small>
+          <small>ШАНС</small>
         </div>
-        <div class="marker-orbit" id="orb">
-          <div class="marker"></div>
-        </div>
+        <div class="m-orbit" id="orbit"><div class="marker"></div></div>
       </div>
-
-      <div class="c-btns">
-        <button class="c-btn" onclick="setC(20,this)">20%</button>
-        <button class="c-btn active" onclick="setC(50,this)">50%</button>
-        <button class="c-btn" onclick="setC(75,this)">75%</button>
-      </div>
-
-      <button class="s-btn" id="sBtn" onclick="spin()">Крутить апгрейд</button>
-      <div class="res" id="res"></div>
-      <div class="hist" id="hist"></div>
-    </div>
-
-    <div class="side">
-      <h4>2. Цель апгрейда</h4>
-      <div style="background:#1a1a1a;border:1px solid #2e2e2e;padding:16px;border-radius:8px;margin-bottom:12px;">
-        <div id="tName" style="font-weight:800;font-size:15px;">8 LVL FACEIT (1600+ ELO)</div>
-        <div style="font-size:12px;color:#888;margin-top:4px;">Награда за успешный крафт</div>
-      </div>
-      <div style="font-size:12px;color:#666;line-height:1.5;">
-        Жёлтая дуга <b style="color:#f5b800">снизу</b> — зона успеха (20/50/75%).
-        Стрелка крутится по кольцу. Остановилась на жёлтом — забрал.
+      <div class="ctrl">
+        <div class="c-btns" id="cBtns"></div>
+        <button class="s-btn" id="spinBtn" onclick="spin()">АПГРЕЙД</button>
+        <div class="res" id="res"></div>
       </div>
     </div>
   </div>
 </div>
 
-<footer>
-  © 2026 dwfyre · <a href="index.html">На главную</a>
-</footer>
+<div class="bot-panel">
+  <div class="bot-text"><b>Инвентарь</b><br>Выбери предмет и цель. Крути колесо.</div>
+  <div>
+    <div class="crate"></div>
+    <div class="crate-lbl">Хранилище</div>
+  </div>
+</div>
 
 <script>
-let ch = 50, tg = '8 LVL FACEIT (1600+ ELO)', rot = 0, sp = false, hArr = [];
+const L = [
+  {n:"AK-47",s:"Default"},{n:"7 LVL",s:"dwfyre"},{n:"Курица",s:"Chicken"},{n:"Домашка",s:"Не сделана"}
+];
+const R = [
+  {n:"Redline",s:"FT"},{n:"10 LVL",s:"Мечта"},{n:"Dragon Lore",s:"FN"},{n:"Хуйня",s:"Ничего"}
+];
+const CH = [20,35,50,75,90];
+let ch = 50, ls = L[0], rs = R[0], spin = false;
 
-function paint(pct) {
-  // Win arc from bottom (180deg), clockwise for pct% of full circle
-  const el = document.getElementById('gaugeWin');
-  el.style.background =
-    'conic-gradient(from 180deg, #ff6a00 0%, #f5b800 ' + (pct * 0.45) + '%, #ffe566 ' + pct + '%, transparent ' + pct + '%)';
+function render() {
+  document.getElementById('lItems').innerHTML = L.map((it,i) =>
+    `<button class="i-btn${i===0?' active':''}" onclick="selL(this,${i})">${it.n}<span>${it.s}</span></button>`).join('');
+  document.getElementById('rItems').innerHTML = R.map((it,i) =>
+    `<button class="i-btn${i===0?' active':''}" onclick="selR(this,${i})">${it.n}<span>${it.s}</span></button>`).join('');
+  document.getElementById('cBtns').innerHTML = CH.map(c =>
+    `<button class="c-btn${c===50?' active':''}" onclick="setC(this,${c})">${c}%</button>`).join('');
+  upd();
 }
+function selL(b,i){document.querySelectorAll('#lItems .i-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');ls=L[i];}
+function selR(b,i){document.querySelectorAll('#rItems .i-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');rs=R[i];}
+function setC(b,c){document.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');ch=c;upd();}
+function upd(){document.getElementById('chTxt').textContent=ch+'%';document.getElementById('gWin').style.setProperty('--pct',ch+'%');}
 
-function sel(b, t) {
-  if (sp) return;
-  document.querySelectorAll('#lItems .i-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  tg = t;
-  document.getElementById('tName').innerText = t;
+const OUT = ["Успех.","Провал.","Курица.","Хуйня.","Dragon Lore. Проснулся."];
+
+function doSpin() {
+  if(spin) return; spin=true;
+  document.getElementById('spinBtn').disabled=true;
+  document.getElementById('res').textContent='...';
+  const o=document.getElementById('orbit');
+  const w=Math.random()*100<ch;
+  const ex=360*(3+Math.floor(Math.random()*3));
+  const t=w?(180+Math.random()*(ch*1.8)):(Math.random()*180);
+  o.style.transform=`rotate(${ex+t}deg)`;
+  setTimeout(()=>{
+    const m=OUT[Math.floor(Math.random()*OUT.length)];
+    document.getElementById('res').innerHTML=`<b style="color:${w?'#6c6':'#c66'}">${w?'ПОБЕДА':'ПРОИГРЫШ'}</b> ${m}`;
+    if(w) conf();
+    spin=false; document.getElementById('spinBtn').disabled=false;
+  },3600);
 }
+window.spin = doSpin;
 
-function setC(v, b) {
-  if (sp) return;
-  ch = v;
-  document.querySelectorAll('.c-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  document.getElementById('chTxt').innerText = v + '%';
-  paint(v);
+function conf(){
+  const c=document.getElementById('confetti'),ctx=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const p=Array.from({length:40},()=>({x:Math.random()*c.width,y:-20,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,c:'#888',s:2+Math.random()*3}));
+  let t=0;
+  (function f(){ctx.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.vy;q.x+=q.vx;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.s,q.s);});if(++t<50)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height);})();
 }
-
-function spin() {
-  if (sp) return;
-  sp = true;
-  const btn = document.getElementById('sBtn');
-  const res = document.getElementById('res');
-  btn.disabled = true;
-  res.innerText = 'Крутим...';
-  res.style.color = '#fff';
-
-  // Marker starts at bottom (0 in our orbit = bottom).
-  // Rotate clockwise. Final angle A = rot % 360, where 0 = bottom.
-  const extra = 6 + Math.floor(Math.random() * 3);
-  const land = Math.random() * 360;
-  rot = rot + extra * 360 + (360 - (rot % 360)) + land;
-  document.getElementById('orb').style.transform = 'rotate(' + rot + 'deg)';
-
-  setTimeout(function () {
-    // A=0 at bottom, increases clockwise
-    const A = ((rot % 360) + 360) % 360;
-    const winDeg = (ch / 100) * 360;
-    // win sector: 0 .. winDeg (from bottom clockwise)
-    const win = A <= winDeg || winDeg >= 360;
-
-    res.innerText = win ? 'Успех! Получено: ' + tg : 'Не повезло! Попробуй ещё раз';
-    res.style.color = win ? '#4ade80' : '#f87171';
-
-    hArr.unshift({ n: tg, w: win });
-    if (hArr.length > 6) hArr.pop();
-    document.getElementById('hist').innerHTML = hArr.map(function (i) {
-      return '<span class="h-b" style="color:' + (i.w ? '#4ade80' : '#f87171') +
-        ';border-color:' + (i.w ? '#22543d' : '#742a2a') + '">' +
-        (i.w ? '✔' : '✖') + ' ' + i.n + '</span>';
-    }).join('');
-
-    if (win) launchConfetti();
-    sp = false;
-    btn.disabled = false;
-  }, 3600);
-}
-
-function launchConfetti() {
-  const canvas = document.getElementById('confetti');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const pieces = [];
-  const colors = ['#ff6a00', '#f5b800', '#fff', '#4ade80', '#60a5fa'];
-  for (let i = 0; i < 120; i++) {
-    pieces.push({
-      x: Math.random() * canvas.width,
-      y: -20 - Math.random() * 100,
-      w: 6 + Math.random() * 8,
-      h: 4 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vx: (Math.random() - 0.5) * 6,
-      vy: 2 + Math.random() * 4,
-      rot: Math.random() * 360,
-      vr: (Math.random() - 0.5) * 10
-    });
-  }
-  let frame = 0;
-  (function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(function (p) {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot * Math.PI / 180);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    });
-    frame++;
-    if (frame < 180) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  })();
-}
-
-paint(50);
+render();
 </script>
 </body>
 </html>
