@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Носырев Данил — dwfyre · 7 LVL FACEIT</title>
-<meta name="description" content="Носырев Данил (dwfyre) — 7 уровень FACEIT, 1383 ELO. Школа №189, Новосибирск, 8А.">
+<title>Носырев Данил — dwfyre</title>
+<meta name="description" content="Официальный сайт Носырева Данила (dwfyre) — 7 уровень FACEIT, школа №189, Новосибирск.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -17,182 +17,264 @@
     font-family: 'Montserrat', system-ui, sans-serif;
     background: #0a0a0a;
     color: #fff;
-    line-height: 1.55;
+    line-height: 1.6;
   }
   a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
+  img { display: block; max-width: 100%; height: auto; }
 
-  .topbar {
-    background: #111;
-    padding: 12px 24px;
+  .header {
+    background: #000;
+    padding: 16px 40px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    border-bottom: 1px solid #222;
+    justify-content: space-between;
+    border-bottom: 1px solid #1a1a1a;
     position: sticky;
     top: 0;
     z-index: 100;
-    flex-wrap: wrap;
   }
-  .topbar .logo {
-    font-weight: 800;
-    font-size: 16px;
-    margin-right: auto;
+  .logo {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1px;
   }
-  .topbar a {
-    color: #aaa;
-    font-size: 14px;
+  .logo span { color: #3b82f6; }
+  .script-name {
+    font-family: 'Caveat', cursive;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .nav a {
+    font-size: 13px;
     font-weight: 600;
-    padding: 6px 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #ccc;
+    transition: color .2s;
+  }
+  .nav a:hover { color: #fff; }
+  .btn-blue {
+    background: #1d4ed8;
+    color: #fff !important;
+    padding: 8px 16px;
     border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
   }
-  .topbar a:hover { background: #222; color: #fff; }
+  .btn-blue:hover { background: #1e40af; }
 
-  .hero { background: #c8c8c8; min-height: 560px; }
+  .hero {
+    background: #e8e8e8;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+  }
   .hero-inner {
-    max-width: 1120px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 560px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 40px 20px;
   }
-  .hero-left { padding: 72px 40px 80px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-left { padding-right: 40px; }
   .hero h1 {
-    color: #f97316;
-    font-size: clamp(64px, 10vw, 110px);
-    font-weight: 900; line-height: 0.88; text-transform: uppercase;
-    letter-spacing: -3px; text-shadow: 0 2px 16px rgba(0,0,0,.12); margin-bottom: 18px;
+    font-size: clamp(72px, 10vw, 120px);
+    font-weight: 900;
+    color: #111;
+    line-height: 0.85;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
   }
-  .hero p { font-size: 17px; font-weight: 500; color: #1a1a1a; max-width: 400px; margin-bottom: 28px; line-height: 1.5; }
+  .hero-text {
+    font-size: 18px;
+    color: #222;
+    max-width: 420px;
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
   .hero-btn {
-    display: inline-block; background: #111; color: #fff; font-size: 13px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 2px;
-    width: fit-content; transition: background .2s, transform .2s;
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    transition: transform .2s, background .2s;
   }
-  .hero-btn:hover { background: #000; transform: translateY(-2px); }
-  .hero-right { display: flex; align-items: flex-end; justify-content: center; padding: 40px 20px 0; }
+  .hero-btn:hover { transform: translateY(-2px); background: #222; }
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
   .hero-right img {
-    width: 100%; max-width: 380px; height: auto; max-height: 520px; object-fit: contain; object-position: center bottom;
-    border-radius: 4px 4px 0 0;
+    max-height: 560px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,.15));
   }
 
-  .sec { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
-  .title { font-size: clamp(26px, 4vw, 34px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 8px; }
-  .sub { color: #888; font-size: 15px; margin-bottom: 32px; }
-
-  .about { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
-  .about-text { color: #c8c8c8; font-size: 16px; max-width: 760px; }
-  .about-text p { margin-bottom: 14px; }
-  .about-text b { color: #fff; }
-
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-  .stat-card {
-    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px 16px; text-align: center;
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
   }
-  .stat-val { font-size: 28px; font-weight: 900; color: #f97316; line-height: 1; margin-bottom: 6px; }
-  .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+  .section-title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    color: #888;
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
 
-  .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 28px 16px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: #f97316;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
   .link-card {
-    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px;
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 24px;
     transition: border-color .2s, transform .2s;
   }
-  .link-card:hover { border-color: #444; transform: translateY(-2px); }
-  .link-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-  .link-card p { font-size: 13px; color: #888; margin-bottom: 12px; }
-  .link-card a { font-size: 12px; font-weight: 700; color: #1a6bff; }
-
-  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .g-it {
-    background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden;
-    cursor: pointer; transition: transform .2s, border-color .2s;
+  .link-card:hover {
+    border-color: #444;
+    transform: translateY(-3px);
   }
-  .g-it:hover { transform: translateY(-4px); border-color: #444; }
-  .g-it img { width: 100%; height: 280px; object-fit: cover; }
-  .g-cap { padding: 12px 14px; font-size: 12px; color: #999; font-weight: 600; }
+  .link-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .link-card p { font-size: 14px; color: #999; margin-bottom: 16px; }
+  .link-card a { font-size: 13px; font-weight: 700; color: #3b82f6; }
 
-  .faq-item { border-bottom: 1px solid #222; padding: 16px 0; }
-  .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-  .faq-item p { font-size: 14px; color: #aaa; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .gal-item {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .gal-item:hover { transform: translateY(-4px); }
+  .gal-item img { width: 100%; height: 320px; object-fit: cover; }
+  .gal-cap { padding: 14px 16px; font-size: 13px; color: #aaa; font-weight: 600; }
+
+  .about-text { font-size: 17px; color: #ccc; max-width: 800px; }
+  .about-text p { margin-bottom: 16px; }
+  .about-text b { color: #fff; }
+
+  footer {
+    background: #000;
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 13px;
+  }
+  footer a { color: #888; text-decoration: underline; }
 
   .lb {
-    position: fixed; inset: 0; background: rgba(0,0,0,.94); z-index: 200;
+    position: fixed; inset: 0; background: rgba(0,0,0,.95); z-index: 200;
     display: flex; align-items: center; justify-content: center;
     opacity: 0; visibility: hidden; transition: .3s; padding: 20px;
   }
   .lb.open { opacity: 1; visibility: visible; }
-  .lb img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 8px; }
+  .lb img { max-width: min(92vw, 1000px); max-height: 88vh; border-radius: 8px; }
   .lb-x {
-    position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
-    background: #222; border: 1px solid #444; color: #fff; font-size: 22px; cursor: pointer;
+    position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
+    background: #222; border: 1px solid #444; color: #fff; font-size: 24px; cursor: pointer;
   }
-
-  footer { text-align: center; padding: 32px 20px; color: #555; font-size: 13px; background: #000; }
-  footer a { color: #888; text-decoration: underline; }
 
   @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 48px 20px 24px; order: 1; }
-    .hero-right { order: 2; }
-    .hero-right img { max-width: 100%; height: 420px; margin: 0 auto; }
-    .gal { grid-template-columns: 1fr 1fr; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-    .links-grid { grid-template-columns: 1fr; }
+    .script-name { display: none; }
+    .header { padding: 12px 20px; }
+    .nav { gap: 16px; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-left { padding-right: 0; margin-bottom: 40px; }
+    .hero-text { margin-left: auto; margin-right: auto; }
+    .hero-right img { max-height: 420px; }
+    .stats { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } }
-
-  .timeline { border-left: 2px solid #2a2a2a; margin: 20px 0 0 8px; padding-left: 20px; }
-  .tl-item { margin-bottom: 22px; position: relative; }
-  .tl-item::before {
-    content: ''; position: absolute; left: -27px; top: 4px;
-    width: 10px; height: 10px; border-radius: 50%; background: #f97316;
+  @media (max-width: 600px) {
+    .nav { display: none; }
+    .stats { grid-template-columns: 1fr; }
   }
-  .tl-year { font-size: 12px; font-weight: 800; color: #f97316; margin-bottom: 4px; }
-  .tl-text { font-size: 14px; color: #ccc; }
-
-  .table-wrap { overflow-x: auto; margin-top: 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #222; }
-  th { color: #888; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-  td { color: #ddd; }
-
-  .note {
-    background: #161616; border-left: 3px solid #f97316; padding: 16px 18px;
-    border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 14px; color: #ccc;
-  }
-  .note b { color: #fff; }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .card {
-    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px;
-  }
-  .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
-  .card p { font-size: 14px; color: #aaa; }
-
-  .school-info { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
-
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="logo">Носырев Данил · dwfyre</div>
-  <a href="#about">О себе</a>
-  <a href="#stats">Статы</a>
-  <a href="#gal">Галерея</a>
-  <a href="upgrader.html">Апгрейдер</a>
-  <a href="chipinsky.html">Чипинский</a>
-  <a href="semen.html">Семён</a>
-  <a href="vagin.html">Вагинин</a>
-  <a href="donk.html">donk</a>
-  <a href="lusik.html">Люсик</a>
-  <a href="Zxcursed.html">zxcursed</a>
-  <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" style="background:#1a6bff;color:#fff;">FACEIT</a>
-</div>
+<header class="header">
+  <div class="logo">dw<span>fyre</span></div>
+  <div class="script-name">Носырев Данил</div>
+  <nav class="nav">
+    <a href="#about">Обо мне</a>
+    <a href="#stats">FACEIT</a>
+    <a href="#links">Ссылки</a>
+    <a href="#gal">Галерея</a>
+    <a href="upgrader.html">Апгрейдер</a>
+    <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" class="btn-blue">FACEIT ↗</a>
+  </nav>
+</header>
 
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <h1>7<br>LVL</h1>
-      <p>
-        <b style="color:#f97316">1383 ELO</b> на FACEIT. Новосибирск, 189-я школа, 8А.
+      <h1>dwfyre</h1>
+      <p class="hero-text">
+        7 уровень FACEIT · <span class="elo-dwfyre" data-elo-nick="dwfyre">1383</span> ELO<br>
+        Новосибирск · Школа №189 · 8А<br>
         Свой вайб, свой прицел, свой район.
       </p>
       <a href="#about" class="hero-btn">Подробнее →</a>
@@ -203,221 +285,118 @@
   </div>
 </section>
 
-<section id="about" class="about">
-  <div class="sec">
-    <h2 class="title">Кто такой dwfyre</h2>
-    <p class="sub">Носырев Данил · 8А · Школа №189</p>
-    <div class="about-text">
-      <p><b>Носырев Данил</b> — dwfyre. 7 уровень FACEIT, 1383 ELO. Максимальное ELO за всё время — 1470, минимальное — 1065.</p>
-      <p>Школа №189, Новосибирск, класс 8А. Учится вместе с Семёном Ляпко. Чипинский — отдельная история, отдельная страница.</p>
-      <p>Свой стиль игры, свой прицел, свой апгрейдер. Катки на FACEIT, свой район, свой вайб.</p>
-    </div>
+<section id="about" class="section">
+  <h2 class="section-title">Обо мне</h2>
+  <p class="section-sub">Носырев Данил · dwfyre</p>
+  <div class="about-text">
+    <p><b>Носырев Данил</b> — dwfyre. 7 уровень FACEIT, текущее ELO <span class="elo-dwfyre" data-elo-nick="dwfyre">1383</span>. Максимум за всё время — 1470, минимум — 1065.</p>
+    <p>Учусь в МБОУ СОШ №189 города Новосибирска, класс 8А. Вместе со мной учится Семён Ляпко.</p>
+    <p>Свой стиль, свой прицел, свой апгрейдер. Катки на FACEIT, свой район, свой вайб.</p>
   </div>
 </section>
 
-<section id="stats" class="sec">
-  <h2 class="title">FACEIT</h2>
-  <p class="sub">Текущие цифры на 16 декабря 2026</p>
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-val" id="eloVal">1383</div>
+<section id="stats" class="section" style="background:#0f0f0f;">
+  <h2 class="section-title">FACEIT</h2>
+  <p class="section-sub">Актуальные цифры · обновляется каждые 30 минут</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value" id="eloVal" data-elo-nick="dwfyre">1383</div>
       <div class="stat-label">Текущее ELO</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-val">7</div>
+    <div class="stat">
+      <div class="stat-value">7</div>
       <div class="stat-label">Уровень</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-val">1470</div>
+    <div class="stat">
+      <div class="stat-value">1470</div>
       <div class="stat-label">Макс ELO</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-val">1065</div>
+    <div class="stat">
+      <div class="stat-value">1065</div>
       <div class="stat-label">Мин ELO</div>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <h2 class="title">Ссылки</h2>
-  <p class="sub">Куда идти дальше</p>
-  <div class="links-grid">
+<section id="links" class="section">
+  <h2 class="section-title">Все ссылки</h2>
+  <p class="section-sub">Главная ведёт на все страницы</p>
+  <div class="links">
     <div class="link-card">
       <h3>FACEIT профиль</h3>
-      <p>Официальная страница dwfyre на FACEIT. Уровень, ELO, история каток.</p>
+      <p>Официальная страница dwfyre. Уровень, ELO, история каток.</p>
       <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener">Открыть ↗</a>
     </div>
     <div class="link-card">
       <h3>Апгрейдер</h3>
-      <p>Личное колесо фортуны. Выигрышная линия снизу, проигрышная сверху.</p>
+      <p>Личное колесо фортуны. Выигрышная линия снизу.</p>
       <a href="upgrader.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>Чипинский</h3>
-      <p>Максим Черепинский. 8 уровень FACEIT, 1687 ELO. Ne0nriders.</p>
+      <p>Максим Черепинский. 8 уровень, <span class="elo-chipinsky" data-elo-nick="Ne0nriders">1687</span> ELO. Ne0nriders.</p>
       <a href="chipinsky.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>Семён Ляпко</h3>
-      <p>Одноклассник из 8А. FACEIT нет. Играет в CS как donk, в доте — ЦМка.</p>
+      <p>Одноклассник из 8А. FACEIT нет. В CS как donk, в доте — Crystal Maiden.</p>
       <a href="semen.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>Егор Вагинин</h3>
-      <p>eattin на FACEIT. Класс 8Г. Своя страница, свои правила.</p>
+      <p>eattin на FACEIT. Класс 8Г. Своя страница.</p>
       <a href="vagin.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>donk</h3>
-      <p>Данил Крышковец. Team Spirit. HLTV #1 2024. 2622 ELO.</p>
+      <p>Данил Крышковец. Team Spirit. HLTV #1 2024.</p>
       <a href="donk.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>Люсик</h3>
-      <p>Илья Гончар. Standoff 2. Разбил iPad на турнире.</p>
+      <p>Илья Гончар. Standoff 2.</p>
       <a href="lusik.html">Открыть →</a>
     </div>
     <div class="link-card">
       <h3>zxcursed</h3>
-      <p>Курсед. Twitch-стример. Dota 2, Just Chatting.</p>
+      <p>Курсед. Twitch-стример. Dota 2.</p>
       <a href="Zxcursed.html">Открыть →</a>
     </div>
   </div>
 </section>
 
-<section id="gal" class="sec">
-  <h2 class="title">Фотоархив</h2>
-  <p class="sub">Кадры dwfyre</p>
-  <div class="gal">
-    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+<section id="gal" class="section" style="background:#0f0f0f;">
+  <h2 class="section-title">Фотоархив</h2>
+  <p class="section-sub">Кадры с Носыревым</p>
+  <div class="gallery">
+    <div class="gal-item" onclick="openLb(this.querySelector('img').src)">
       <img src="krasavchik.jpg" alt="Вот такой я красавчик" loading="lazy">
-      <div class="g-cap">Вот такой я красавчик — dwfyre в кадре</div>
+      <div class="gal-cap">Вот такой я красавчик</div>
     </div>
-    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+    <div class="gal-item" onclick="openLb(this.querySelector('img').src)">
       <img src="nosyrev_photo2.jpg" alt="Носырев Данил" loading="lazy">
-      <div class="g-cap">Носырев Данил на районе · 7 LVL</div>
+      <div class="gal-cap">Носырев Данил на районе</div>
     </div>
-    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+    <div class="gal-item" onclick="openLb(this.querySelector('img').src)">
       <img src="uxZgYUj0KD-pL23YB3aRhuCFCUuV6J5kMtQSWYN0ixyQwTAxK2JtU15eD-GgJr4EK0sftOgWloSrHeWhJ-818Dv-.jpg" alt="Носырев" loading="lazy">
-      <div class="g-cap">Носырев · кадр 3</div>
+      <div class="gal-cap">Кадр 3</div>
     </div>
-    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+    <div class="gal-item" onclick="openLb(this.querySelector('img').src)">
       <img src="xVEy4vHiRtU.jpg" alt="Носырев" loading="lazy">
-      <div class="g-cap">Носырев · кадр 4</div>
+      <div class="gal-cap">Кадр 4</div>
     </div>
-    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
+    <div class="gal-item" onclick="openLb(this.querySelector('img').src)">
       <img src="IMG_20261210_154354_797.jpg" alt="Носырев" loading="lazy">
-      <div class="g-cap">Носырев · кадр 5</div>
+      <div class="gal-cap">Кадр 5</div>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">FAQ</h2>
-  <p class="sub">Частые вопросы</p>
-  <div class="faq-item">
-    <h3>Какой сейчас уровень на FACEIT?</h3>
-    <p>7 уровень, 1383 ELO. Максимум за всё время — 1470.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Из какой школы?</h3>
-    <p>МБОУ СОШ №189, Новосибирск. Класс 8А.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Кто такой Чипинский?</h3>
-    <p>Максим Черепинский. Отдельная страница, 8 уровень FACEIT, ник Ne0nriders.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Кто такой Семён Ляпко?</h3>
-    <p>Одноклассник из 8А. FACEIT у него нет. В CS играет как donk, в доте ставит Crystal Maiden.</p>
-  </div>
-  <div class="faq-item">
-    <h3>Где апгрейдер?</h3>
-    <p>Отдельная страница upgrader.html. Колесо с выигрышной линией снизу.</p>
-  </div>
-</section>
-
-<section class="school-info">
-  <div class="sec">
-    <h2 class="title">Школа №189</h2>
-    <p class="sub">МБОУ СОШ №189 · Новосибирск</p>
-    <div class="about-text">
-      <p>Носырев Данил учится в МБОУ СОШ №189 города Новосибирска, класс 8А. Официальный сайт школы — school-189.nios.ru.</p>
-      <p>В том же классе учится Семён Ляпко. Чипинский — из другого круга, у него своя страница и свой FACEIT-аккаунт.</p>
-    </div>
-    <div class="note">
-      <b>Важно:</b> страница сделана для друзей и одноклассников.
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">История ELO</h2>
-  <p class="sub">Диапазон за всё время</p>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-year">Максимум</div>
-      <div class="tl-text">1470 ELO — высшая точка на FACEIT.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-year">Текущее</div>
-      <div class="tl-text">1383 ELO — 7 уровень. Актуальные цифры на декабрь 2026.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-year">Минимум</div>
-      <div class="tl-text">1065 ELO — нижняя отметка за всё время.</div>
-    </div>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Параметр</th><th>Значение</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Текущее ELO</td><td>1383</td></tr>
-        <tr><td>Уровень</td><td>7</td></tr>
-        <tr><td>Максимальное ELO</td><td>1470</td></tr>
-        <tr><td>Минимальное ELO</td><td>1065</td></tr>
-        <tr><td>Ник</td><td>dwfyre</td></tr>
-        <tr><td>Платформа</td><td>FACEIT CS2</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Друзья</h2>
-  <p class="sub">Кто есть на сайте</p>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Чипинский</h3>
-      <p>Максим Черепинский. 8 уровень FACEIT, 1687 ELO. Ник Ne0nriders. Свой конфиг, свой прицел, своя страница.</p>
-    </div>
-    <div class="card">
-      <h3>Семён Ляпко</h3>
-      <p>Одноклассник из 8А. FACEIT нет. В CS играет как donk (ещё до donk'а), в доте ставит Crystal Maiden.</p>
-    </div>
-    <div class="card">
-      <h3>Егор Вагинин</h3>
-      <p>eattin на FACEIT. Класс 8Г. Свои правила, свои фотки.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Как пользоваться сайтом</h2>
-  <p class="sub">Коротко</p>
-  <div class="about-text">
-    <p>Главная страница — про dwfyre. Апгрейдер живёт отдельно на upgrader.html. Чипинский, Семён и остальные — свои подстраницы.</p>
-    <p>ELO и уровень берутся из открытых источников (faceitanalyser). После катки можно обновить цифры в elo.json.</p>
-    <p>Фотоархив — клик по фото открывает его на весь экран. Esc или клик вне фото закрывает.</p>
   </div>
 </section>
 
 <footer>
-  © 2026 dwfyre · <a href="upgrader.html">Апгрейдер</a> ·
+  © 2026 Носырев Данил · dwfyre · Новосибирск<br>
+  <a href="upgrader.html">Апгрейдер</a> ·
   <a href="chipinsky.html">Чипинский</a> ·
-  <a href="semen.html">Семён Ляпко</a> ·
+  <a href="semen.html">Семён</a> ·
   <a href="vagin.html">Вагинин</a> ·
   <a href="donk.html">donk</a> ·
   <a href="lusik.html">Люсик</a> ·
@@ -428,29 +407,22 @@
   <button class="lb-x" type="button" onclick="closeLb()">×</button>
   <img id="lbImg" src="" alt="">
 </div>
+
 <script>
-function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
-function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+function openLb(src){
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 </script>
 
 <script src="config.js"></script>
-<script>
-(function() {
-  const NICK = 'dwfyre';
-  async function updateElo() {
-    try {
-      const data = await getPlayers();
-      const p = data[NICK];
-      if (!p) return;
-      const val = document.getElementById('eloVal');
-      if (val) val.textContent = p.elo;
-    } catch(e) {}
-  }
-  updateElo();
-  setInterval(updateElo, 30 * 60 * 1000);
-})();
-</script>
+<script src="elo-updater.js"></script>
 
 </body>
 </html>
