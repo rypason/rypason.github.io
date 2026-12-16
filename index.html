@@ -27,11 +27,12 @@
     padding: 12px 24px;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     border-bottom: 1px solid #222;
     position: sticky;
     top: 0;
     z-index: 100;
+    flex-wrap: wrap;
   }
   .topbar .logo {
     font-weight: 800;
@@ -134,7 +135,6 @@
     .gal { grid-template-columns: 1fr 1fr; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .links-grid { grid-template-columns: 1fr; }
-    .menu { display: none; }
   }
   @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } }
 
@@ -183,6 +183,7 @@
   <a href="vagin.html">Вагинин</a>
   <a href="donk.html">donk</a>
   <a href="lusik.html">Люсик</a>
+  <a href="zxcursed.html">zxcursed</a>
   <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" style="background:#1a6bff;color:#fff;">FACEIT</a>
 </div>
 
@@ -210,7 +211,6 @@
       <p><b>Носырев Данил</b> — dwfyre. 7 уровень FACEIT, 1383 ELO. Максимальное ELO за всё время — 1470, минимальное — 1065.</p>
       <p>Школа №189, Новосибирск, класс 8А. Учится вместе с Семёном Ляпко. Чипинский — отдельная история, отдельная страница.</p>
       <p>Свой стиль игры, свой прицел, свой апгрейдер. Катки на FACEIT, свой район, свой вайб.</p>
-      
     </div>
   </div>
 </section>
@@ -220,7 +220,7 @@
   <p class="sub">Текущие цифры на 16 декабря 2026</p>
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-val">1383</div>
+      <div class="stat-val" id="eloVal">1383</div>
       <div class="stat-label">Текущее ELO</div>
     </div>
     <div class="stat-card">
@@ -277,6 +277,11 @@
       <p>Илья Гончар. Standoff 2. Разбил iPad на турнире.</p>
       <a href="lusik.html">Открыть →</a>
     </div>
+    <div class="link-card">
+      <h3>zxcursed</h3>
+      <p>Курсед. Twitch-стример. Dota 2, Just Chatting.</p>
+      <a href="zxcursed.html">Открыть →</a>
+    </div>
   </div>
 </section>
 
@@ -331,7 +336,6 @@
     <p>Отдельная страница upgrader.html. Колесо с выигрышной линией снизу.</p>
   </div>
 </section>
-
 
 <section class="school-info">
   <div class="sec">
@@ -404,12 +408,11 @@
   <h2 class="title">Как пользоваться сайтом</h2>
   <p class="sub">Коротко</p>
   <div class="about-text">
-    <p>Главная страница — про dwfyre. Апгрейдер живёт отдельно на upgrader.html. Чипинский и Семён — свои подстраницы.</p>
+    <p>Главная страница — про dwfyre. Апгрейдер живёт отдельно на upgrader.html. Чипинский, Семён и остальные — свои подстраницы.</p>
     <p>ELO и уровень берутся из открытых источников (faceitanalyser). После катки можно обновить цифры в elo.json.</p>
     <p>Фотоархив — клик по фото открывает его на весь экран. Esc или клик вне фото закрывает.</p>
   </div>
 </section>
-
 
 <footer>
   © 2026 dwfyre · <a href="upgrader.html">Апгрейдер</a> ·
@@ -417,7 +420,8 @@
   <a href="semen.html">Семён Ляпко</a> ·
   <a href="vagin.html">Вагинин</a> ·
   <a href="donk.html">donk</a> ·
-  <a href="lusik.html">Люсик</a>
+  <a href="lusik.html">Люсик</a> ·
+  <a href="zxcursed.html">zxcursed</a>
 </footer>
 
 <div class="lb" id="lb" onclick="closeLb()">
@@ -441,8 +445,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
       if (!p) return;
       const val = document.getElementById('eloVal');
       if (val) val.textContent = p.elo;
-      const meta = document.querySelector('.brand-text span');
-      if (meta) meta.innerHTML = 'FACEIT · <b style="color:#f97316">' + p.level + ' LVL</b> · <b style="color:#f97316">' + p.elo + ' ELO</b>';
     } catch(e) {}
   }
   updateElo();
