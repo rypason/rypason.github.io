@@ -4,40 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Семён Ляпко — Школа №189</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ff69b4">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: 'Montserrat', system-ui, sans-serif;
-    background: #0a0a0a;
+    background: linear-gradient(180deg,
+      #e40303 0% 16.66%,
+      #ff8c00 16.66% 33.33%,
+      #ffed00 33.33% 50%,
+      #008026 50% 66.66%,
+      #004dff 66.66% 83.33%,
+      #750787 83.33% 100%);
+    background-attachment: fixed;
     color: #fff;
     line-height: 1.55;
+    min-height: 100vh;
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
 
   .topbar {
-    background: #000;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
     text-align: center;
-    padding: 36px 20px 12px;
+    padding: 28px 20px 8px;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3) 1;
   }
   .sig {
     font-family: 'Caveat', cursive;
-    font-size: clamp(52px, 10vw, 86px);
+    font-size: clamp(52px, 10vw, 90px);
     font-weight: 700;
-    color: #fff;
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     line-height: 1;
     letter-spacing: -1px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.3);
   }
 
   .navrow {
-    background: #000;
-    border-bottom: 1px solid #1a1a1a;
-    padding: 0 20px 18px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    padding: 0 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
   .nav-inner {
     max-width: 1120px;
@@ -48,183 +67,124 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .brand-logo {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #22c55e, #16a34a);
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-    font-size: 14px;
-    color: #fff;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 14px; color: #fff;
+    box-shadow: 0 0 15px rgba(255,105,180,0.6);
   }
-  .brand-text {
-    font-weight: 800;
-    font-size: 13px;
-    line-height: 1.15;
-    text-transform: uppercase;
-  }
-  .brand-text span {
-    display: block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1.8px;
-    color: #777;
-    margin-top: 2px;
-  }
-  .menu {
-    display: flex;
-    gap: 26px;
-    list-style: none;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .menu a { color: #aaa; transition: color .2s; }
-  .menu a:hover { color: #fff; }
+  .brand-text { font-weight: 800; font-size: 13px; line-height: 1.15; text-transform: uppercase; }
+  .brand-text span { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: #ffb6c1; margin-top: 2px; }
+  .menu { display: flex; gap: 22px; list-style: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .menu a { color: #fff; transition: color .2s, text-shadow .2s; }
+  .menu a:hover { color: #ff69b4; text-shadow: 0 0 8px #ff69b4; }
   .nav-cta {
-    background: #1a6bff;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 11px 16px;
-    border-radius: 4px;
-    transition: background .2s, transform .2s;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    color: #fff; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.4px; padding: 11px 18px; border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(255,105,180,0.5);
+    transition: transform .2s, box-shadow .2s;
   }
-  .nav-cta:hover { background: #2a7aff; transform: translateY(-1px); }
+  .nav-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 20px rgba(255,105,180,0.7); }
 
   .hero {
-    background: #c8c8c8;
+    background: rgba(0,0,0,0.25);
     min-height: 540px;
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3) 1;
   }
   .hero-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    min-height: 540px;
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 540px;
   }
-  .hero-left {
-    padding: 72px 40px 80px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  .hero-left { padding: 60px 40px 70px 20px; display: flex; flex-direction: column; justify-content: center; }
   .hero h1 {
-    font-size: clamp(48px, 8vw, 88px);
-    font-weight: 900;
-    line-height: 0.9;
-    text-transform: uppercase;
-    color: #fff;
-    letter-spacing: -2.5px;
-    text-shadow: 0 2px 16px rgba(0,0,0,.12);
+    font-size: clamp(56px, 9vw, 100px);
+    font-weight: 900; line-height: 0.88; text-transform: uppercase;
+    background: linear-gradient(90deg, #ff69b4, #ff1493, #da70d6, #9370db);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -2px;
     margin-bottom: 18px;
+    filter: drop-shadow(0 4px 8px rgba(255,105,180,0.4));
   }
-  .hero p {
-    font-size: 17px;
-    font-weight: 500;
-    color: #1a1a1a;
-    max-width: 420px;
-    margin-bottom: 28px;
-    line-height: 1.5;
-  }
+  .hero p { font-size: 17px; font-weight: 500; color: #fff; max-width: 420px; margin-bottom: 28px; line-height: 1.5; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
   .hero-btn {
     display: inline-block;
-    background: #111;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 16px 28px;
-    border-radius: 2px;
-    width: fit-content;
-    transition: background .2s, transform .2s;
+    background: linear-gradient(90deg, #ff69b4, #ff1493, #da70d6);
+    color: #fff; font-size: 13px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 30px;
+    width: fit-content; box-shadow: 0 6px 20px rgba(255,105,180,0.5);
+    transition: transform .2s, box-shadow .2s;
   }
-  .hero-btn:hover { background: #000; transform: translateY(-2px); }
-  .hero-right {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 40px 20px 0;
-  }
+  .hero-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 28px rgba(255,105,180,0.7); }
+  .hero-right { display: flex; align-items: flex-end; justify-content: center; padding: 30px 20px 0; }
   .hero-right img {
-    width: 100%;
-    max-width: 420px;
-    height: 480px;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 4px 4px 0 0;
+    width: 100%; max-width: 380px; height: auto; max-height: 480px; object-fit: contain; object-position: center bottom;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.4);
+    border: 4px solid transparent;
+    border-image: linear-gradient(135deg, #ff69b4, #ff1493, #da70d6) 1;
   }
 
-  .sec {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 64px 20px;
-  }
+  .sec { max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
   .title {
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.5px;
+    font-size: clamp(26px, 4vw, 34px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
     margin-bottom: 8px;
   }
-  .sub { color: #888; font-size: 15px; margin-bottom: 32px; }
+  .sub { color: #ffb6c1; font-size: 15px; margin-bottom: 28px; }
 
-  .about { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
-  .about-text { color: #c8c8c8; font-size: 16px; max-width: 740px; }
+  .about {
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+    border-top: 2px solid rgba(255,105,180,0.4);
+    border-bottom: 2px solid rgba(255,105,180,0.4);
+  }
+  .about-text { color: #fff; font-size: 16px; max-width: 740px; }
   .about-text p { margin-bottom: 14px; }
-  .about-text b { color: #fff; }
+  .about-text b { color: #ff69b4; }
 
-  .gal {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .g-it {
-    background: #141414;
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform .2s, border-color .2s;
+    background: rgba(0,0,0,0.3);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #ff69b4, #ff1493, #da70d6) 1;
+    border-radius: 16px; overflow: hidden;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(255,105,180,0.25);
   }
-  .g-it:hover { transform: translateY(-4px); border-color: #444; }
+  .g-it:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 28px rgba(255,105,180,0.45); }
   .g-it img { width: 100%; height: 360px; object-fit: cover; }
-  .g-cap { padding: 12px 14px; font-size: 12px; color: #999; font-weight: 600; }
+  .g-cap { padding: 12px 14px; font-size: 12px; color: #ffb6c1; font-weight: 600; }
 
   .lb {
-    position: fixed; inset: 0; background: rgba(0,0,0,.94); z-index: 200;
+    position: fixed; inset: 0; background: rgba(20,0,30,0.9); z-index: 200;
     display: flex; align-items: center; justify-content: center;
     opacity: 0; visibility: hidden; transition: .3s; padding: 20px;
   }
   .lb.open { opacity: 1; visibility: visible; }
-  .lb img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 8px; }
+  .lb img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 16px; box-shadow: 0 0 40px rgba(255,105,180,0.5); }
   .lb-x {
     position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
-    background: #222; border: 1px solid #444; color: #fff; font-size: 22px; cursor: pointer;
+    background: linear-gradient(135deg, #ff69b4, #ff1493); border: none; color: #fff; font-size: 22px; cursor: pointer;
   }
 
   footer {
-    text-align: center; padding: 32px 20px; color: #555; font-size: 13px; background: #000;
+    text-align: center; padding: 28px 20px; color: #ffb6c1; font-size: 13px;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(6px);
   }
-  footer a { color: #888; text-decoration: underline; }
+  footer a { color: #ff69b4; text-decoration: underline; }
 
   @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 48px 20px 24px; order: 1; }
+    .hero-left { padding: 40px 20px 20px; order: 1; }
     .hero-right { order: 2; }
-    .hero-right img { max-width: 100%; height: 420px; margin: 0 auto; }
+    .hero-right img { max-width: 100%; max-height: 400px; margin: 0 auto; border-radius: 20px; }
     .gal { grid-template-columns: 1fr; }
     .menu { display: none; }
   }
@@ -285,6 +245,26 @@
   </div>
 </section>
 
+
+<section class="sec">
+  <h2 class="title">Стих</h2>
+  <p class="sub">Про Семёна</p>
+  <div class="about-text" style="font-style: italic; font-size: 18px; line-height: 1.8;">
+    <p>Семён из 189-й школы,<br>
+    В восьмом «А» он свой человек.<br>
+    Не FACEIT ему в погоне,<br>
+    А радуга в душе навек.</p>
+    <p>В CS он аимы ставит метко,<br>
+    Как донк, когда донка ещё не знали.<br>
+    В доте ЦМку берёт с улыбкой,<br>
+    Фросты летят — и все в финале.</p>
+    <p>Он гей, и в этом нет секрета,<br>
+    Не прячется, не врёт, не стесняется.<br>
+    Пусть кто-то скажет «это не то»,<br>
+    А он живёт и улыбается.</p>
+  </div>
+</section>
+
 <section id="gal" class="sec">
   <h2 class="title">Фотоархив</h2>
   <p class="sub">Кадры Семёна Ляпко</p>
@@ -300,688 +280,6 @@
   </div>
 </section>
 
-
-<section class="sec">
-  <h2 class="title">Дополнительно 1</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 1. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 2</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 2. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 3</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 3. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 4</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 4. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 5</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 5. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 6</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 6. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 7</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 7. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 8</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 8. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 9</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 9. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 10</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 10. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 11</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 11. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 12</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 12. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 13</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 13. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 14</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 14. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 15</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 15. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 16</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 16. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 17</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 17. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 18</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 18. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 19</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 19. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 20</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 20. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 21</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 21. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 22</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 22. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 23</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 23. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 24</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 24. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 25</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 25. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 26</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 26. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 27</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 27. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 28</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 28. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 29</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 29. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 30</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 30. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 31</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 31. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 32</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 32. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 33</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 33. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 34</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 34. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 35</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 35. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 36</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 36. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 37</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 37. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 38</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 38. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 39</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 39. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 40</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 40. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 41</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 41. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 42</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 42. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 43</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 43. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 44</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 44. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 45</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 45. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 46</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 46. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 47</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 47. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 48</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 48. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 49</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 49. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 50</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 50. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 51</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 51. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 52</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 52. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 53</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 53. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 54</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 54. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 55</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 55. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 56</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 56. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 57</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 57. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 58</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 58. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 59</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 59. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 60</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 60. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 61</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 61. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <h2 class="title">Дополнительно 62</h2>
-  <p class="sub">Расширенный блок</p>
-  <div class="about-text">
-    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
-    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
-    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
-    <p>Блок 62. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
-  </div>
-</section>
 <footer>
   © 2026 Семён Ляпко · Школа №189 · 8А ·
   <a href="index.html">dwfyre</a> ·
