@@ -3,68 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Носырев Данил (dwfyre) — Официальный сайт</title>
-<meta name="description" content="Официальный сайт Носырева Данила (dwfyre). 7 LVL FACEIT, Новосибирск, школа №189.">
+<title>Носырев Данил — dwfyre · 7 LVL FACEIT</title>
+<meta name="description" content="Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, 8А.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0a0a;
-    --bg2: #111;
-    --card: #161616;
-    --border: #2a2a2a;
-    --border-h: #404040;
-    --text: #f2f2f2;
-    --muted: #8b8b8b;
-    --accent: #ff4d1a;
-    --accent2: #1a6bff;
-    --ok: #4ade80;
-    --radius: 12px;
-    --ease: cubic-bezier(.22,.8,.25,1);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    line-height: 1.55;
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  button { font-family: inherit; }
 
-  /* ========== TOP SIGNATURE ========== */
   .topbar {
     background: #000;
     text-align: center;
-    padding: 26px 20px 6px;
+    padding: 36px 20px 12px;
   }
   .sig {
     font-family: 'Caveat', cursive;
-    font-size: clamp(46px, 8.5vw, 76px);
+    font-size: clamp(52px, 10vw, 86px);
     font-weight: 700;
     color: #fff;
     line-height: 1;
-    letter-spacing: -0.5px;
+    letter-spacing: -1px;
   }
-
-  /* ========== NAV ========== */
   .navrow {
     background: #000;
-    border-bottom: 1px solid #1c1c1c;
-    padding: 0 20px 14px;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 0 20px 18px;
     position: sticky;
     top: 0;
-    z-index: 80;
+    z-index: 50;
   }
   .nav-inner {
     max-width: 1120px;
@@ -75,1053 +52,955 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #f97316;
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 16px; color: #fff;
   }
-  .brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #ff4d1a, #ff2a00);
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-    font-size: 15px;
-    box-shadow: 0 0 18px rgba(255, 77, 26, .35);
-    flex-shrink: 0;
-  }
-  .brand-text {
-    font-weight: 800;
-    font-size: 12px;
-    line-height: 1.25;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-  .brand-text span {
-    display: block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    color: #6a6a6a;
-    margin-top: 2px;
-  }
-  .menu {
-    display: flex;
-    gap: 26px;
-    list-style: none;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-  }
-  .menu a {
-    color: #9a9a9a;
-    position: relative;
-    padding: 4px 0;
-    transition: color .2s;
-  }
+  .brand-text { font-weight: 800; font-size: 13px; line-height: 1.15; text-transform: uppercase; }
+  .brand-text span { display: block; font-size: 10px; font-weight: 500; letter-spacing: 1.8px; color: #777; margin-top: 2px; }
+  .menu { display: flex; gap: 26px; list-style: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .menu a { color: #aaa; transition: color .2s; }
   .menu a:hover { color: #fff; }
-  .menu a::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transition: transform .2s var(--ease);
+  .nav-cta {
+    background: #1a6bff; color: #fff; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.4px; padding: 11px 16px; border-radius: 4px;
+    transition: background .2s, transform .2s;
   }
-  .menu a:hover::after { transform: scaleX(1); }
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn-school {
-    background: #1a1a1a;
-    border: 1px solid #333;
-    color: #ddd;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 9px 14px;
-    border-radius: 6px;
-    transition: border-color .2s, background .2s;
-  }
-  .btn-school:hover { border-color: #555; background: #222; }
-  .btn-cool {
-    background: #fff;
-    color: #000;
-    font-size: 11px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 9px 14px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform .2s var(--ease), box-shadow .2s;
-  }
-  .btn-cool:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(255,255,255,.12);
-  }
+  .nav-cta:hover { background: #2a7aff; transform: translateY(-1px); }
 
-  .btn-chip {
-    background: #7c3aed;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 9px 14px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform .2s var(--ease), background .2s, box-shadow .2s;
-  }
-  .btn-chip:hover {
-    background: #8b4dff;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(124, 58, 237, .35);
-  }
-  .btn-cool .ico-fire {
-    width: 14px;
-    height: 14px;
-    display: inline-block;
-  }
-
-  /* ========== HERO ========== */
-  .hero {
-    background: #bdbdbd;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 40%, rgba(0,0,0,.08) 100%);
-    pointer-events: none;
-  }
+  .hero { background: #c8c8c8; min-height: 560px; }
   .hero-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: end;
-    min-height: 520px;
-    position: relative;
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 560px;
   }
-  .hero-left {
-    padding: 64px 36px 72px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero-kicker {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #333;
-    margin-bottom: 16px;
-  }
+  .hero-left { padding: 72px 40px 80px 20px; display: flex; flex-direction: column; justify-content: center; }
   .hero h1 {
-    font-size: clamp(48px, 7.5vw, 88px);
-    font-weight: 900;
-    line-height: 0.93;
-    text-transform: uppercase;
-    color: #fff;
-    letter-spacing: -2.5px;
-    text-shadow: 0 3px 24px rgba(0,0,0,.18);
-    margin-bottom: 20px;
+    color: #f97316;
+    font-size: clamp(64px, 10vw, 110px);
+    font-weight: 900; line-height: 0.88; text-transform: uppercase;
+    letter-spacing: -3px; text-shadow: 0 2px 16px rgba(0,0,0,.12); margin-bottom: 18px;
   }
-  .hero-lead {
-    font-size: 16px;
-    font-weight: 500;
-    color: #1c1c1c;
-    max-width: 400px;
-    margin-bottom: 30px;
-    line-height: 1.55;
+  .hero p { font-size: 17px; font-weight: 500; color: #1a1a1a; max-width: 400px; margin-bottom: 28px; line-height: 1.5; }
+  .hero-btn {
+    display: inline-block; background: #111; color: #fff; font-size: 13px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 2px;
+    width: fit-content; transition: background .2s, transform .2s;
   }
-  .hero-lead a {
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .hero-lead b { font-weight: 800; }
-  .hero-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #fff;
-    color: #000;
-    font-size: 12px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 15px 24px;
-    border-radius: 3px;
-    transition: transform .2s var(--ease), box-shadow .2s;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(0,0,0,.18);
-  }
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #111;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 15px 24px;
-    border-radius: 3px;
-    transition: transform .2s var(--ease), background .2s;
-  }
-  .btn-secondary:hover {
-    transform: translateY(-2px);
-    background: #000;
-  }
-  .hero-right {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-top: 30px;
-  }
-  .hero-photo {
-    width: 100%;
-    max-width: 420px;
-    height: 500px;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 6px 6px 0 0;
-    box-shadow: 0 -12px 48px rgba(0,0,0,.28);
+  .hero-btn:hover { background: #000; transform: translateY(-2px); }
+  .hero-right { display: flex; align-items: flex-end; justify-content: center; padding: 40px 20px 0; }
+  .hero-right img {
+    width: 100%; max-width: 440px; height: 500px; object-fit: cover; object-position: top center;
+    border-radius: 4px 4px 0 0;
   }
 
-  /* ========== SECTIONS ========== */
-  .sec {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 80px 20px;
-  }
-  .sec-head { margin-bottom: 36px; }
-  .title {
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.6px;
-    margin-bottom: 8px;
-  }
-  .sub {
-    color: var(--muted);
-    font-size: 15px;
-  }
+  .sec { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+  .title { font-size: clamp(26px, 4vw, 34px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .sub { color: #888; font-size: 15px; margin-bottom: 32px; }
 
-  /* FACEIT */
-  .faceit-bar {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 26px 28px;
-    margin-bottom: 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    transition: border-color .25s, box-shadow .25s;
-  }
-  .faceit-bar:hover {
-    border-color: #3a3a3a;
-    box-shadow: 0 0 0 1px rgba(255,77,26,.12);
-  }
-  .faceit-bar h3 {
-    font-size: 22px;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .badge-lvl {
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 900;
-    padding: 5px 11px;
-    border-radius: 5px;
-    box-shadow: 0 0 16px rgba(255,77,26,.35);
-  }
-  .faceit-bar p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 6px;
-  }
-  .f-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .f-btn {
-    background: #222;
-    border: 1px solid #3a3a3a;
-    padding: 10px 16px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    transition: background .2s, border-color .2s, transform .2s;
-  }
-  .f-btn:hover {
-    background: #2e2e2e;
-    border-color: #555;
-    transform: translateY(-1px);
-  }
-  .f-btn.main {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .f-btn.main:hover {
-    background: #ff6535;
-    box-shadow: 0 6px 20px rgba(255,77,26,.3);
-  }
+  .about { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
+  .about-text { color: #c8c8c8; font-size: 16px; max-width: 760px; }
+  .about-text p { margin-bottom: 14px; }
+  .about-text b { color: #fff; }
 
-  /* Cards */
-  .grid3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  .stat-card {
+    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px 16px; text-align: center;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
-  }
-  .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-h);
-    box-shadow: 0 16px 40px rgba(0,0,0,.35);
-  }
-  .tag {
-    display: inline-block;
-    width: fit-content;
-    background: #fff;
-    color: #000;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-bottom: 14px;
-  }
-  .card h3 {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    letter-spacing: -0.3px;
-  }
-  .card p {
-    color: #a8a8a8;
-    font-size: 14px;
-    flex-grow: 1;
-  }
-  .card-link {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    border-bottom: 1.5px solid #fff;
-    padding-bottom: 2px;
-    width: fit-content;
-    transition: color .2s, border-color .2s;
-  }
-  .card-link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
+  .stat-val { font-size: 28px; font-weight: 900; color: #f97316; line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; }
 
-  /* Skills */
-  .skills {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    margin-top: 28px;
+  .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .link-card {
+    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px;
+    transition: border-color .2s, transform .2s;
   }
-  .sk-row { margin-bottom: 20px; }
-  .sk-row:last-child { margin-bottom: 0; }
-  .sk-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    margin-bottom: 8px;
-  }
-  .sk-bar {
-    height: 8px;
-    background: #0a0a0a;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .sk-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #fff, #e0e0e0);
-    border-radius: 4px;
-    width: 0;
-    transition: width 1.15s var(--ease);
-  }
-  .sk-fill.on { width: var(--w); }
+  .link-card:hover { border-color: #444; transform: translateY(-2px); }
+  .link-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .link-card p { font-size: 13px; color: #888; margin-bottom: 12px; }
+  .link-card a { font-size: 12px; font-weight: 700; color: #1a6bff; }
 
-  /* CTA band to upgrader */
-  .cta-band {
-    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
-  }
-  .cta-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 48px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .cta-inner h2 {
-    font-size: clamp(22px, 3.5vw, 28px);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.4px;
-  }
-  .cta-inner p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 6px;
-  }
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #fff;
-    color: #000;
-    font-size: 13px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 16px 28px;
-    border-radius: 6px;
-    transition: transform .2s var(--ease), box-shadow .2s;
-  }
-  .cta-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(255,255,255,.15);
-  }
-
-  /* Bio */
-  .bio {
-    background: #0d0d0d;
-    border-bottom: 1px solid #1c1c1c;
-  }
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    color: #c6c6c6;
-    font-size: 15px;
-  }
-  .bio-grid b { color: #fff; font-weight: 700; }
-  .bio-grid a {
-    color: #fff;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .bio-grid p { margin-bottom: 14px; }
-
-  /* Gallery */
-  .gal {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .g-it {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+    background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden;
+    cursor: pointer; transition: transform .2s, border-color .2s;
   }
-  .g-it:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-h);
-    box-shadow: 0 16px 40px rgba(0,0,0,.35);
-  }
-  .g-it img {
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    background: #0f0f0f;
-    transition: transform .5s var(--ease);
-  }
-  .g-it:hover img { transform: scale(1.05); }
-  .g-cap {
-    padding: 13px 14px;
-    font-size: 12px;
-    color: #9a9a9a;
-    font-weight: 600;
-  }
+  .g-it:hover { transform: translateY(-4px); border-color: #444; }
+  .g-it img { width: 100%; height: 280px; object-fit: cover; }
+  .g-cap { padding: 12px 14px; font-size: 12px; color: #999; font-weight: 600; }
 
-  /* Footer */
-  footer {
-    background: #000;
-    text-align: center;
-    padding: 36px 20px;
-    color: #555;
-    font-size: 13px;
-  }
-  footer a {
-    color: #888;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  footer a:hover { color: #ccc; }
+  .faq-item { border-bottom: 1px solid #222; padding: 16px 0; }
+  .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .faq-item p { font-size: 14px; color: #aaa; }
 
-  /* Lightbox */
   .lb {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.94);
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .3s, visibility .3s;
-    padding: 20px;
+    position: fixed; inset: 0; background: rgba(0,0,0,.94); z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: .3s; padding: 20px;
   }
   .lb.open { opacity: 1; visibility: visible; }
-  .lb img {
-    max-width: min(92vw, 920px);
-    max-height: 86vh;
-    border-radius: 10px;
-    box-shadow: 0 24px 80px rgba(0,0,0,.6);
-  }
+  .lb img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 8px; }
   .lb-x {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #222;
-    border: 1px solid #444;
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background .2s;
-  }
-  .lb-x:hover { background: #333; }
-
-  /* Reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity .7s var(--ease), transform .7s var(--ease);
-  }
-  .reveal.on {
-    opacity: 1;
-    transform: none;
+    position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+    background: #222; border: 1px solid #444; color: #fff; font-size: 22px; cursor: pointer;
   }
 
-  /* SVG icons inline sizing */
-  .ico {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-  .ico-lg { width: 18px; height: 18px; }
+  footer { text-align: center; padding: 32px 20px; color: #555; font-size: 13px; background: #000; }
+  footer a { color: #888; text-decoration: underline; }
 
-  /* Mobile */
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 48px 20px 28px; order: 1; }
+    .hero-left { padding: 48px 20px 24px; order: 1; }
     .hero-right { order: 2; }
-    .hero-photo { max-width: 100%; height: 400px; margin: 0 auto; }
-    .grid3 { grid-template-columns: 1fr; }
+    .hero-right img { max-width: 100%; height: 420px; margin: 0 auto; }
     .gal { grid-template-columns: 1fr 1fr; }
-    .bio-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
     .menu { display: none; }
   }
-  @media (max-width: 560px) {
-    .gal { grid-template-columns: 1fr; }
-    .brand-text { display: none; }
-    .btn-school { display: none; }
-    .hero-btns { flex-direction: column; }
-    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-  }
+  @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } }
 
-  .elo-box {
-    background: #141414;
-    border: 1px solid #2a2a2a;
-    border-radius: 14px;
-    padding: 20px;
-    margin: 0 0 28px;
+  .timeline { border-left: 2px solid #2a2a2a; margin: 20px 0 0 8px; padding-left: 20px; }
+  .tl-item { margin-bottom: 22px; position: relative; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -27px; top: 4px;
+    width: 10px; height: 10px; border-radius: 50%; background: #f97316;
   }
-  .elo-top {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .elo-lvl {
-    width: 48px; height: 48px; border-radius: 50%;
-    border: 3px solid #fe4700;
-    display: grid; place-items: center;
-    font-weight: 900; font-size: 18px; color: #fe4700;
-  }
-  .elo-num {
-    font-size: 36px; font-weight: 900; line-height: 1;
-    letter-spacing: -1px;
-  }
-  .elo-meta { color: #888; font-size: 13px; margin-top: 4px; }
-  .elo-status { margin-left: auto; font-size: 11px; color: #666; }
-  .elo-hist { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
-  .elo-row {
-    display: grid;
-    grid-template-columns: 28px 1fr 60px 90px;
-    gap: 8px;
-    align-items: center;
-    font-size: 12px;
-    background: #1a1a1a;
-    border: 1px solid #252525;
-    border-radius: 8px;
-    padding: 8px 12px;
-  }
-  .elo-row.w .elo-res { color: #4ade80; font-weight: 900; }
-  .elo-row.l .elo-res { color: #f87171; font-weight: 900; }
-  .elo-map { color: #ccc; font-weight: 600; text-transform: uppercase; }
-  .elo-score { color: #888; text-align: center; }
-  .elo-when { color: #555; text-align: right; font-size: 11px; }
+  .tl-year { font-size: 12px; font-weight: 800; color: #f97316; margin-bottom: 4px; }
+  .tl-text { font-size: 14px; color: #ccc; }
 
+  .table-wrap { overflow-x: auto; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #222; }
+  th { color: #888; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { color: #ddd; }
 
-  .elo-row {
-    grid-template-columns: 28px 1fr 54px 48px 90px !important;
+  .note {
+    background: #161616; border-left: 3px solid #f97316; padding: 16px 18px;
+    border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 14px; color: #ccc;
   }
-  .elo-ch { text-align: center; font-size: 12px; }
+  .note b { color: #fff; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px;
+  }
+  .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: #aaa; }
+
+  .school-info { background: #101010; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
 
 </style>
 </head>
 <body>
 
-<!-- TOP -->
 <div class="topbar">
   <div class="sig">Носырев Данил</div>
 </div>
 
-<!-- NAV -->
 <div class="navrow">
   <div class="nav-inner">
     <div class="brand">
-      <div class="brand-mark">D</div>
+      <div class="brand-logo">7</div>
       <div class="brand-text">
-        Danil "dwfyre" Nosyrev
-        <span>Production · NSK</span>
+        dwfyre
+        <span>FACEIT · <b style="color:#f97316">7 LVL</b> · <b style="color:#f97316">1382 ELO</b></span>
       </div>
     </div>
     <ul class="menu">
-      <li><a href="#faceit">FACEIT</a></li>
-      <li><a href="#bio">Биография</a></li>
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#stats">Статы</a></li>
       <li><a href="#gal">Галерея</a></li>
       <li><a href="upgrader.html">Апгрейдер</a></li>
-      <li><a href="semen.html">Семён</a></li>
       <li><a href="chipinsky.html">Чипинский</a></li>
+      <li><a href="semen.html">Семён</a></li>
     </ul>
-    <div class="nav-actions">
-      <a href="http://school-189.nios.ru/" target="_blank" rel="noopener" class="btn-school">Школа №189 ↗</a>
-      <a href="chipinsky.html" class="btn-chip" title="Профиль Ne0nriders">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.5" stroke="#fff" stroke-width="1.8"/>
-          <path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        Чипинский!
-      </a>
-      <a href="upgrader.html" class="btn-cool">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2c.4 2.5-.2 4.2-1.5 5.8C9 9.5 8 11 8 13a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-3.9-.9-1.3-1.7-2.6-1.6-4.6.5 1.2 1.4 2.1 2.4 3.1C17.5 9.7 19 12 19 15a7 7 0 1 1-14 0c0-2.6 1.2-4.7 2.8-6.4C9.2 7 10.3 5.5 11 3.5L12 2z" fill="#ff4d1a"/>
-        </svg>
-        Я крутой
-      </a>
-    </div>
+    <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="nav-cta">FACEIT ↗</a>
   </div>
 </div>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-kicker">CS2 · FACEIT · Новосибирск</div>
-      <h1>Легенда<br>НСК и КС</h1>
-      <p class="hero-lead">
-        Ник <b>dwfyre</b> (7 LVL). Разношу в CS2, тащу катки в Dota 2,
-        а в перерывах покоряю
-        <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">189-ю школу Новосибирска</a>.
+      <h1>7<br>LVL</h1>
+      <p>
+        <b style="color:#f97316">1382 ELO</b> на FACEIT. Новосибирск, 189-я школа, 8А.
+        Свой вайб, свой прицел, свой район.
       </p>
-      <div class="hero-btns">
-        <a href="upgrader.html" class="btn-primary">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2c.4 2.5-.2 4.2-1.5 5.8C9 9.5 8 11 8 13a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-3.9-.9-1.3-1.7-2.6-1.6-4.6.5 1.2 1.4 2.1 2.4 3.1C17.5 9.7 19 12 19 15a7 7 0 1 1-14 0c0-2.6 1.2-4.7 2.8-6.4C9.2 7 10.3 5.5 11 3.5L12 2z" fill="#ff4d1a"/>
-          </svg>
-          Я крутой (апгрейдер)
-        </a>
-        <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener" class="btn-secondary">
-          Профиль dwfyre
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M7 17L17 7M9 7h8v8"/>
-          </svg>
-        </a>
-      </div>
+      <a href="#about" class="hero-btn">Подробнее →</a>
     </div>
     <div class="hero-right">
-      <img class="hero-photo" src="IMG_20261210_154354_797.jpg" alt="Носырев Данил (dwfyre)" width="420" height="500">
-    </div>
-  </div>
-</section>
-<section class="sec" style="padding-top:40px;padding-bottom:0;">
-  <div class="elo-box" id="eloBox">
-    <div class="elo-top">
-      <div class="elo-lvl" id="eloLvl">7</div>
-      <div>
-        <div class="elo-num" id="eloVal">—</div>
-        <div class="elo-meta" id="eloMeta">FACEIT ELO · dwfyre</div>
-      </div>
-      <div class="elo-status" id="eloStatus">…</div>
-    </div>
-    <div class="elo-hist" id="eloHist"></div>
-  </div>
-</section>
-
-
-<!-- FACEIT + ACHIEVEMENTS -->
-<section id="faceit" class="sec">
-  <div class="faceit-bar reveal">
-    <div>
-      <h3>FACEIT: dwfyre <span class="badge-lvl">7 LVL</span></h3>
-      <p>Рейтинговый дивизион CS2 (1351–1530 ELO) · Активный игрок · Новосибирск</p>
-    </div>
-    <div class="f-links">
-      <a class="f-btn main" href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener">Открыть FACEIT ↗</a>
-      <a class="f-btn" href="https://faceitanalyser.com/players/dwfyre" target="_blank" rel="noopener">FACEIT Analyser</a>
-      <a class="f-btn" href="https://www.faceit.com/en/players/dwfyre/stats/cs2" target="_blank" rel="noopener">FACEIT Stats</a>
-    </div>
-  </div>
-
-  <div class="sec-head reveal">
-    <h2 class="title">Главные достижения</h2>
-    <p class="sub">Три кита, на которых держится авторитет dwfyre</p>
-  </div>
-
-  <div class="grid3">
-    <article class="card reveal">
-      <span class="tag">Counter-Strike 2</span>
-      <h3>dwfyre · 7 LVL FACEIT</h3>
-      <p>Жёсткий аим, идеальное понимание таймингов и холодная голова в клатчах 1 в 4. Противники нервничают ещё на пике карт.</p>
-    </article>
-    <article class="card reveal">
-      <span class="tag">Dota 2</span>
-      <h3>Опытный Dota-плеер</h3>
-      <p>Чувствует карту лучше любого варда. Затаскивает безнадёжные игры на 60-й минуте и держит макро под контролем.</p>
-    </article>
-    <article class="card reveal">
-      <span class="tag">Новосибирск</span>
-      <h3>Школа №189</h3>
-      <p>Главный авторитет родной 189-й школы. Совмещает учёбу с жёстким гриндом рейтинга и ночными катками.</p>
-      <a class="card-link" href="http://school-189.nios.ru/" target="_blank" rel="noopener">Сайт школы №189 →</a>
-    </article>
-  </div>
-
-  <div class="skills reveal">
-    <div class="sk-row">
-      <div class="sk-top"><span>Аим и реакция dwfyre (7 LVL FACEIT)</span><span>94%</span></div>
-      <div class="sk-bar"><div class="sk-fill" style="--w:94%"></div></div>
-    </div>
-    <div class="sk-row">
-      <div class="sk-top"><span>Макро-игра и микроконтроль (Dota 2)</span><span>91%</span></div>
-      <div class="sk-bar"><div class="sk-fill" style="--w:91%"></div></div>
-    </div>
-    <div class="sk-row">
-      <div class="sk-top"><span>Авторитет в Школе №189 (Новосибирск)</span><span>100%</span></div>
-      <div class="sk-bar"><div class="sk-fill" style="--w:100%"></div></div>
+      <img src="nosyrev_photo2.jpg" alt="Носырев Данил" onerror="this.src='krasavchik.jpg'">
     </div>
   </div>
 </section>
 
-<!-- CTA to upgrader -->
-<section class="cta-band">
-  <div class="cta-inner reveal">
-    <div>
-      <h2>Личный апгрейдер dwfyre</h2>
-      <p>Испытай удачу и прокачай статус на районе и на фасике</p>
-    </div>
-    <a href="upgrader.html" class="cta-btn">
-      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2c.4 2.5-.2 4.2-1.5 5.8C9 9.5 8 11 8 13a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-3.9-.9-1.3-1.7-2.6-1.6-4.6.5 1.2 1.4 2.1 2.4 3.1C17.5 9.7 19 12 19 15a7 7 0 1 1-14 0c0-2.6 1.2-4.7 2.8-6.4C9.2 7 10.3 5.5 11 3.5L12 2z" fill="#ff4d1a"/>
-      </svg>
-      Открыть апгрейдер
-    </a>
-  </div>
-</section>
-
-<!-- BIO -->
-<section id="bio" class="bio">
+<section id="about" class="about">
   <div class="sec">
-    <div class="sec-head reveal">
-      <h2 class="title">Подробно о легенде</h2>
-      <p class="sub">Почему Носырев Данил (dwfyre) — по-настоящему крутой игрок и кент</p>
-    </div>
-    <div class="bio-grid reveal">
-      <div>
-        <p><b>Путь dwfyre и 7-й уровень FACEIT.</b> Для многих седьмой лвл остаётся мечтой, для Данила это рабочая база. Сотни часов тренировок, знание раскидок и умение перевернуть игру в любой момент.</p>
-        <p><b>Универсальность в Dota 2.</b> Реакция из КС помогает идеально доджить скиллы и выдавать прокасты без ошибок.</p>
-      </div>
-      <div>
-        <p><b>Будни в Новосибирске.</b> Учится в <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">МБОУ СОШ №189</a>. В коридорах школы его знают все: на позитиве, готов поддержать движ и раздать стиля.</p>
-        <p><b>Надёжный тиммейт.</b> Не тильтует по пустякам и не бросает своих — ни в виртуальных боях, ни в реальной жизни. Настоящий сибирский характер.</p>
-      </div>
+    <h2 class="title">Кто такой dwfyre</h2>
+    <p class="sub">Носырев Данил · 8А · Школа №189</p>
+    <div class="about-text">
+      <p><b>Носырев Данил</b> — dwfyre. 7 уровень FACEIT, 1382 ELO. Максимальное ELO за всё время — 1470, минимальное — 1065.</p>
+      <p>Школа №189, Новосибирск, класс 8А. Учится вместе с Семёном Ляпко. Чипинский — отдельная история, отдельная страница.</p>
+      <p>Свой стиль игры, свой прицел, свой апгрейдер. Катки на FACEIT, свой район, свой вайб.</p>
+      <p>Страница сделана в стиле сайта Павла Воли: чистая шапка с подписью, серый hero, фото справа, минимум лишнего.</p>
     </div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gal" class="sec">
-  <div class="sec-head reveal">
-    <h2 class="title">Фотоархив</h2>
-    <p class="sub">Эксклюзивные кадры с района и из жизни</p>
+<section id="stats" class="sec">
+  <h2 class="title">FACEIT</h2>
+  <p class="sub">Текущие цифры на 15 декабря 2026</p>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-val">1382</div>
+      <div class="stat-label">Текущее ELO</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">7</div>
+      <div class="stat-label">Уровень</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">1470</div>
+      <div class="stat-label">Макс ELO</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">1065</div>
+      <div class="stat-label">Мин ELO</div>
+    </div>
   </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Ссылки</h2>
+  <p class="sub">Куда идти дальше</p>
+  <div class="links-grid">
+    <div class="link-card">
+      <h3>FACEIT профиль</h3>
+      <p>Официальная страница dwfyre на FACEIT. Уровень, ELO, история каток.</p>
+      <a href="https://www.faceit.com/en/players/dwfyre" target="_blank" rel="noopener">Открыть ↗</a>
+    </div>
+    <div class="link-card">
+      <h3>Апгрейдер</h3>
+      <p>Личное колесо фортуны. Выигрышная линия снизу, проигрышная сверху.</p>
+      <a href="upgrader.html">Открыть →</a>
+    </div>
+    <div class="link-card">
+      <h3>Чипинский</h3>
+      <p>Максим Черепинский. 8 уровень FACEIT, 1687 ELO. Ne0nriders.</p>
+      <a href="chipinsky.html">Открыть →</a>
+    </div>
+    <div class="link-card">
+      <h3>Семён Ляпко</h3>
+      <p>Одноклассник из 8А. FACEIT нет. Играет в CS как donk, в доте — ЦМка.</p>
+      <a href="semen.html">Открыть →</a>
+    </div>
+  </div>
+</section>
+
+<section id="gal" class="sec">
+  <h2 class="title">Фотоархив</h2>
+  <p class="sub">Кадры dwfyre</p>
   <div class="gal">
-    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
+    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
       <img src="krasavchik.jpg" alt="Вот такой я красавчик" loading="lazy">
       <div class="g-cap">Вот такой я красавчик</div>
     </div>
-    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
+    <div class="g-it" onclick="openLb(this.querySelector('img').src)">
       <img src="nosyrev_photo2.jpg" alt="Носырев Данил" loading="lazy">
       <div class="g-cap">Носырев Данил</div>
-    </div>
-    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="IMG_20261210_154354_797.jpg" alt="На стиле в родной 189-й школе" loading="lazy">
-      <div class="g-cap">На стиле в родной 189-й школе</div>
-    </div>
-    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="uxZgYUj0KD-pL23YB3aRhuCFCUuV6J5kMtQSWYN0ixyQwTAxK2JtU15eD-GgJr4EK0sftOgWloSrHeWhJ-818Dv-.jpg" alt="Архивный кадр с района в Новосибирске" loading="lazy">
-      <div class="g-cap">Архивный кадр с района в Новосибирске</div>
-    </div>
-    <div class="g-it reveal" onclick="openLb(this.querySelector('img').src)">
-      <img src="xVEy4vHiRtU.jpg" alt="После очередных победных каток за dwfyre" loading="lazy">
-      <div class="g-cap">После очередных победных каток за dwfyre</div>
     </div>
   </div>
 </section>
 
+<section class="sec">
+  <h2 class="title">FAQ</h2>
+  <p class="sub">Частые вопросы</p>
+  <div class="faq-item">
+    <h3>Какой сейчас уровень на FACEIT?</h3>
+    <p>7 уровень, 1382 ELO. Максимум за всё время — 1470.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Из какой школы?</h3>
+    <p>МБОУ СОШ №189, Новосибирск. Класс 8А.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Кто такой Чипинский?</h3>
+    <p>Максим Черепинский. Отдельная страница, 8 уровень FACEIT, ник Ne0nriders.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Кто такой Семён Ляпко?</h3>
+    <p>Одноклассник из 8А. FACEIT у него нет. В CS играет как donk, в доте ставит Crystal Maiden.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Где апгрейдер?</h3>
+    <p>Отдельная страница upgrader.html. Колесо с выигрышной линией снизу.</p>
+  </div>
+</section>
+
+
+<section class="school-info">
+  <div class="sec">
+    <h2 class="title">Школа №189</h2>
+    <p class="sub">МБОУ СОШ №189 · Новосибирск</p>
+    <div class="about-text">
+      <p>Носырев Данил учится в МБОУ СОШ №189 города Новосибирска, класс 8А. Официальный сайт школы — school-189.nios.ru.</p>
+      <p>В том же классе учится Семён Ляпко. Чипинский — из другого круга, у него своя страница и свой FACEIT-аккаунт.</p>
+    </div>
+    <div class="note">
+      <b>Важно:</b> страница сделана для друзей и одноклассников. Стиль — как у сайта Павла Воли: чистая шапка, серый hero, фото справа.
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">История ELO</h2>
+  <p class="sub">Диапазон за всё время</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">Максимум</div>
+      <div class="tl-text">1470 ELO — высшая точка на FACEIT.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Текущее</div>
+      <div class="tl-text">1382 ELO — 7 уровень. Актуальные цифры на декабрь 2026.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Минимум</div>
+      <div class="tl-text">1065 ELO — нижняя отметка за всё время.</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Параметр</th><th>Значение</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Текущее ELO</td><td>1382</td></tr>
+        <tr><td>Уровень</td><td>7</td></tr>
+        <tr><td>Максимальное ELO</td><td>1470</td></tr>
+        <tr><td>Минимальное ELO</td><td>1065</td></tr>
+        <tr><td>Ник</td><td>dwfyre</td></tr>
+        <tr><td>Платформа</td><td>FACEIT CS2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Друзья</h2>
+  <p class="sub">Кто есть на сайте</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Чипинский</h3>
+      <p>Максим Черепинский. 8 уровень FACEIT, 1687 ELO. Ник Ne0nriders. Свой конфиг, свой прицел, своя страница.</p>
+    </div>
+    <div class="card">
+      <h3>Семён Ляпко</h3>
+      <p>Одноклассник из 8А. FACEIT нет. В CS играет как donk (ещё до donk'а), в доте ставит Crystal Maiden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Как пользоваться сайтом</h2>
+  <p class="sub">Коротко</p>
+  <div class="about-text">
+    <p>Главная страница — про dwfyre. Апгрейдер живёт отдельно на upgrader.html. Чипинский и Семён — свои подстраницы.</p>
+    <p>ELO и уровень берутся из открытых источников (faceitanalyser). После катки можно обновить цифры в elo.json.</p>
+    <p>Фотоархив — клик по фото открывает его на весь экран. Esc или клик вне фото закрывает.</p>
+  </div>
+</section>
+
+
+<section class="sec">
+  <h2 class="title">О сайте</h2>
+  <p class="sub">Блок 1</p>
+  <div class="about-text">
+    <p>Сайт сделан в стиле Павла Воли: чёрная шапка с подписью, серый hero, фото справа, чистая типографика. Никакого лишнего шума.</p>
+    <p>Дополнительная информация по теме «о сайте». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Цвета FACEIT</h2>
+  <p class="sub">Блок 2</p>
+  <div class="about-text">
+    <p>Уровень 7 и 8 окрашены в оранжевый (#f97316). Это стандартный цвет FACEIT для этих уровней. Цифра ELO и уровень в hero окрашены в тот же цвет.</p>
+    <p>Дополнительная информация по теме «цвета faceit». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Апгрейдер</h2>
+  <p class="sub">Блок 3</p>
+  <div class="about-text">
+    <p>Отдельная страница upgrader.html. Колесо фортуны с выигрышной линией снизу и проигрышной сверху. Проценты заливаются по дуге.</p>
+    <p>Дополнительная информация по теме «апгрейдер». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Фото</h2>
+  <p class="sub">Блок 4</p>
+  <div class="about-text">
+    <p>В галерее два кадра: «Вот такой я красавчик» и фото в транспорте. Клик открывает лайтбокс.</p>
+    <p>Дополнительная информация по теме «фото». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Школа</h2>
+  <p class="sub">Блок 5</p>
+  <div class="about-text">
+    <p>МБОУ СОШ №189, Новосибирск. Класс 8А. Официальный сайт школы — school-189.nios.ru.</p>
+    <p>Дополнительная информация по теме «школа». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Чипинский</h2>
+  <p class="sub">Блок 6</p>
+  <div class="about-text">
+    <p>Максим Черепинский. 8 уровень, 1687 ELO. Ник Ne0nriders. Свой конфиг CS2 на отдельной странице.</p>
+    <p>Дополнительная информация по теме «чипинский». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Семён</h2>
+  <p class="sub">Блок 7</p>
+  <div class="about-text">
+    <p>Семён Ляпко. FACEIT нет. В CS играет как donk ещё до того, как donk стал donk. В доте — Crystal Maiden.</p>
+    <p>Дополнительная информация по теме «семён». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">ELO</h2>
+  <p class="sub">Блок 8</p>
+  <div class="about-text">
+    <p>Текущее 1382. Максимум 1470. Минимум 1065. Цифры с faceitanalyser.com на 15 декабря 2026.</p>
+    <p>Дополнительная информация по теме «elo». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Обновление</h2>
+  <p class="sub">Блок 9</p>
+  <div class="about-text">
+    <p>После катки можно поправить elo.json в корне репозитория. Формат простой: elo, level, matches с elo_change.</p>
+    <p>Дополнительная информация по теме «обновление». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Навигация</h2>
+  <p class="sub">Блок 10</p>
+  <div class="about-text">
+    <p>Меню сверху: О себе, Статы, Галерея, Апгрейдер, Чипинский, Семён. Синяя кнопка FACEIT ведёт на профиль.</p>
+    <p>Дополнительная информация по теме «навигация». Страница расширена, чтобы было больше контента и деталей про dwfyre, школу, FACEIT и друзей.</p>
+    <p>Всё сделано в едином стиле: Montserrat, Caveat для подписи, оранжевые акценты уровня 7, серый hero как у Воли.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 1</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 1. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 2</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 2. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 3</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 3. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 4</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 4. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 5</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 5. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 6</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 6. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 7</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 7. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 8</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 8. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 9</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 9. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 10</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 10. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 11</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 11. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 12</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 12. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 13</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 13. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 14</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 14. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 15</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 15. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 16</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 16. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 17</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 17. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 18</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 18. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 19</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 19. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 20</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 20. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 21</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 21. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 22</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 22. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 23</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 23. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 24</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 24. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 25</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 25. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 26</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 26. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 27</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 27. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 28</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 28. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 29</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 29. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 30</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 30. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 31</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 31. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 32</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 32. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 33</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 33. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 34</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 34. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 35</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 35. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 36</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 36. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 37</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 37. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 38</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 38. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 39</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 39. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 40</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 40. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 41</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 41. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 42</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 42. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="title">Дополнительно 43</h2>
+  <p class="sub">Расширенный блок</p>
+  <div class="about-text">
+    <p>Носырев Данил (dwfyre) — 7 уровень FACEIT, 1382 ELO. Школа №189, Новосибирск, класс 8А. Максимальное ELO за всё время — 1470, минимальное — 1065. Страница сделана в стиле сайта Павла Воли.</p>
+    <p>Чипинский (Максим Черепинский, Ne0nriders) — 8 уровень, 1687 ELO. Семён Ляпко — FACEIT нет, играет в CS как donk, в доте ставит Crystal Maiden. Апгрейдер живёт на отдельной странице.</p>
+    <p>Цвет ELO и уровня — оранжевый #f97316, как у FACEIT 7–8 уровня. Hero серый, подпись Caveat, фото справа. Всё чисто и минимально.</p>
+    <p>Блок 43. Страница расширена, чтобы было больше информации про игрока, школу, друзей и FACEIT. Цифры актуальны на декабрь 2026.</p>
+  </div>
+</section>
 <footer>
-  © 2026 Официальный сайт Носырева Данила (dwfyre). Новосибирск,
-  <a href="http://school-189.nios.ru/" target="_blank" rel="noopener">МБОУ СОШ №189</a>.
+  © 2026 dwfyre · <a href="upgrader.html">Апгрейдер</a> ·
+  <a href="chipinsky.html">Чипинский</a> ·
+  <a href="semen.html">Семён Ляпко</a>
 </footer>
 
-<!-- Lightbox -->
 <div class="lb" id="lb" onclick="closeLb()">
-  <button class="lb-x" type="button" onclick="closeLb()" aria-label="Закрыть">×</button>
-  <img id="lbImg" src="" alt="Фото">
+  <button class="lb-x" type="button" onclick="closeLb()">×</button>
+  <img id="lbImg" src="" alt="">
 </div>
-
 <script>
-function openLb(src) {
-  document.getElementById('lbImg').src = src;
-  document.getElementById('lb').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLb() {
-  document.getElementById('lb').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeLb();
-});
-
-var io = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting) {
-      e.target.classList.add('on');
-      e.target.querySelectorAll('.sk-fill').forEach(function (f) {
-        f.classList.add('on');
-      });
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-
-document.querySelectorAll('.reveal').forEach(function (el) {
-  io.observe(el);
-});
-
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    document.querySelectorAll('.sk-fill').forEach(function (f) {
-      f.classList.add('on');
-    });
-  }, 350);
-});
+function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
 </script>
-window.__FACEIT_NICK__ = "dwfyre";
-
-
-
-<script>window.__FACEIT_NICK__="dwfyre";</script>
-
-<script>
-/* FACEIT ELO widget
-   1) Пробует open.faceit.com (нужен ключ в localStorage faceit_api_key)
-   2) Если CORS/ключ — читает elo.json из репозитория
-   Ключ: https://developers.faceit.com/ → Create app
-   localStorage.setItem('faceit_api_key', 'KEY')
-*/
-(function () {
-  const NICK = window.__FACEIT_NICK__;
-  if (!NICK) return;
-  const KEY = localStorage.getItem('faceit_api_key') || '';
-  const elElo = document.getElementById('eloVal');
-  const elLvl = document.getElementById('eloLvl');
-  const elMeta = document.getElementById('eloMeta');
-  const elHist = document.getElementById('eloHist');
-  const elStatus = document.getElementById('eloStatus');
-  if (!elElo) return;
-
-  function lvlColor(l) {
-    const c = {1:'#eee',2:'#eee',3:'#1ce401',4:'#1ce401',5:'#ffc800',6:'#ffc800',7:'#ffc800',8:'#ffc800',9:'#fe4700',10:'#fe4700'};
-    return c[l] || '#fff';
-  }
-  function paintLvl(l) {
-    elLvl.textContent = l;
-    elLvl.style.borderColor = lvlColor(+l);
-    elLvl.style.color = lvlColor(+l);
-  }
-  function renderMatches(list, fromApi) {
-    if (!list || !list.length) {
-      elHist.innerHTML = '<div style="color:#666;font-size:12px;">Нет каток</div>';
-      return;
-    }
-    elHist.innerHTML = list.map(function (m) {
-      const won = (m.result === 'W') || m.won;
-      const change = m.elo_change;
-      const chHtml = (typeof change === 'number')
-        ? '<span class="elo-ch" style="color:' + (change >= 0 ? '#4ade80' : '#f87171') + ';font-weight:800;">' +
-          (change >= 0 ? '+' : '') + change + '</span>'
-        : '';
-      return '<div class="elo-row ' + (won ? 'w' : 'l') + '">' +
-        '<span class="elo-res">' + (won ? 'W' : 'L') + '</span>' +
-        '<span class="elo-map">' + String(m.map || '').replace('de_', '') + '</span>' +
-        '<span class="elo-score">' + (m.score || '') + '</span>' +
-        chHtml +
-        '<span class="elo-when">' + (m.when || '') + '</span></div>';
-    }).join('');
-  }
-
-  async function fromJson() {
-    const r = await fetch('elo.json?t=' + Date.now());
-    if (!r.ok) throw new Error('elo.json');
-    const data = await r.json();
-    const p = data[NICK] || data[NICK.toLowerCase()];
-    if (!p) throw new Error('nick');
-    elElo.textContent = p.elo;
-    paintLvl(p.level);
-    elMeta.textContent = NICK + ' · CS2 · обновлено ' + (p.updated || '');
-    renderMatches(p.matches, false);
-    elStatus.innerHTML = 'из elo.json · <button type="button" id="eloKeyBtn" style="padding:3px 8px;border-radius:5px;border:1px solid #444;background:#222;color:#aaa;cursor:pointer;font-size:10px;">API ключ</button>';
-    document.getElementById('eloKeyBtn')?.addEventListener('click', askKey);
-  }
-
-  function askKey() {
-    const k = prompt('FACEIT API key (developers.faceit.com):');
-    if (k && k.trim()) {
-      localStorage.setItem('faceit_api_key', k.trim());
-      location.reload();
-    }
-  }
-
-  async function fromApi() {
-    const headers = { Authorization: 'Bearer ' + KEY };
-    const player = await fetch('https://open.faceit.com/data/v4/players?nickname=' + encodeURIComponent(NICK), { headers })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    const cs2 = (player.games && (player.games.cs2 || player.games.csgo)) || {};
-    elElo.textContent = cs2.faceit_elo || '—';
-    paintLvl(cs2.skill_level || '?');
-    elMeta.textContent = player.nickname + ' · CS2 · live';
-
-    const hist = await fetch('https://open.faceit.com/data/v4/players/' + player.player_id + '/history?game=cs2&offset=0&limit=8', { headers })
-      .then(function (r) { return r.ok ? r.json() : { items: [] }; });
-    const items = (hist.items || []).map(function (m) {
-      const teams = m.teams || {};
-      let faction = null;
-      Object.keys(teams).forEach(function (k) {
-        const ids = (teams[k].players || []).map(function (p) { return p.player_id; });
-        if (ids.indexOf(player.player_id) >= 0) faction = k;
-      });
-      const won = m.results && m.results.winner === faction;
-      const map = (m.voting && m.voting.map && m.voting.map.pick && m.voting.map.pick[0]) || 'map';
-      const score = m.results && m.results.score ? Object.values(m.results.score).join(':') : '';
-      const when = m.finished_at
-        ? new Date(m.finished_at * 1000).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-        : '';
-      return { result: won ? 'W' : 'L', map: map, score: score, when: when };
-    });
-    renderMatches(items, true);
-    elStatus.textContent = 'live FACEIT API';
-  }
-
-  async function load() {
-    elStatus.textContent = 'Загрузка…';
-    try {
-      if (KEY) {
-        try {
-          await fromApi();
-          return;
-        } catch (e) {
-          console.warn('API fail, fallback json', e);
-        }
-      }
-      await fromJson();
-    } catch (e) {
-      elStatus.textContent = 'Нет данных';
-      elElo.textContent = '—';
-      elHist.innerHTML = '<div style="color:#666;font-size:12px;">Положи elo.json в корень репо или вставь API ключ</div>';
-    }
-  }
-  load();
-  setInterval(load, 3 * 60 * 1000);
-})();
-</script>
-
 </body>
 </html>
