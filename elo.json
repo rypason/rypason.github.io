@@ -16,5 +16,14 @@
     "updated": "2026-12-16",
     "source": "faceitanalyser.com/stats/NE0NRIDeRS",
     "matches": []
+  },
+  "eattin": {
+    "elo": 736,
+    "level": 2,
+    "highest": 973,
+    "lowest": 736,
+    "updated": "2026-12-16",
+    "source": "faceitanalyser.com/stats/eattin",
+    "matches": []
   }
 }
