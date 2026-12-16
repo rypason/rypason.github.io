@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Люсик — Илья Гончар</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: 'Oswald', sans-serif; 
+    background: #0a0a0a;
+    color: #e0e0e0; 
+    min-height: 100vh; 
+  }
+  .bg-video {
+    position: fixed; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.75) 100%);
+    z-index: -1;
+  }
+  a { color: #6af; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
+  .back { display: inline-block; margin-bottom: 20px; color: #aaa; font-size: 14px; }
+  h1 { font-size: 42px; font-weight: 700; margin-bottom: 6px; }
+  .sub { color: #aaa; font-size: 18px; margin-bottom: 24px; }
+  .hero { width: 100%; max-width: 400px; border-radius: 4px; margin-bottom: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 24px 0; }
+  .stat { background: rgba(22,22,22,.85); padding: 14px; border-radius: 4px; }
+  .stat b { display: block; font-size: 22px; color: #fff; }
+  .stat span { font-size: 12px; color: #888; }
+  .section { margin: 28px 0; background: rgba(15,15,15,.7); padding: 16px; border-radius: 4px; }
+  .section h2 { font-size: 20px; margin-bottom: 12px; color: #fff; border-bottom: 1px solid #333; padding-bottom: 6px; }
+  .section p { line-height: 1.6; margin-bottom: 10px; }
+  .section ul { margin-left: 20px; line-height: 1.7; }
+  .links { margin-top: 30px; }
+  .links a { display: inline-block; margin-right: 16px; margin-bottom: 8px; background: rgba(26,26,26,.9); padding: 8px 14px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="lusik_bg.mp4" type="video/mp4">
+</video>
+<script>
+document.querySelector('.bg-video').muted = false;
+document.querySelector('.bg-video').volume = 0.3;
+</script>
+<div class="wrap">
+  <a href="index.html" class="back">← Назад</a>
+  <h1>Люсик</h1>
+  <div class="sub">Илья Гончар · Standoff 2 блогер · 1.1M подписчиков</div>
+  <img src="lusik.jpg" class="hero" alt="Люсик">
+
+  <div class="stats">
+    <div class="stat"><b>1.1M</b><span>YouTube</span></div>
+    <div class="stat"><b>iPad</b><span>разбил на турнире</span></div>
+    <div class="stat"><b>SO2</b><span>основная игра</span></div>
+    <div class="stat"><b>Лан</b><span>легенда</span></div>
+  </div>
+
+  <div class="section">
+    <h2>Кто это</h2>
+    <p>Илья Гончар, известный как <b>Люсик</b> — крупный русскоязычный блогер и контент-мейкер по Standoff 2. Канал на YouTube с более чем миллионом подписчиков.</p>
+    <p>Самый известный момент — когда он разбил iPad на LAN-турнире по Standoff 2. После этого команда начала выигрывать карты. Видео стало мемом.</p>
+  </div>
+
+  <div class="section">
+    <h2>Активность</h2>
+    <ul>
+      <li>Основной контент — Standoff 2 (матчмейкинг, киберспорт, обзоры)</li>
+      <li>Играл в командах вроде E8</li>
+      <li>Конфликты и разоблачения (NAVI тренер, ТикТак, Axlebolt)</li>
+      <li>Возвращался в игру после перерывов</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Легенда</h2>
+    <p>«Люсик разбил iPad на турнире по Standoff 2» — классический мем. После этого его команда взяла следующие карты.</p>
+  </div>
+
+  <div class="links">
+    <a href="https://www.youtube.com/channel/UC0SwbKWUKQfIoiAc5QjGKQw" target="_blank">YouTube</a>
+    <a href="https://vk.com/lusik_so2" target="_blank">VK группа</a>
+    <a href="https://t.me/lil_lusik" target="_blank">Telegram</a>
+  </div>
+</div>
+</body>
+</html>
